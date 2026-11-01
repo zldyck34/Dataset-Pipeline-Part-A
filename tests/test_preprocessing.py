@@ -1,12 +1,14 @@
 from __future__ import annotations
 
+import shutil
 import struct
+import subprocess
 import wave
 from pathlib import Path
 
 import pytest
 
-from bill_cipher.preprocessing import TARGET_SR, preprocess
+from src.preprocessing import TARGET_SR, preprocess
 
 
 def _make_wav(path: Path, sr: int = 44100, channels: int = 2, duration_s: float = 0.5) -> Path:
@@ -56,3 +58,39 @@ def test_preprocess_empty_audio_raises(tmp_path: Path) -> None:
 
     with pytest.raises(ValueError, match="Empty audio"):
         preprocess(src, tmp_path / "out" / "empty.wav")
+
+
+def test_preprocess_mp4_and_mpeg_conversion(tmp_path: Path) -> None:
+    ffmpeg_bin = shutil.which("ffmpeg")
+    if not ffmpeg_bin:
+        pytest.skip("ffmpeg not available")
+
+    wav_src = _make_wav(tmp_path / "sample.wav", sr=24000, channels=1, duration_s=1.0)
+
+    # Create .mp4
+    mp4_src = tmp_path / "sample.mp4"
+    subprocess.run(
+        [ffmpeg_bin, "-y", "-i", str(wav_src), "-c:a", "aac", str(mp4_src)],
+        capture_output=True, check=True,
+    )
+    mp4_dst = tmp_path / "out_mp4.wav"
+    res_mp4 = preprocess(mp4_src, mp4_dst)
+    assert res_mp4.exists()
+    with wave.open(str(res_mp4), "rb") as wf:
+        assert wf.getnchannels() == 1
+        assert wf.getframerate() == TARGET_SR
+        assert wf.getsampwidth() == 2
+
+    # Create .mpeg
+    mpeg_src = tmp_path / "sample.mpeg"
+    subprocess.run(
+        [ffmpeg_bin, "-y", "-i", str(wav_src), "-c:a", "mp2", str(mpeg_src)],
+        capture_output=True, check=True,
+    )
+    mpeg_dst = tmp_path / "out_mpeg.wav"
+    res_mpeg = preprocess(mpeg_src, mpeg_dst)
+    assert res_mpeg.exists()
+    with wave.open(str(res_mpeg), "rb") as wf:
+        assert wf.getnchannels() == 1
+        assert wf.getframerate() == TARGET_SR
+        assert wf.getsampwidth() == 2

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 
-from bill_cipher.schema import ClipResult, SentenceOut, WordOut
+from src.schema import ClipResult, SentenceOut, WordOut
 
 
 def test_clip_result_schema() -> None:

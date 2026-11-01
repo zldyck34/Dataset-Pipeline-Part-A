@@ -5,8 +5,8 @@ from pathlib import Path
 
 import torch
 
-from bill_cipher.asr.base import ASRModel
-from bill_cipher.schema import Transcript
+from src.asr.base import ASRModel
+from src.schema import Transcript
 
 
 class IndicTranscribeASR(ASRModel):

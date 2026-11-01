@@ -2,10 +2,10 @@ from __future__ import annotations
 
 from typing import Type
 
-from bill_cipher.aligner.base import AlignerModel
-from bill_cipher.aligner.vakyansh import VakyanshAligner
-from bill_cipher.asr.base import ASRModel
-from bill_cipher.asr.indic_transcribe import IndicTranscribeASR
+from src.aligner.base import AlignerModel
+from src.aligner.vakyansh import VakyanshAligner
+from src.asr.base import ASRModel
+from src.asr.indic_transcribe import IndicTranscribeASR
 
 _ASR_REGISTRY: dict[str, Type[ASRModel]] = {
     "indic_transcribe": IndicTranscribeASR,

@@ -6,9 +6,9 @@ import torch
 import torchaudio.functional as F
 from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor  # type: ignore[import-untyped]
 
-from bill_cipher.aligner.base import AlignerModel
-from bill_cipher.preprocessing import load_audio
-from bill_cipher.schema import Alignment, Transcript, WordSpan
+from src.aligner.base import AlignerModel
+from src.preprocessing import load_audio
+from src.schema import Alignment, Transcript, WordSpan
 
 _ALIGNER_SR = 16_000
 

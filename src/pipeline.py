@@ -5,15 +5,18 @@ from pathlib import Path, PurePosixPath
 
 import torch
 
-from bill_cipher.aligner.base import AlignerModel
-from bill_cipher.asr.base import ASRModel
-from bill_cipher.preprocessing import get_duration, preprocess
-from bill_cipher.registry import get_aligner, get_asr
-from bill_cipher.schema import ClipResult, SentenceOut, WordOut
+from src.aligner.base import AlignerModel
+from src.asr.base import ASRModel
+from src.preprocessing import get_duration, preprocess
+from src.registry import get_aligner, get_asr
+from src.schema import ClipResult, SentenceOut, WordOut
 
 log = logging.getLogger(__name__)
 
-AUDIO_EXTENSIONS = {".wav", ".mp3", ".flac", ".m4a"}
+AUDIO_EXTENSIONS = {
+    ".wav", ".mp3", ".flac", ".m4a", ".mp4", ".mpeg", ".mpg",
+    ".ogg", ".opus", ".aac", ".webm", ".mov", ".mkv", ".avi",
+}
 
 
 def select_device() -> str:

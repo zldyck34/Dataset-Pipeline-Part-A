@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-from bill_cipher.pipeline import run
+from src.pipeline import run
 
 log = logging.getLogger("bill_cipher")
 
