@@ -1,0 +1,58 @@
+from __future__ import annotations
+
+import argparse
+import logging
+import sys
+from pathlib import Path
+
+import yaml
+
+from bill_cipher.pipeline import run
+
+log = logging.getLogger("bill_cipher")
+
+
+def _load_config(path: Path) -> dict:
+    with open(path) as f:
+        return yaml.safe_load(f)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        prog="bill-cipher",
+        description="Hindi audio pipeline: preprocess -> ASR -> align -> JSON",
+    )
+    parser.add_argument("input_dir", type=Path, help="Directory of audio clips")
+    parser.add_argument("output_dir", type=Path, help="Directory for JSON outputs")
+    parser.add_argument(
+        "--config", type=Path, default=Path("config.yaml"),
+        help="Path to config file (default: config.yaml)",
+    )
+    parser.add_argument("--verbose", action="store_true")
+    args = parser.parse_args()
+
+    logging.basicConfig(
+        level=logging.DEBUG if args.verbose else logging.INFO,
+        format="%(levelname)s %(name)s: %(message)s",
+    )
+
+    if not args.input_dir.is_dir():
+        log.error("Input directory does not exist: %s", args.input_dir)
+        sys.exit(1)
+
+    cfg = _load_config(args.config)
+    asr_cfg = cfg.get("asr", {})
+    aligner_cfg = cfg.get("aligner", {})
+
+    run(
+        input_dir=args.input_dir,
+        output_dir=args.output_dir,
+        asr_name=asr_cfg.get("name", "indic_transcribe"),
+        asr_params=asr_cfg.get("params", {}),
+        aligner_name=aligner_cfg.get("name", "vakyansh"),
+        aligner_params=aligner_cfg.get("params", {}),
+    )
+
+
+if __name__ == "__main__":
+    main()
