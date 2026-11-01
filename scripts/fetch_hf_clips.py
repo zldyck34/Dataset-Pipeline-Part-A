@@ -11,7 +11,7 @@ import soundfile as sf
 from datasets import Audio, load_dataset
 from huggingface_hub import get_token
 
-logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
+logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 log = logging.getLogger("fetch_clips")
 
 TARGETS = [
@@ -34,7 +34,6 @@ TARGETS = [
     {
         "name": "shrutilipi",
         "dataset_id": "ai4bharat/Shrutilipi",
-        "fallback_id": "skesiraju/Shrutilipi",
         "config": "hindi",
         "split": "train",
         "needed": 20,
@@ -56,19 +55,29 @@ def slice_audio_bytes(
     min_dur: float = 10.0,
     max_dur: float = 30.0,
 ) -> tuple[object, int, float, float, float] | None:
-    """Decode and extract random 10-30s slice from audio bytes."""
+    """Decode and extract a 10-30s audio segment from raw audio bytes.
+
+    If 10.0 <= duration <= 30.0, the whole clip is preserved.
+    If duration > 30.0, a random 10-30s window is sliced.
+    If duration < 10.0, returns None to skip.
+    """
     try:
         data, sr = sf.read(io.BytesIO(audio_bytes))
     except Exception as e:
-        log.debug("Decode error: %s", e)
+        log.debug("Audio decode error: %s", e)
         return None
 
     duration = len(data) / sr
     if duration < min_dur:
         return None
 
-    clip_len = random.uniform(min_dur, min(max_dur, duration))
-    max_start = max(0.0, duration - clip_len)
+    if duration <= max_dur:
+        # Keep the entire clip intact
+        return data, sr, 0.0, round(duration, 2), round(duration, 2)
+
+    # Audio is longer than max_dur; randomly slice between min_dur and max_dur
+    clip_len = random.uniform(min_dur, max_dur)
+    max_start = duration - clip_len
     start_sec = random.uniform(0.0, max_start)
     end_sec = start_sec + clip_len
 
@@ -92,40 +101,43 @@ def fetch_dataset_clips(
     config = target.get("config")
     split = target.get("split", "train")
 
-    log.info("Streaming %s (%s, target: %d clips)...", name, style, needed)
+    log.info("Loading %s (%s, target: %d clips from %s)...", name, style, needed, dataset_id)
 
-    ds = None
+    kwargs = {"split": split, "streaming": True}
+    if config:
+        ds = load_dataset(dataset_id, config, **kwargs)
+    else:
+        ds = load_dataset(dataset_id, **kwargs)
+
+    audio_col_name = None
+    for col, feat in ds.features.items():
+        if isinstance(feat, Audio):
+            ds = ds.cast_column(col, Audio(decode=False))
+            audio_col_name = col
+
+    # Random shuffle buffer for randomized selection
     try:
-        if config:
-            ds = load_dataset(dataset_id, config, split=split, streaming=True)
-        else:
-            ds = load_dataset(dataset_id, split=split, streaming=True)
+        ds = ds.shuffle(seed=42, buffer_size=100)
     except Exception as e:
-        fallback = target.get("fallback_id")
-        if fallback:
-            log.warning("Primary %s failed (%s), trying fallback %s...", dataset_id, e, fallback)
-            try:
-                ds = load_dataset(fallback, split=split, streaming=True)
-            except Exception as e2:
-                log.error("Failed to load fallback %s: %s", fallback, e2)
-                return []
-        else:
-            log.error("Failed to load dataset %s: %s", dataset_id, e)
-            return []
-
-    try:
-        ds = ds.cast_column("audio", Audio(decode=False))
-    except Exception:
-        pass
+        log.warning("Buffer shuffle not supported for %s: %s", name, e)
 
     results = []
     clip_num = 1
+    scanned = 0
 
     for sample in iter(ds):
         if len(results) >= needed:
             break
 
-        audio_obj = sample.get("audio")
+        scanned += 1
+        audio_obj = None
+        if audio_col_name and audio_col_name in sample:
+            audio_obj = sample[audio_col_name]
+        elif "audio" in sample:
+            audio_obj = sample["audio"]
+        elif "audio_filepath" in sample:
+            audio_obj = sample["audio_filepath"]
+
         if not audio_obj:
             continue
 
@@ -151,7 +163,7 @@ def fetch_dataset_clips(
             "slice_start": start_s,
             "slice_end": end_s,
         })
-        log.info("[%d/%d] Saved %s (%.2fs)", len(results), needed, dst_filename, dur_s)
+        log.info("[%d/%d] Saved %s (%.2fs, scanned %d)", len(results), needed, dst_filename, dur_s, scanned)
         clip_num += 1
 
     return results
@@ -161,8 +173,7 @@ def main() -> None:
     token = get_token()
     if not token:
         log.warning(
-            "No Hugging Face token found. Run 'uv run huggingface-cli login' or set HF_TOKEN.\n"
-            "Gated datasets (IndicVoices, Rasa, Shrutilipi) will fail without authentication.",
+            "No Hugging Face token found. Gated datasets will fail without authentication.",
         )
 
     output_dir = Path("data")
