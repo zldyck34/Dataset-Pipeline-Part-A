@@ -12,10 +12,19 @@ wheels/
 # Project data
 data/
 outputs/
-models/
+
+# Large model weights (exceeds GitHub 100MB limit)
+models/**/*.bin
+models/**/*.safetensors
+models/**/*.pt
+models/**/*.model
+models/**/*.nemo
+models/**/.cache/
+models/**/language_model/
 
 # Model caches
 *.pt
 *.bin
 *.onnx
+*.nemo
 hub/
