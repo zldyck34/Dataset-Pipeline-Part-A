@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 from pathlib import Path
 
 import torch
@@ -9,6 +10,8 @@ from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor  # type: ignore[impor
 from src.aligner.base import AlignerModel
 from src.preprocessing import load_audio
 from src.schema import Alignment, Transcript, WordSpan
+
+log = logging.getLogger(__name__)
 
 _ALIGNER_SR = 16_000
 
@@ -58,9 +61,19 @@ class VakyanshAligner(AlignerModel):
         blank_id = self._processor.tokenizer.pad_token_id
 
         words_text = transcript.text.split()
-        words = self._align_words(
-            emission, words_text, inv_vocab, blank_id, ratio,
-        )
+        if not words_text:
+            return Alignment(start=0.0, end=round(audio_duration, 2), words=[])
+
+        try:
+            words = self._align_words(
+                emission, words_text, inv_vocab, blank_id, ratio,
+            )
+            if not words and words_text:
+                log.warning("Forced alignment returned empty words list; falling back to uniform timeline")
+                words = self._fallback_align(words_text, audio_duration)
+        except Exception as exc:
+            log.warning("Forced alignment encountered error: %s; falling back to uniform timeline", exc)
+            words = self._fallback_align(words_text, audio_duration)
 
         start = words[0].start if words else 0.0
         end = words[-1].end if words else round(audio_duration, 2)
@@ -142,6 +155,20 @@ class VakyanshAligner(AlignerModel):
             ))
 
         return result
+
+    def _fallback_align(self, words: list[str], duration: float) -> list[WordSpan]:
+        """Uniform fallback timestamps across duration when CTC alignment is unavailable."""
+        if not words:
+            return []
+        step = duration / len(words)
+        return [
+            WordSpan(
+                word=w,
+                start=round(i * step, 2),
+                end=round((i + 1) * step, 2),
+            )
+            for i, w in enumerate(words)
+        ]
 
     def _tokenize_text(self, text: str) -> list[int]:
         """Convert text to token IDs using the processor's vocab, character by character."""
