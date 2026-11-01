@@ -81,7 +81,6 @@ class VakyanshAligner(AlignerModel):
 
         # Build a single target sequence: all words joined by word-separator
         separator = "|"
-        sep_id = vocab.get(separator)
 
         # Tokenize the full text as a single target
         full_text = " ".join(words)
@@ -90,8 +89,8 @@ class VakyanshAligner(AlignerModel):
             return []
 
         targets = torch.tensor([token_ids], dtype=torch.int32, device=self._device)
-        input_lengths = torch.tensor([emission.shape[1]], dtype=torch.int32)
-        target_lengths = torch.tensor([len(token_ids)], dtype=torch.int32)
+        input_lengths = torch.tensor([emission.shape[1]], dtype=torch.int32, device=self._device)
+        target_lengths = torch.tensor([len(token_ids)], dtype=torch.int32, device=self._device)
 
         aligned_tokens, scores = F.forced_align(
             emission, targets,
@@ -104,6 +103,7 @@ class VakyanshAligner(AlignerModel):
 
         # Group token spans into words using the separator token
         result: list[WordSpan] = []
+        word_idx = 0
         current_chars: list[str] = []
         start_frame: int | None = None
         end_frame: int = 0
@@ -112,11 +112,13 @@ class VakyanshAligner(AlignerModel):
             char = inv_vocab.get(span.token, "")
             if char == separator:
                 if current_chars and start_frame is not None:
+                    target_w = words[word_idx] if word_idx < len(words) else "".join(current_chars)
                     result.append(WordSpan(
-                        word="".join(current_chars),
+                        word=target_w,
                         start=round(start_frame * ratio, 2),
                         end=round(end_frame * ratio, 2),
                     ))
+                    word_idx += 1
                     current_chars = []
                     start_frame = None
             else:
@@ -126,8 +128,9 @@ class VakyanshAligner(AlignerModel):
                 current_chars.append(char)
 
         if current_chars and start_frame is not None:
+            target_w = words[word_idx] if word_idx < len(words) else "".join(current_chars)
             result.append(WordSpan(
-                word="".join(current_chars),
+                word=target_w,
                 start=round(start_frame * ratio, 2),
                 end=round(end_frame * ratio, 2),
             ))

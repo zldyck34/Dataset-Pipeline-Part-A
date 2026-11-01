@@ -6,10 +6,7 @@ from pathlib import Path
 import torch
 
 from bill_cipher.asr.base import ASRModel
-from bill_cipher.preprocessing import load_audio
 from bill_cipher.schema import SentenceSpan, Transcript
-
-_MODEL_SR = 16_000
 
 
 class IndicTranscribeASR(ASRModel):
@@ -29,7 +26,7 @@ class IndicTranscribeASR(ASRModel):
 
         from indic_transcribe import IndicTranscribe  # type: ignore[import-untyped]
 
-        self._model = IndicTranscribe.from_pretrained(model_dir)
+        self._model = IndicTranscribe.from_pretrained(model_dir, device=device)
         self._device = device
 
     def transcribe(self, wav_path: Path) -> Transcript:
