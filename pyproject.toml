@@ -16,7 +16,10 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest"]
+dev = [
+    "datasets>=5.1.0",
+    "pytest",
+]
 
 [project.scripts]
 bill-cipher = "bill_cipher.cli:main"
