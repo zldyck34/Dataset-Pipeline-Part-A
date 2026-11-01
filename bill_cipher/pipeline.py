@@ -61,18 +61,20 @@ def run(
         transcript = asr_model.transcribe(wav_path)
         alignment = aligner_model.align(wav_path, transcript)
 
-        relative_audio = str(PurePosixPath(wav_path.relative_to(output_dir.parent)))
+        try:
+            relative_audio = PurePosixPath(wav_path.relative_to(output_dir.parent)).as_posix()
+        except ValueError:
+            relative_audio = PurePosixPath(wav_path.name).as_posix()
 
         result = ClipResult(
             audio=relative_audio,
             duration=duration,
             sentences=[
                 SentenceOut(
-                    hi_text=s.text,
-                    hi_start=s.start if s.start is not None else 0.0,
-                    hi_end=s.end if s.end is not None else duration,
+                    hi_text=transcript.text,
+                    hi_start=alignment.start,
+                    hi_end=alignment.end,
                 )
-                for s in alignment.sentences
             ],
             hi_words=[
                 WordOut(w=w.word, start=w.start, end=w.end)

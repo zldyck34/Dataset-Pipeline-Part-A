@@ -7,16 +7,8 @@ from pydantic import BaseModel
 
 @dataclass
 class Transcript:
-    """Raw ASR output: full text plus per-sentence segments."""
+    """Raw ASR output: full verbatim text for the clip."""
     text: str
-    sentences: list[SentenceSpan]
-
-
-@dataclass
-class SentenceSpan:
-    text: str
-    start: float | None = None
-    end: float | None = None
 
 
 @dataclass
@@ -28,8 +20,9 @@ class WordSpan:
 
 @dataclass
 class Alignment:
-    """Forced-alignment output with sentence and word timestamps."""
-    sentences: list[SentenceSpan]
+    """Forced-alignment output with speech boundaries and word timestamps."""
+    start: float
+    end: float
     words: list[WordSpan]
 
 

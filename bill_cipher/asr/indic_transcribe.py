@@ -6,7 +6,7 @@ from pathlib import Path
 import torch
 
 from bill_cipher.asr.base import ASRModel
-from bill_cipher.schema import SentenceSpan, Transcript
+from bill_cipher.schema import Transcript
 
 
 class IndicTranscribeASR(ASRModel):
@@ -36,23 +36,4 @@ class IndicTranscribeASR(ASRModel):
         with torch.inference_mode():
             text = self._model(str(wav_path), lang=self._lang)
 
-        text = text.strip()
-        sentences = _split_sentences(text)
-        return Transcript(text=text, sentences=sentences)
-
-
-def _split_sentences(text: str) -> list[SentenceSpan]:
-    """Split Hindi text on sentence-ending punctuation."""
-    parts: list[SentenceSpan] = []
-    current: list[str] = []
-    for ch in text:
-        current.append(ch)
-        if ch in ("।", "?", "!", ".", "।"):
-            sentence = "".join(current).strip()
-            if sentence:
-                parts.append(SentenceSpan(text=sentence))
-            current = []
-    remainder = "".join(current).strip()
-    if remainder:
-        parts.append(SentenceSpan(text=remainder))
-    return parts if parts else [SentenceSpan(text=text)]
+        return Transcript(text=text.strip())
