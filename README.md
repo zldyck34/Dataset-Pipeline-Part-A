@@ -161,3 +161,12 @@ Run the test suite with `pytest`:
 ```bash
 uv run pytest
 ```
+
+---
+
+## Interactive Audio Studio
+
+```bash
+cd C:\Users\naman\.gemini\antigravity\scratch\Bill-Cipher
+uv run python scripts/serve_studio.py
+```
