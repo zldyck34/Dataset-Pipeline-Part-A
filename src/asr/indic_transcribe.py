@@ -18,9 +18,15 @@ class IndicTranscribeASR(ASRModel):
         self._model: object | None = None
 
     def load(self, device: str) -> None:
-        from huggingface_hub import snapshot_download
+        local_candidate = Path(self._model_id)
+        if local_candidate.is_dir():
+            model_dir = str(local_candidate.resolve())
+        elif Path("models/indic-transcribe-core").is_dir():
+            model_dir = str(Path("models/indic-transcribe-core").resolve())
+        else:
+            from huggingface_hub import snapshot_download
+            model_dir = snapshot_download(self._model_id)
 
-        model_dir = snapshot_download(self._model_id)
         if model_dir not in sys.path:
             sys.path.insert(0, model_dir)
 

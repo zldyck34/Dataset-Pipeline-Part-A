@@ -1,10 +1,10 @@
 asr:
   name: indic_transcribe
   params:
-    model_id: "bodhan-ai/indic-transcribe-core"
+    model_id: "models/indic-transcribe-core"
     lang: "hi"
 
 aligner:
   name: vakyansh
   params:
-    model_id: "Harveenchadha/vakyansh-wav2vec2-hindi-him-4200"
+    model_id: "models/vakyansh-wav2vec2-hindi-him-4200"

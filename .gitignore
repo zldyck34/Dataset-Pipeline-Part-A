@@ -12,6 +12,7 @@ wheels/
 # Project data
 data/
 outputs/
+models/
 
 # Model caches
 *.pt

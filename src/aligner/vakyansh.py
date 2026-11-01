@@ -28,8 +28,20 @@ class VakyanshAligner(AlignerModel):
 
     def load(self, device: str) -> None:
         self._device = device
-        self._processor = Wav2Vec2Processor.from_pretrained(self._model_id)
-        self._model = Wav2Vec2ForCTC.from_pretrained(self._model_id).to(device)
+
+        local_candidate = Path(self._model_id)
+        if local_candidate.is_dir():
+            model_path = str(local_candidate.resolve())
+            local_only = True
+        elif Path("models/vakyansh-wav2vec2-hindi-him-4200").is_dir():
+            model_path = str(Path("models/vakyansh-wav2vec2-hindi-him-4200").resolve())
+            local_only = True
+        else:
+            model_path = self._model_id
+            local_only = False
+
+        self._processor = Wav2Vec2Processor.from_pretrained(model_path, local_files_only=local_only)
+        self._model = Wav2Vec2ForCTC.from_pretrained(model_path, local_files_only=local_only).to(device)
         self._model.eval()
 
     def align(self, wav_path: Path, transcript: Transcript) -> Alignment:
