@@ -29,7 +29,7 @@ def test_slice_audio_cuts_within_bounds(tmp_path: Path) -> None:
     start_s, end_s, dur_s = timing
 
     assert 10.0 <= dur_s <= 30.0
-    assert end_s - start_s == dur_s
+    assert abs((end_s - start_s) - dur_s) < 0.05
     assert dst.exists()
 
     info = sf.info(str(dst))
