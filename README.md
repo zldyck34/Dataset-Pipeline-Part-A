@@ -1,4 +1,4 @@
-# Bill Cipher 👁️
+# Bill Cipher 
 
 Production-grade Hindi audio transcription and forced word alignment pipeline.
 
