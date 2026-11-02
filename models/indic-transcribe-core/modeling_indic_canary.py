@@ -420,7 +420,10 @@ class IndicCanaryDecoderLayer(nn.Module):
                 k_c, v_c = self.second_sub_layer.project_kv(encoder_states)
                 k_c, v_c = cross_cache.update(k_c, v_c, layer_idx)
             else:
-                k_c, v_c = cross_cache.layers[layer_idx].keys, cross_cache.layers[layer_idx].values
+                if hasattr(cross_cache, "layers"):
+                    k_c, v_c = cross_cache.layers[layer_idx].keys, cross_cache.layers[layer_idx].values
+                else:
+                    k_c, v_c = cross_cache.key_cache[layer_idx], cross_cache.value_cache[layer_idx]
         else:
             k_c, v_c = self.second_sub_layer.project_kv(encoder_states)
         hidden = residual + self.second_sub_layer.attend(normed, k_c, v_c, cross_mask)
@@ -503,6 +506,11 @@ class IndicCanaryForConditionalGeneration(PreTrainedModel, GenerationMixin):
         super().__init__(config)
         self.model = IndicCanaryMainModel(config)
         self.lm_head = nn.Linear(config.d_model, config.vocab_size, bias=True)
+        try:
+            from transformers import GenerationConfig
+            self.generation_config = GenerationConfig.from_model_config(config)
+        except Exception:
+            pass
         self.post_init()
 
     def _init_weights(self, module):
@@ -600,3 +608,27 @@ class IndicCanaryForConditionalGeneration(PreTrainedModel, GenerationMixin):
             past_key_values=past_key_values if use_cache else None,
             encoder_last_hidden_state=enc_states,
         )
+
+    def prepare_inputs_for_generation(
+        self,
+        decoder_input_ids,
+        past_key_values=None,
+        attention_mask=None,
+        encoder_outputs=None,
+        **kwargs,
+    ):
+        if past_key_values is not None:
+            if hasattr(past_key_values, "self_attention_cache"):
+                past_length = past_key_values.self_attention_cache.get_seq_length()
+            else:
+                past_length = past_key_values[0][0].shape[2]
+            if decoder_input_ids.shape[1] > past_length:
+                decoder_input_ids = decoder_input_ids[:, past_length:]
+
+        return {
+            "encoder_outputs": encoder_outputs,
+            "past_key_values": past_key_values,
+            "decoder_input_ids": decoder_input_ids,
+            "attention_mask": attention_mask,
+            "use_cache": kwargs.get("use_cache", True),
+        }
