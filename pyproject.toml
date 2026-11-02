@@ -13,6 +13,12 @@ dependencies = [
     "huggingface-hub",
     "pydantic>=2",
     "pyyaml",
+    "indic-nlp-library>=0.92",
+    "sacremoses>=0.2.0",
+    "simalign>=0.4",
+    "scipy>=1.15.3",
+    "openai>=3.42.1",
+    "python-dotenv>=1.2.4",
 ]
 
 [dependency-groups]

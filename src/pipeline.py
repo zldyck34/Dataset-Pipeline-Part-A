@@ -8,8 +8,9 @@ import torch
 from src.aligner.base import AlignerModel
 from src.asr.base import ASRModel
 from src.preprocessing import get_duration, preprocess
-from src.registry import get_aligner, get_asr
+from src.registry import get_aligner, get_asr, get_t2t
 from src.schema import ClipResult, SentenceOut, WordOut
+from src.t2t.base import T2TModel
 
 log = logging.getLogger(__name__)
 
@@ -33,6 +34,8 @@ def run(
     asr_params: dict,
     aligner_name: str,
     aligner_params: dict,
+    t2t_name: str | None = None,
+    t2t_params: dict | None = None,
 ) -> None:
     device = select_device()
 
@@ -41,6 +44,12 @@ def run(
 
     aligner_model: AlignerModel = get_aligner(aligner_name, **aligner_params)
     aligner_model.load(device)
+
+    t2t_model: T2TModel | None = None
+    if t2t_name:
+        log.info("Enabling T2T translation stage with model '%s'", t2t_name)
+        t2t_model = get_t2t(t2t_name, **(t2t_params or {}))
+        t2t_model.load(device)
 
     output_dir.mkdir(parents=True, exist_ok=True)
     preproc_dir = output_dir / "preprocessed"
@@ -64,6 +73,17 @@ def run(
         transcript = asr_model.transcribe(wav_path)
         alignment = aligner_model.align(wav_path, transcript)
 
+        en_text = None
+        en_alt: list[str] = []
+        trans_method = "llm"
+
+        if t2t_model is not None:
+            log.info("Translating transcript with T2T pipeline...")
+            t2t_res = t2t_model.translate(transcript.text)
+            en_text = t2t_res.en_text
+            en_alt = t2t_res.en_alt
+            trans_method = t2t_res.translation_method
+
         try:
             relative_audio = PurePosixPath(wav_path.relative_to(output_dir.parent)).as_posix()
         except ValueError:
@@ -77,12 +97,15 @@ def run(
                     hi_text=transcript.text,
                     hi_start=alignment.start,
                     hi_end=alignment.end,
+                    en_text=en_text,
+                    en_alt=en_alt,
                 )
             ],
             hi_words=[
                 WordOut(w=w.word, start=w.start, end=w.end)
                 for w in alignment.words
             ],
+            translation_method=trans_method,
         )
 
         # Validate via Pydantic, then write

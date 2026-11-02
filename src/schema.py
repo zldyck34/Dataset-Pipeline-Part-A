@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Optional
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 @dataclass
 class Transcript:
     """Raw ASR output: full verbatim text for the clip."""
+
     text: str
 
 
@@ -21,6 +23,7 @@ class WordSpan:
 @dataclass
 class Alignment:
     """Forced-alignment output with speech boundaries and word timestamps."""
+
     start: float
     end: float
     words: list[WordSpan]
@@ -30,6 +33,8 @@ class SentenceOut(BaseModel):
     hi_text: str
     hi_start: float
     hi_end: float
+    en_text: Optional[str] = None
+    en_alt: list[str] = Field(default_factory=list)
 
 
 class WordOut(BaseModel):
@@ -43,3 +48,4 @@ class ClipResult(BaseModel):
     duration: float
     sentences: list[SentenceOut]
     hi_words: list[WordOut]
+    translation_method: Optional[str] = "llm"

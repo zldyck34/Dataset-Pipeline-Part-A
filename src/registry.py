@@ -6,6 +6,8 @@ from src.aligner.base import AlignerModel
 from src.aligner.vakyansh import VakyanshAligner
 from src.asr.base import ASRModel
 from src.asr.indic_transcribe import IndicTranscribeASR
+from src.t2t.base import T2TModel
+from src.t2t.pipeline import T2TPipeline
 
 _ASR_REGISTRY: dict[str, Type[ASRModel]] = {
     "indic_transcribe": IndicTranscribeASR,
@@ -13,6 +15,11 @@ _ASR_REGISTRY: dict[str, Type[ASRModel]] = {
 
 _ALIGNER_REGISTRY: dict[str, Type[AlignerModel]] = {
     "vakyansh": VakyanshAligner,
+}
+
+_T2T_REGISTRY: dict[str, Type[T2TModel]] = {
+    "indictrans_llm": T2TPipeline,
+    "default": T2TPipeline,
 }
 
 
@@ -27,4 +34,11 @@ def get_aligner(name: str, **kwargs: object) -> AlignerModel:
     cls = _ALIGNER_REGISTRY.get(name)
     if cls is None:
         raise KeyError(f"Unknown aligner: {name!r}. Available: {list(_ALIGNER_REGISTRY)}")
+    return cls(**kwargs)  # type: ignore[arg-type]
+
+
+def get_t2t(name: str = "default", **kwargs: object) -> T2TModel:
+    cls = _T2T_REGISTRY.get(name)
+    if cls is None:
+        raise KeyError(f"Unknown T2T model: {name!r}. Available: {list(_T2T_REGISTRY)}")
     return cls(**kwargs)  # type: ignore[arg-type]

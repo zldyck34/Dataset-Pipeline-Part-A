@@ -8,3 +8,8 @@ aligner:
   name: vakyansh
   params:
     model_id: "models/vakyansh-wav2vec2-hindi-him-4200"
+
+t2t:
+  name: indictrans_llm
+  params:
+    model_name: "ai4bharat/indictrans2-indic-en-1B"

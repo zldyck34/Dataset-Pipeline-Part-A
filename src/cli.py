@@ -13,14 +13,14 @@ log = logging.getLogger("bill_cipher")
 
 
 def _load_config(path: Path) -> dict:
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         return yaml.safe_load(f)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
         prog="bill-cipher",
-        description="Hindi audio pipeline: preprocess -> ASR -> align -> JSON",
+        description="Hindi audio pipeline: preprocess -> ASR -> align -> T2T translation -> JSON",
     )
     parser.add_argument("input_dir", type=Path, help="Directory of audio clips")
     parser.add_argument("output_dir", type=Path, help="Directory for JSON outputs")
@@ -28,6 +28,7 @@ def main() -> None:
         "--config", type=Path, default=Path("config.yaml"),
         help="Path to config file (default: config.yaml)",
     )
+    parser.add_argument("--with-t2t", action="store_true", help="Enable T2T English translation stage")
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args()
 
@@ -40,9 +41,16 @@ def main() -> None:
         log.error("Input directory does not exist: %s", args.input_dir)
         sys.exit(1)
 
-    cfg = _load_config(args.config)
+    cfg = _load_config(args.config) if args.config.exists() else {}
     asr_cfg = cfg.get("asr", {})
     aligner_cfg = cfg.get("aligner", {})
+    t2t_cfg = cfg.get("t2t", {})
+
+    t2t_name = None
+    t2t_params = {}
+    if args.with_t2t or "name" in t2t_cfg:
+        t2t_name = t2t_cfg.get("name", "indictrans_llm")
+        t2t_params = t2t_cfg.get("params", {})
 
     run(
         input_dir=args.input_dir,
@@ -51,6 +59,8 @@ def main() -> None:
         asr_params=asr_cfg.get("params", {}),
         aligner_name=aligner_cfg.get("name", "vakyansh"),
         aligner_params=aligner_cfg.get("params", {}),
+        t2t_name=t2t_name,
+        t2t_params=t2t_params,
     )
 
 
