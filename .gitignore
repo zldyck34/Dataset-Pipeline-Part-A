@@ -15,6 +15,10 @@ wheels/
 # Virtual environments
 .venv
 
+# Logs
+*.log
+studio_server.log
+
 # Project data
 data/
 outputs/
