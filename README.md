@@ -164,38 +164,12 @@ uv run pytest
 
 ---
 
-## Interactive Audio Studio & Web Player
+## Interactive Audio Studio
 
-The studio lets you browse, play, and seek through the 100 benchmark clips with simultaneous Devanagari forced alignment and English T2T translation, as well as test live microphone recording and audio uploads.
-
-### How to Launch
-
-#### Option A: One-Click Silent Background Mode (Recommended — No Terminal Window)
-To run the studio in the background without keeping any Command Prompt or terminal window open:
-
-- **Double-click [`start_studio_silent.vbs`](start_studio_silent.vbs)** (or [`start_studio.bat`](start_studio.bat))
-- **What it does:**
-  1. Starts the studio server invisibly in the background.
-  2. Automatically opens your default web browser to **`http://127.0.0.1:8765/player.html`**.
-  3. No command prompt or console window stays open on your screen.
-- **To stop the background server:**
-  - Double-click **[`stop_studio.bat`](stop_studio.bat)** to terminate the background process and free GPU/RAM.
-
----
-
-#### Option B: Standalone / Offline Mode (Zero Setup Needed)
-If you just want to listen to and inspect the 100 benchmark clips:
-
-- **Double-click [`player.html`](player.html)** directly in Windows File Explorer.
-- Opens as `file:///.../player.html`.
-- All 100 clips across **IndicVoices, GramVaani, Shrutilipi, and Rasa** are preprocessed and playable directly from local disk with word-level click-to-seek, bilingual search, and candidate translations without running any server.
-
----
-
-#### Option C: Terminal / Foreground Mode
-If you prefer running the server directly in a terminal:
+Launch the interactive audio studio and player:
 
 ```bash
 uv run python scripts/serve_studio.py
 ```
-Then navigate to `http://127.0.0.1:8765/player.html`. Keep this terminal open while using live transcription.
+
+Then open `http://127.0.0.1:8765/player.html` in your browser.

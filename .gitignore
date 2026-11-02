@@ -38,3 +38,8 @@ models/**/language_model/
 *.onnx
 *.nemo
 hub/
+
+# Local launchers
+start_studio.bat
+start_studio_silent.vbs
+stop_studio.bat
