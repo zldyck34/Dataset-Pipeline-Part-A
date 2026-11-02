@@ -102,7 +102,7 @@ class IndicTranscribe:
         device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         # bf16 on GPU, fp32 on CPU: bf16 matmul on CPU is slower, not faster.
         dtype = dtype or (torch.bfloat16 if device.startswith("cuda") else torch.float32)
-        model = IndicCanaryForConditionalGeneration.from_pretrained(path, dtype=dtype)
+        model = IndicCanaryForConditionalGeneration.from_pretrained(path, torch_dtype=dtype)
         model = model.to(device).eval()
         return cls(model, IndicCanaryFeatureExtractor.from_pretrained(path, device=device),
                    IndicCanaryTokenizer.from_pretrained(path), device, max_seconds)

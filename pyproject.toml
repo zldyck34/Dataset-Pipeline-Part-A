@@ -7,7 +7,7 @@ requires-python = ">=3.10,<3.13"
 dependencies = [
     "torch",
     "torchaudio",
-    "transformers",
+    "transformers>=4.41.0,<=4.44.2",
     "sentencepiece",
     "soundfile",
     "huggingface-hub",
@@ -23,7 +23,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "datasets>=5.1.0",
+    "datasets",
     "pytest",
 ]
 

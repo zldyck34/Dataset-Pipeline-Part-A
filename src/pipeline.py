@@ -39,11 +39,22 @@ def run(
 ) -> None:
     device = select_device()
 
-    asr_model: ASRModel = get_asr(asr_name, **asr_params)
-    asr_model.load(device)
+    asr_model: ASRModel | None = None
+    aligner_model: AlignerModel | None = None
 
-    aligner_model: AlignerModel = get_aligner(aligner_name, **aligner_params)
-    aligner_model.load(device)
+    def get_loaded_asr() -> ASRModel:
+        nonlocal asr_model
+        if asr_model is None:
+            asr_model = get_asr(asr_name, **asr_params)
+            asr_model.load(device)
+        return asr_model
+
+    def get_loaded_aligner() -> AlignerModel:
+        nonlocal aligner_model
+        if aligner_model is None:
+            aligner_model = get_aligner(aligner_name, **aligner_params)
+            aligner_model.load(device)
+        return aligner_model
 
     t2t_model: T2TModel | None = None
     if t2t_name:
@@ -60,18 +71,54 @@ def run(
     if not clips:
         raise FileNotFoundError(f"No audio files found in {input_dir}")
 
-    for clip in clips:
+    total_clips = len(clips)
+    for idx, clip in enumerate(clips, 1):
         json_out = output_dir / f"{clip.stem}.json"
+        existing_result: ClipResult | None = None
         if json_out.exists():
-            log.info("Skipping %s (output exists)", clip.name)
+            try:
+                existing_result = ClipResult.model_validate_json(
+                    json_out.read_text(encoding="utf-8")
+                )
+            except Exception as e:
+                log.warning("Could not parse existing %s: %s", json_out.name, e)
+                existing_result = None
+
+        if existing_result is not None:
+            # Check if all sentences already have en_text
+            already_translated = (
+                bool(existing_result.sentences)
+                and all(s.en_text is not None for s in existing_result.sentences)
+                and bool(existing_result.translation_method)
+            )
+            if t2t_model is None or already_translated:
+                log.info("[%d/%d] Skipping %s (output exists and up-to-date)", idx, total_clips, clip.name)
+                continue
+
+            log.info("[%d/%d] Enriching existing transcript with T2T for %s", idx, total_clips, clip.name)
+            trans_method = "llm"
+            for s in existing_result.sentences:
+                t2t_res = t2t_model.translate(s.hi_text)
+                s.en_text = t2t_res.en_text
+                s.en_alt = t2t_res.en_alt
+                trans_method = t2t_res.translation_method
+            existing_result.translation_method = trans_method
+            json_out.write_text(
+                existing_result.model_dump_json(indent=2),
+                encoding="utf-8",
+            )
+            log.info("[%d/%d] Updated %s with translations", idx, total_clips, json_out.name)
             continue
 
-        log.info("Processing %s", clip.name)
+        log.info("[%d/%d] Processing %s", idx, total_clips, clip.name)
         wav_path = preprocess(clip, preproc_dir / f"{clip.stem}.wav")
         duration = get_duration(wav_path)
 
-        transcript = asr_model.transcribe(wav_path)
-        alignment = aligner_model.align(wav_path, transcript)
+        asr = get_loaded_asr()
+        aligner = get_loaded_aligner()
+
+        transcript = asr.transcribe(wav_path)
+        alignment = aligner.align(wav_path, transcript)
 
         en_text = None
         en_alt: list[str] = []
