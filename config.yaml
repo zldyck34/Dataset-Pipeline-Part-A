@@ -9,6 +9,14 @@ aligner:
   params:
     model_id: "models/vakyansh-wav2vec2-hindi-him-4200"
 
+punctuation:
+  name: prosody_punct
+  params:
+    pause_comma_threshold: 0.18
+    pause_sentence_threshold: 0.45
+    pitch_reset_threshold: 0.15
+    lengthening_ratio_threshold: 1.35
+
 t2t:
   name: indictrans_llm
   params:

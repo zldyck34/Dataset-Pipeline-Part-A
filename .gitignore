@@ -43,3 +43,7 @@ hub/
 start_studio.bat
 start_studio_silent.vbs
 stop_studio.bat
+
+# Test artifacts
+test_audio/
+test_output/
