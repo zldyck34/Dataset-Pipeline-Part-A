@@ -81,17 +81,14 @@ class T2TPipeline(T2TModel):
         ranked = rank_candidates(hi_text, raw_cands, self.tau_scorer.score)
 
         if ranked:
-            best_candidate = ranked[0][0]
-            alt_candidates = [cand for cand, _ in ranked[1:]]
+            alt_candidates = [cand for cand, _ in ranked]
             best_tau = ranked[0][1]
         else:
-            # Fallback to the base MT translation if LLM generation was empty
-            best_candidate = en_txt
             alt_candidates = []
             best_tau = tau_en
 
         return T2TResult(
-            en_text=best_candidate,
+            en_text=en_txt,
             en_alt=alt_candidates,
             translation_method="llm",
             hi_text=hi_text,
