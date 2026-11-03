@@ -118,6 +118,7 @@ uv run bill-cipher data outputs --with-t2t
 Options:
 - `--config <path>`: Path to custom configuration file (default: `config.yaml`).
 - `--with-t2t`: Enable Text-to-Text simultaneous translation to English.
+- `--overwrite`, `--force`: Force re-processing of clips from scratch (by default, existing output files are automatically enriched with missing metadata such as `hi_punctuated` without re-running heavy ASR).
 - `--verbose`: Enable debug logging.
 
 ---

@@ -275,3 +275,63 @@ def test_tag_question_with_comma_and_question_mark() -> None:
 
     result = punct.punctuate(None, transcript, alignment)
     assert result == "तुम चलोगे, ना?"
+
+
+def test_pipeline_enriches_existing_json_missing_punctuation(tmp_path: Path) -> None:
+    """Verify that existing JSON files without hi_punctuated are automatically enriched."""
+    from unittest.mock import patch
+    import wave, struct, json
+    from src.pipeline import run
+    from src.schema import ClipResult, SentenceOut, WordOut
+
+    input_dir = tmp_path / "inputs"
+    output_dir = tmp_path / "outputs"
+    input_dir.mkdir()
+    output_dir.mkdir()
+
+    dummy_wav = input_dir / "sample1.wav"
+    with wave.open(str(dummy_wav), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(16000)
+        wf.writeframes(struct.pack("<16000h", *([0] * 16000)))
+
+    old_result = ClipResult(
+        audio="preprocessed/sample1.wav",
+        duration=1.0,
+        hi_punctuated=None,
+        sentences=[
+            SentenceOut(
+                hi_text="नमस्ते दुनिया",
+                hi_punctuated=None,
+                hi_start=0.0,
+                hi_end=1.0,
+            )
+        ],
+        hi_words=[
+            WordOut(w="नमस्ते", start=0.0, end=0.4),
+            WordOut(w="दुनिया", start=0.45, end=1.0),
+        ],
+    )
+    json_path = output_dir / "sample1.json"
+    json_path.write_text(old_result.model_dump_json(indent=2), encoding="utf-8")
+
+    with patch("src.pipeline.get_asr") as mock_asr, patch("src.pipeline.get_aligner") as mock_aligner:
+        run(
+            input_dir=input_dir,
+            output_dir=output_dir,
+            asr_name="indic_transcribe",
+            asr_params={},
+            aligner_name="vakyansh",
+            aligner_params={},
+            punct_name="prosody_punct",
+            punct_params={},
+            overwrite=False,
+        )
+        mock_asr.assert_not_called()
+        mock_aligner.assert_not_called()
+
+    updated = json.loads(json_path.read_text(encoding="utf-8"))
+    assert updated.get("hi_punctuated") is not None
+    assert updated["sentences"][0].get("hi_punctuated") is not None
+    assert "नमस्ते" in updated["hi_punctuated"]

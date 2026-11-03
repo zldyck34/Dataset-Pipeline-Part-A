@@ -10,7 +10,7 @@ from src.asr.base import ASRModel
 from src.preprocessing import get_duration, preprocess
 from src.punctuation.base import PunctuationModel
 from src.registry import get_aligner, get_asr, get_punctuation, get_t2t
-from src.schema import ClipResult, SentenceOut, WordOut
+from src.schema import Alignment, ClipResult, SentenceOut, Transcript, WordSpan, WordOut
 from src.t2t.base import T2TModel
 
 log = logging.getLogger(__name__)
@@ -39,6 +39,7 @@ def run(
     punct_params: dict | None = None,
     t2t_name: str | None = None,
     t2t_params: dict | None = None,
+    overwrite: bool = False,
 ) -> None:
     device = select_device()
 
@@ -90,31 +91,62 @@ def run(
                 log.warning("Could not parse existing %s: %s", json_out.name, e)
                 existing_result = None
 
-        if existing_result is not None:
+        if existing_result is not None and not overwrite:
+            needs_punct = (
+                existing_result.hi_punctuated is None
+                or any(s.hi_punctuated is None for s in existing_result.sentences)
+            )
             already_translated = (
                 bool(existing_result.sentences)
                 and all(s.en_text is not None for s in existing_result.sentences)
                 and bool(existing_result.translation_method)
             )
-            if t2t_model is None or already_translated:
+            needs_t2t = (t2t_model is not None and not already_translated)
+
+            if not needs_punct and not needs_t2t:
                 log.info("[%d/%d] Skipping %s (output exists and up-to-date)", idx, total_clips, clip.name)
                 continue
 
-            log.info("[%d/%d] Enriching existing transcript with T2T for %s", idx, total_clips, clip.name)
-            trans_method = "llm"
-            for s in existing_result.sentences:
-                source_text = s.hi_punctuated or s.hi_text
-                t2t_res = t2t_model.translate(source_text)
-                s.en_text = t2t_res.en_text
-                s.en_alt = t2t_res.en_alt
-                trans_method = t2t_res.translation_method
-            existing_result.translation_method = trans_method
-            json_out.write_text(
-                existing_result.model_dump_json(indent=2),
-                encoding="utf-8",
-            )
-            log.info("[%d/%d] Updated %s with translations", idx, total_clips, json_out.name)
-            continue
+            wav_path = preprocess(clip, preproc_dir / f"{clip.stem}.wav")
+            updated = False
+
+            if needs_punct:
+                log.info("[%d/%d] Adding punctuation to existing %s", idx, total_clips, clip.name)
+                if existing_result.sentences and existing_result.hi_words:
+                    words = [WordSpan(word=w.w, start=w.start, end=w.end) for w in existing_result.hi_words]
+                    alignment = Alignment(
+                        start=existing_result.sentences[0].hi_start,
+                        end=existing_result.sentences[0].hi_end,
+                        words=words,
+                    )
+                    transcript = Transcript(text=existing_result.sentences[0].hi_text)
+                    punctuated_text = punct_model.punctuate(wav_path, transcript, alignment)
+                    existing_result.hi_punctuated = punctuated_text
+                    for s in existing_result.sentences:
+                        s.hi_punctuated = punctuated_text
+                    updated = True
+                else:
+                    existing_result = None
+
+            if existing_result is not None and needs_t2t:
+                log.info("[%d/%d] Enriching existing transcript with T2T for %s", idx, total_clips, clip.name)
+                trans_method = "llm"
+                for s in existing_result.sentences:
+                    source_text = s.hi_punctuated or s.hi_text
+                    t2t_res = t2t_model.translate(source_text)
+                    s.en_text = t2t_res.en_text
+                    s.en_alt = t2t_res.en_alt
+                    trans_method = t2t_res.translation_method
+                existing_result.translation_method = trans_method
+                updated = True
+
+            if existing_result is not None and updated:
+                json_out.write_text(
+                    existing_result.model_dump_json(indent=2),
+                    encoding="utf-8",
+                )
+                log.info("[%d/%d] Updated %s with punctuation/translation metadata", idx, total_clips, json_out.name)
+                continue
 
         log.info("[%d/%d] Processing %s", idx, total_clips, clip.name)
         wav_path = preprocess(clip, preproc_dir / f"{clip.stem}.wav")

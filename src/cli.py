@@ -33,6 +33,7 @@ def main() -> None:
         help="Override ASR model to use ('indic_transcribe' or 'whisper_vaani')",
     )
     parser.add_argument("--with-t2t", action="store_true", help="Enable T2T English translation stage")
+    parser.add_argument("--overwrite", "--force", action="store_true", help="Force re-processing of clips even if output JSON exists")
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args()
 
@@ -73,6 +74,7 @@ def main() -> None:
         punct_params=punct_cfg.get("params", {}),
         t2t_name=t2t_name,
         t2t_params=t2t_params,
+        overwrite=args.overwrite,
     )
 
 
