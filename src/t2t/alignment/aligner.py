@@ -54,7 +54,7 @@ class CrossLingualWordAligner:
         try:
             assert self._aligner is not None
             alignments = self._aligner.get_word_aligns(src_words, tgt_words)
-            mwmf_alignments = alignments.get("mwmf", [])
+            mwmf_alignments = alignments.get("itermax", [])
 
             if not mwmf_alignments:
                 return en_txt
