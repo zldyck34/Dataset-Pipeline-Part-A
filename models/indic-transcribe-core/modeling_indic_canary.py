@@ -495,6 +495,10 @@ class IndicCanaryMainModel(nn.Module):
 
 
 class IndicCanaryForConditionalGeneration(PreTrainedModel, GenerationMixin):
+    @classmethod
+    def can_generate(cls) -> bool:
+        return True
+
     config_class = IndicCanaryConfig
     base_model_prefix = "model"
     main_input_name = "input_features"

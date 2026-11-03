@@ -43,3 +43,5 @@ hub/
 start_studio.bat
 start_studio_silent.vbs
 stop_studio.bat
+
+models/whisper-large-v3-vaani-hindi/

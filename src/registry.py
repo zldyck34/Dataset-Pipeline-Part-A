@@ -13,6 +13,13 @@ _ASR_REGISTRY: dict[str, Type[ASRModel]] = {
     "indic_transcribe": IndicTranscribeASR,
 }
 
+# Optional secondary ASR module (src/asr2 - easily removable without affecting pipeline)
+try:
+    from src.asr2.whisper_vaani import WhisperVaaniASR
+    _ASR_REGISTRY["whisper_vaani"] = WhisperVaaniASR
+except ImportError:
+    pass
+
 _ALIGNER_REGISTRY: dict[str, Type[AlignerModel]] = {
     "vakyansh": VakyanshAligner,
 }
