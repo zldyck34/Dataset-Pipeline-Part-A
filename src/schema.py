@@ -34,6 +34,7 @@ class SentenceOut(BaseModel):
     hi_start: float
     hi_end: float
     hi_punctuated: str | None = None
+    hi_text_whisper: Optional[str] = None
     en_text: Optional[str] = None
     en_alt: list[str] = Field(default_factory=list)
 
