@@ -117,8 +117,13 @@ class IndicTranscribeASR(ASRModel):
     def load(self, device: str) -> None:
         self._device = device
         local_candidate = Path(self._model_id)
+        project_root = Path(__file__).resolve().parent.parent.parent
+        project_model = project_root / "models" / "indic-transcribe-core"
+
         if local_candidate.is_dir():
             model_dir = str(local_candidate.resolve())
+        elif project_model.is_dir():
+            model_dir = str(project_model.resolve())
         elif Path("models/indic-transcribe-core").is_dir():
             model_dir = str(Path("models/indic-transcribe-core").resolve())
         else:

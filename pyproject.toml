@@ -19,6 +19,9 @@ dependencies = [
     "scipy>=1.15.3",
     "openai>=3.42.1",
     "python-dotenv>=1.2.4",
+    "hf-xet>=1.8.0",
+    "hf-transfer>=0.1.9",
+    "accelerate>=1.15.0",
 ]
 
 [dependency-groups]

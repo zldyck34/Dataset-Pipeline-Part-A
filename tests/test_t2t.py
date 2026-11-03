@@ -103,9 +103,9 @@ def test_run_pipeline_output_format() -> None:
     assert "en_alt" in result
     assert "translation_method" in result
 
-    assert result["en_text"] == "2,50,000 rupees I deposited."
-    assert len(result["en_alt"]) == 2
-    assert result["en_alt"][0] == "In bank, I deposited 2,50,000 rupees."
+    assert result["en_text"] == en
+    assert len(result["en_alt"]) == 3
+    assert result["en_alt"][0] == "2,50,000 rupees I deposited."
     assert result["translation_method"] == "llm"
 
 

@@ -28,6 +28,10 @@ def main() -> None:
         "--config", type=Path, default=Path("config.yaml"),
         help="Path to config file (default: config.yaml)",
     )
+    parser.add_argument(
+        "--asr", type=str, default=None,
+        help="Override ASR model to use ('indic_transcribe' or 'whisper_vaani')",
+    )
     parser.add_argument("--with-t2t", action="store_true", help="Enable T2T English translation stage")
     parser.add_argument("--overwrite", "--force", action="store_true", help="Force re-processing of clips even if output JSON exists")
     parser.add_argument("--verbose", action="store_true")
@@ -54,11 +58,16 @@ def main() -> None:
         t2t_name = t2t_cfg.get("name", "indictrans_llm")
         t2t_params = t2t_cfg.get("params", {})
 
+    asr_name = args.asr or asr_cfg.get("name", "indic_transcribe")
+    asr_params = asr_cfg.get("params", {})
+    if args.asr == "whisper_vaani" and not asr_params:
+        asr_params = {"model_id": "models/whisper-large-v3-vaani-hindi", "lang": "hi", "temperature": 0.0}
+
     run(
         input_dir=args.input_dir,
         output_dir=args.output_dir,
-        asr_name=asr_cfg.get("name", "indic_transcribe"),
-        asr_params=asr_cfg.get("params", {}),
+        asr_name=asr_name,
+        asr_params=asr_params,
         aligner_name=aligner_cfg.get("name", "vakyansh"),
         aligner_params=aligner_cfg.get("params", {}),
         punct_name=punct_cfg.get("name", "prosody_punct"),
