@@ -8,7 +8,8 @@ import torch
 from src.aligner.base import AlignerModel
 from src.asr.base import ASRModel
 from src.preprocessing import get_duration, preprocess
-from src.registry import get_aligner, get_asr, get_t2t
+from src.punctuation.base import PunctuationModel
+from src.registry import get_aligner, get_asr, get_punctuation, get_t2t
 from src.schema import ClipResult, SentenceOut, WordOut
 from src.t2t.base import T2TModel
 
@@ -34,6 +35,8 @@ def run(
     asr_params: dict,
     aligner_name: str,
     aligner_params: dict,
+    punct_name: str = "prosody_punct",
+    punct_params: dict | None = None,
     t2t_name: str | None = None,
     t2t_params: dict | None = None,
 ) -> None:
@@ -62,6 +65,9 @@ def run(
         t2t_model = get_t2t(t2t_name, **(t2t_params or {}))
         t2t_model.load(device)
 
+    punct_params = punct_params or {}
+    punct_model: PunctuationModel = get_punctuation(punct_name, **punct_params)
+
     output_dir.mkdir(parents=True, exist_ok=True)
     preproc_dir = output_dir / "preprocessed"
 
@@ -85,7 +91,6 @@ def run(
                 existing_result = None
 
         if existing_result is not None:
-            # Check if all sentences already have en_text
             already_translated = (
                 bool(existing_result.sentences)
                 and all(s.en_text is not None for s in existing_result.sentences)
@@ -98,7 +103,8 @@ def run(
             log.info("[%d/%d] Enriching existing transcript with T2T for %s", idx, total_clips, clip.name)
             trans_method = "llm"
             for s in existing_result.sentences:
-                t2t_res = t2t_model.translate(s.hi_text)
+                source_text = s.hi_punctuated or s.hi_text
+                t2t_res = t2t_model.translate(source_text)
                 s.en_text = t2t_res.en_text
                 s.en_alt = t2t_res.en_alt
                 trans_method = t2t_res.translation_method
@@ -119,6 +125,7 @@ def run(
 
         transcript = asr.transcribe(wav_path)
         alignment = aligner.align(wav_path, transcript)
+        punctuated_text = punct_model.punctuate(wav_path, transcript, alignment)
 
         en_text = None
         en_alt: list[str] = []
@@ -126,7 +133,8 @@ def run(
 
         if t2t_model is not None:
             log.info("Translating transcript with T2T pipeline...")
-            t2t_res = t2t_model.translate(transcript.text)
+            text_to_translate = punctuated_text if punctuated_text else transcript.text
+            t2t_res = t2t_model.translate(text_to_translate)
             en_text = t2t_res.en_text
             en_alt = t2t_res.en_alt
             trans_method = t2t_res.translation_method
@@ -139,9 +147,11 @@ def run(
         result = ClipResult(
             audio=relative_audio,
             duration=duration,
+            hi_punctuated=punctuated_text,
             sentences=[
                 SentenceOut(
                     hi_text=transcript.text,
+                    hi_punctuated=punctuated_text,
                     hi_start=alignment.start,
                     hi_end=alignment.end,
                     en_text=en_text,
@@ -155,9 +165,8 @@ def run(
             translation_method=trans_method,
         )
 
-        # Validate via Pydantic, then write
         json_out.write_text(
             result.model_dump_json(indent=2),
             encoding="utf-8",
         )
-        log.info("Wrote %s", json_out)
+        log.info("Wrote %s with punctuated transcript: %s", json_out, punctuated_text)

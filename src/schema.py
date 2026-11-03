@@ -33,6 +33,7 @@ class SentenceOut(BaseModel):
     hi_text: str
     hi_start: float
     hi_end: float
+    hi_punctuated: str | None = None
     en_text: Optional[str] = None
     en_alt: list[str] = Field(default_factory=list)
 
@@ -46,6 +47,7 @@ class WordOut(BaseModel):
 class ClipResult(BaseModel):
     audio: str
     duration: float
+    hi_punctuated: str | None = None
     sentences: list[SentenceOut]
     hi_words: list[WordOut]
     translation_method: Optional[str] = "llm"

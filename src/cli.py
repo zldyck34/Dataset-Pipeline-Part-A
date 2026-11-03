@@ -20,7 +20,7 @@ def _load_config(path: Path) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(
         prog="bill-cipher",
-        description="Hindi audio pipeline: preprocess -> ASR -> align -> T2T translation -> JSON",
+        description="Hindi audio pipeline: preprocess -> ASR -> align -> punctuate -> T2T translation -> JSON",
     )
     parser.add_argument("input_dir", type=Path, help="Directory of audio clips")
     parser.add_argument("output_dir", type=Path, help="Directory for JSON outputs")
@@ -48,6 +48,7 @@ def main() -> None:
     cfg = _load_config(args.config) if args.config.exists() else {}
     asr_cfg = cfg.get("asr", {})
     aligner_cfg = cfg.get("aligner", {})
+    punct_cfg = cfg.get("punctuation", {})
     t2t_cfg = cfg.get("t2t", {})
 
     t2t_name = None
@@ -68,6 +69,8 @@ def main() -> None:
         asr_params=asr_params,
         aligner_name=aligner_cfg.get("name", "vakyansh"),
         aligner_params=aligner_cfg.get("params", {}),
+        punct_name=punct_cfg.get("name", "prosody_punct"),
+        punct_params=punct_cfg.get("params", {}),
         t2t_name=t2t_name,
         t2t_params=t2t_params,
     )

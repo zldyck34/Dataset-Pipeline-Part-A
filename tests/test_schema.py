@@ -9,9 +9,11 @@ def test_clip_result_schema() -> None:
     result = ClipResult(
         audio="audio/rec-000123.wav",
         duration=41.36,
+        hi_punctuated="नमस्ते, दुनिया!",
         sentences=[
             SentenceOut(
-                hi_text="नमस्ते दुनिया।",
+                hi_text="नमस्ते दुनिया",
+                hi_punctuated="नमस्ते, दुनिया!",
                 hi_start=0.42,
                 hi_end=4.10,
                 en_text="Hello world.",
@@ -20,7 +22,7 @@ def test_clip_result_schema() -> None:
         ],
         hi_words=[
             WordOut(w="नमस्ते", start=0.42, end=0.71),
-            WordOut(w="दुनिया।", start=0.72, end=1.10),
+            WordOut(w="दुनिया", start=0.72, end=1.10),
         ],
         translation_method="llm",
     )
@@ -30,8 +32,10 @@ def test_clip_result_schema() -> None:
 
     assert parsed["audio"] == "audio/rec-000123.wav"
     assert parsed["duration"] == 41.36
+    assert parsed["hi_punctuated"] == "नमस्ते, दुनिया!"
     assert len(parsed["sentences"]) == 1
-    assert parsed["sentences"][0]["hi_text"] == "नमस्ते दुनिया।"
+    assert parsed["sentences"][0]["hi_text"] == "नमस्ते दुनिया"
+    assert parsed["sentences"][0]["hi_punctuated"] == "नमस्ते, दुनिया!"
     assert parsed["sentences"][0]["hi_start"] == 0.42
     assert parsed["sentences"][0]["hi_end"] == 4.10
     assert parsed["sentences"][0]["en_text"] == "Hello world."
@@ -53,6 +57,7 @@ def test_no_extra_fields() -> None:
         duration=1.0,
         sentences=[],
         hi_words=[],
+        hi_punctuated="परीक्षण।",
     )
     keys = set(json.loads(result.model_dump_json()).keys())
-    assert keys == {"audio", "duration", "sentences", "hi_words", "translation_method"}
+    assert keys == {"audio", "duration", "sentences", "hi_words", "hi_punctuated", "translation_method"}
