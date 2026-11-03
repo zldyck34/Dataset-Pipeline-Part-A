@@ -77,14 +77,8 @@ class T2TPipeline(T2TModel):
             tau_en=tau_en,
         )
 
-        # Step 5: Filter candidates passing basic checks
-        valid_cands = [c for c in raw_cands if passes_basic_checks(hi_text, c, en_txt)]
-        if not valid_cands and raw_cands:
-            # If all failed strict checks, retain raw candidates as fallback
-            valid_cands = raw_cands
-
         # Step 6: Rank candidates by Tau score
-        ranked = rank_candidates(hi_text, valid_cands, self.tau_scorer.score) if valid_cands else []
+        ranked = rank_candidates(hi_text, raw_cands, self.tau_scorer.score)
 
         if ranked:
             best_candidate = ranked[0][0]
@@ -113,32 +107,22 @@ def run_pipeline(
     tau_fn: Optional[Callable[[str, str], float]] = None,
     generator: Optional[LLMCandidateGenerator] = None,
 ) -> dict:
-    """Refined pipeline function executing candidate generation and Tau ranking.
-
-    Returns the clean metadata format:
-    {
-        "en_text": "<best monotonic English translation>",
-        "en_alt": ["<candidate 2>", "<candidate 3>"],
-        "translation_method": "llm"
-    }
-    """
     _tau = tau_fn or tau
     _gen = generator or LLMCandidateGenerator()
 
     tau_en = _tau(hi_txt, en_txt)
     raw_cands = _gen.generate_candidates(hi_txt, en_txt, ali_en_txt, tau_en)
 
-    cands = [c for c in raw_cands if passes_basic_checks(hi_txt, c, en_txt)]
+    cands = [c for c in raw_cands]
     if not cands and raw_cands:
         cands = raw_cands
 
-    ranked = rank_candidates(hi_txt, cands, _tau) if cands else []
+    ranked = rank_candidates(hi_txt, cands, _tau)
 
-    best = ranked[0][0] if ranked else en_txt
     alts = [c for c, _ in ranked]
 
     return {
-        "en_text": translate(hi_txt),
+        "en_text": en_txt,
         "en_alt": alts,
         "translation_method": "llm",
     }

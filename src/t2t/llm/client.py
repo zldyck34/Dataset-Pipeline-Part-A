@@ -100,9 +100,8 @@ def call_llm(
 
 
 def parse_json(text: str) -> dict:
-    """Extract and parse JSON object from LLM response text."""
     text = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.MULTILINE).strip()
     start, end = text.find("{"), text.rfind("}")
     if start == -1 or end == -1:
-        raise ValueError("No JSON object found in response")
-    return json.loads(text[start : end + 1])
+        raise ValueError("no JSON object found")
+    return json.loads(text[start:end + 1])

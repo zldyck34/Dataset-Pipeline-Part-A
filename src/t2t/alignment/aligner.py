@@ -37,33 +37,26 @@ class CrossLingualWordAligner:
                 device=self.device,
             )
 
-    def align(self, hi_txt: str, en_txt: str) -> str:
-        """Produce reordered English words matching the Hindi source order."""
-        if not hi_txt or not en_txt:
-            return en_txt
-
-        if self._aligner is None:
-            self.load()
+    def align(hi_txt: str, en_txt:str):
+        aligner = SentenceAligner(
+            model='xlmr',
+            token_type='bpe',
+            matching_methods='mai',
+            device='cuda' if torch.cuda.is_available() else 'cpu'
+        )
 
         src_words = hi_txt.split()
-        tgt_words = en_txt.split()
+        trgt_words = en_txt.split()
 
-        if not src_words or not tgt_words:
-            return en_txt
+        alignments = aligner.get_word_aligns(src_words, trgt_words)
 
-        try:
-            assert self._aligner is not None
-            alignments = self._aligner.get_word_aligns(src_words, tgt_words)
-            mwmf_alignments = alignments.get("itermax", [])
+        mwmf_alignments = alignments["itermax"]
 
-            if not mwmf_alignments:
-                return en_txt
+        print(mwmf_alignments)
+        for src_idx, tgt_idx in mwmf_alignments:
+            print(f"{src_words[src_idx]} -> {trgt_words[tgt_idx]}")
 
-            reordered = [tgt_words[tgt_idx] for _, tgt_idx in mwmf_alignments if tgt_idx < len(tgt_words)]
-            return " ".join(reordered) if reordered else en_txt
-        except Exception as e:
-            log.warning("Word alignment failed (%s), returning original English text", e)
-            return en_txt
+        return " ".join([trgt_words[idx] for _, idx in mwmf_alignments])
 
 
 # Convenience function matching the notebook API
