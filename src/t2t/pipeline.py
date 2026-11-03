@@ -135,10 +135,10 @@ def run_pipeline(
     ranked = rank_candidates(hi_txt, cands, _tau) if cands else []
 
     best = ranked[0][0] if ranked else en_txt
-    alts = [c for c, _ in ranked[1:]]
+    alts = [c for c, _ in ranked]
 
     return {
-        "en_text": best,
+        "en_text": translate(hi_txt),
         "en_alt": alts,
         "translation_method": "llm",
     }
