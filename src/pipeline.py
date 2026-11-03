@@ -103,7 +103,8 @@ def run(
             log.info("[%d/%d] Enriching existing transcript with T2T for %s", idx, total_clips, clip.name)
             trans_method = "llm"
             for s in existing_result.sentences:
-                t2t_res = t2t_model.translate(s.hi_text)
+                source_text = s.hi_punctuated or s.hi_text
+                t2t_res = t2t_model.translate(source_text)
                 s.en_text = t2t_res.en_text
                 s.en_alt = t2t_res.en_alt
                 trans_method = t2t_res.translation_method
@@ -132,7 +133,8 @@ def run(
 
         if t2t_model is not None:
             log.info("Translating transcript with T2T pipeline...")
-            t2t_res = t2t_model.translate(transcript.text)
+            text_to_translate = punctuated_text if punctuated_text else transcript.text
+            t2t_res = t2t_model.translate(text_to_translate)
             en_text = t2t_res.en_text
             en_alt = t2t_res.en_alt
             trans_method = t2t_res.translation_method

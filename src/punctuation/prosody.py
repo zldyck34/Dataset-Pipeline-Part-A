@@ -30,6 +30,17 @@ CONJUNCTION_TOKENS = {
 }
 
 # Interrogative markers in Hindi and English
+
+# Hindi postpositions / case markers (never place a comma directly before these)
+POSTPOSITIONS = {
+    "ने", "को", "से", "का", "के", "की", "में", "पर", "पे", "तक", "लिए", "बारे",
+}
+
+# Tag questions and conversational confirmation markers
+TAG_QUESTIONS = {
+    "ना", "हैना", "haina", "right", "correct",
+}
+
 QUESTION_WORDS = {
     "क्या", "कहाँ", "कैसे", "क्यों", "कब", "किसने", "किसको", "किसका", "कितना",
     "कितने", "कितनी", "किधर", "what", "where", "how", "why", "when", "who", "which",
@@ -175,6 +186,19 @@ class ProsodyPunctuation(PunctuationModel):
                     or (dur_ratio >= self.strong_lengthening_ratio)
                 )
 
+                # Reduplication guard: never separate repeated words ('धीरे धीरे') or echo pairs ('चाय वाय')
+                if self._is_reduplication(curr_word.word, next_word.word):
+                    continue
+
+                # Postposition guard: never place comma directly before a postposition ('राम ने', not 'राम, ने')
+                if self._is_postposition(next_word.word):
+                    continue
+
+                # Sentence-final tag question: 'तुम चलोगे, ना?'
+                if i == n - 2 and self._is_tag_question(next_word.word) and gap >= 0.10:
+                    output_tokens[i] += ","
+                    continue
+
                 if is_vocative and not _is_grammatical_word and not self._is_tight_compound(curr_word.word, next_word.word):
                     output_tokens[i] += ","
                     continue
@@ -192,7 +216,11 @@ class ProsodyPunctuation(PunctuationModel):
 
                 # ── General Minor Pause ─────────────────────────────────────────
                 if gap >= self.pause_comma_threshold:
-                    if not self._is_auxiliary_attachment(curr_word.word, next_word.word):
+                    if (
+                        not self._is_auxiliary_attachment(curr_word.word, next_word.word)
+                        and not self._is_postposition(next_word.word)
+                        and not self._is_reduplication(curr_word.word, next_word.word)
+                    ):
                         output_tokens[i] += ","
                         continue
 
@@ -202,7 +230,12 @@ class ProsodyPunctuation(PunctuationModel):
                 terminator = self._determine_sentence_terminator(clause_words, pitch_contour)
                 output_tokens[i] += terminator
 
-        return " ".join(output_tokens)
+        res = " ".join(output_tokens)
+        import re
+        # Clean up any malformed punctuation combinations (e.g. ',।' -> '।', ',?' -> '?', ',.' -> '.')
+        res = re.sub(r",+\s*([।\.\?!])", r"\1", res)
+        res = re.sub(r",+", ",", res)
+        return res
 
     # ------------------------------------------------------------------
     # Internal helpers
@@ -266,8 +299,8 @@ class ProsodyPunctuation(PunctuationModel):
         """Determine '?', '।', or '.' for the clause end."""
         words_set = {w.word.strip().lower() for w in clause_words}
 
-        # 1. Lexical interrogative markers
-        if any(qw in words_set for qw in QUESTION_WORDS):
+        # 1. Lexical interrogative markers or tag questions
+        if any(qw in words_set for qw in QUESTION_WORDS) or any(self._is_tag_question(w.word) for w in clause_words):
             return "?"
 
         # 2. Acoustic: terminal rising F0
@@ -306,6 +339,29 @@ class ProsodyPunctuation(PunctuationModel):
             "रहा", "रही", "रहे", "सकता", "सकती", "सकते",
         }
         return w2.strip() in auxiliaries
+
+    def _is_postposition(self, word: str) -> bool:
+        """Prevent false commas directly before Hindi case markers / postpositions."""
+        return word.strip() in POSTPOSITIONS
+
+    def _is_reduplication(self, w1: str, w2: str) -> bool:
+        """Detect exact reduplication ('धीरे धीरे') and echo-word pairs ('चाय वाय')."""
+        w1_clean = w1.strip().lower()
+        w2_clean = w2.strip().lower()
+        if not w1_clean or not w2_clean:
+            return False
+        # Exact repetition (e.g. धीरे धीरे, बार बार, कभी कभी, चलते चलते)
+        if w1_clean == w2_clean:
+            return True
+        # Echo-word reduplication (w2 starts with 'व' replacing w1's first character)
+        if len(w1_clean) >= 2 and len(w2_clean) >= 2 and w2_clean.startswith("व"):
+            if w2_clean[1:] == w1_clean[1:] or (len(w1_clean) > 2 and w2_clean[1:] == w1_clean[2:]):
+                return True
+        return False
+
+    def _is_tag_question(self, word: str) -> bool:
+        """Check if word is a sentence-final tag question confirmation."""
+        return word.strip().lower() in TAG_QUESTIONS
 
     def _is_tight_compound(self, w1: str, w2: str) -> bool:
         """Naturally bonded pairs that must not be split without a larger pause."""

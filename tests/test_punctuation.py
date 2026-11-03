@@ -221,3 +221,57 @@ def test_hinglish_code_mixed_transcript() -> None:
     assert "सुनो," in result
     # Last word is Latin ("project") → period, not Purna Viram
     assert result.endswith(".")
+
+
+def test_reduplication_guard_no_comma() -> None:
+    """Test that repeated words (धीरे धीरे) are never separated by a comma even with a pause."""
+    punct = ProsodyPunctuation()
+    words = [
+        WordSpan(word="गाड़ी", start=0.0, end=0.35),
+        WordSpan(word="धीरे", start=0.40, end=0.75),
+        # 0.20s pause between identical words (normally triggers comma)
+        WordSpan(word="धीरे", start=0.95, end=1.30),
+        WordSpan(word="चलाओ", start=1.35, end=1.75),
+    ]
+    alignment = Alignment(start=0.0, end=1.75, words=words)
+    transcript = Transcript(text="गाड़ी धीरे धीरे चलाओ")
+
+    result = punct.punctuate(None, transcript, alignment)
+    assert "धीरे धीरे" in result
+    assert "धीरे," not in result
+    assert result == "गाड़ी धीरे धीरे चलाओ।"
+
+
+def test_postposition_guard_no_comma() -> None:
+    """Test that postpositions (ने, को, से, में, पर) never have a comma directly before them."""
+    punct = ProsodyPunctuation()
+    words = [
+        WordSpan(word="राम", start=0.0, end=0.40),
+        # 0.22s hesitation pause before case marker 'ने'
+        WordSpan(word="ने", start=0.62, end=0.75),
+        WordSpan(word="किताब", start=0.78, end=1.10),
+        WordSpan(word="पढ़ी", start=1.12, end=1.45),
+    ]
+    alignment = Alignment(start=0.0, end=1.45, words=words)
+    transcript = Transcript(text="राम ने किताब पढ़ी")
+
+    result = punct.punctuate(None, transcript, alignment)
+    assert "राम ने" in result
+    assert "राम," not in result
+    assert result == "राम ने किताब पढ़ी।"
+
+
+def test_tag_question_with_comma_and_question_mark() -> None:
+    """Test tag questions (e.g. 'तुम चलोगे ना' -> 'तुम चलोगे, ना?')."""
+    punct = ProsodyPunctuation()
+    words = [
+        WordSpan(word="तुम", start=0.0, end=0.25),
+        WordSpan(word="चलोगे", start=0.28, end=0.65),
+        # Pause before final tag 'ना' (0.15s)
+        WordSpan(word="ना", start=0.80, end=1.05),
+    ]
+    alignment = Alignment(start=0.0, end=1.05, words=words)
+    transcript = Transcript(text="तुम चलोगे ना")
+
+    result = punct.punctuate(None, transcript, alignment)
+    assert result == "तुम चलोगे, ना?"
