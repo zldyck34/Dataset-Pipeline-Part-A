@@ -138,7 +138,7 @@ def run_pipeline(
     alts = [c for c, _ in ranked]
 
     return {
-        "en_text": translate(hi_txt),
+        "en_text": en_txt,
         "en_alt": alts,
         "translation_method": "llm",
     }
