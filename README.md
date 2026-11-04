@@ -121,6 +121,12 @@ Options:
 - `--overwrite`, `--force`: Force re-processing of clips from scratch (by default, existing output files are automatically enriched with missing metadata such as `hi_punctuated` without re-running heavy ASR).
 - `--verbose`: Enable debug logging.
 
+#### Reproducibility & Offline Rebuild:
+Rebuild every record from the source audio + archived transcripts/translations and verify 100% byte-identical checksums:
+```bash
+uv run python scripts/rebuild.py
+```
+
 ---
 
 ## Supported Media Formats
