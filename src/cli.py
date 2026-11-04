@@ -34,6 +34,14 @@ def main() -> None:
     )
     parser.add_argument("--with-t2t", action="store_true", help="Enable T2T English translation stage")
     parser.add_argument("--overwrite", "--force", action="store_true", help="Force re-processing of clips even if output JSON exists")
+    parser.add_argument(
+        "--num-shards", type=int, default=1,
+        help="Total number of parallel worker shards across GPUs or nodes (default: 1)",
+    )
+    parser.add_argument(
+        "--shard-id", type=int, default=0,
+        help="Zero-based shard index for this worker process (0 to num-shards - 1, default: 0)",
+    )
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args()
 
@@ -75,6 +83,8 @@ def main() -> None:
         t2t_name=t2t_name,
         t2t_params=t2t_params,
         overwrite=args.overwrite,
+        shard_id=args.shard_id,
+        num_shards=args.num_shards,
     )
 
 
