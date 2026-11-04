@@ -7,6 +7,7 @@ from src.aligner.vakyansh import VakyanshAligner
 from src.asr.base import ASRModel
 from src.asr.indic_transcribe import IndicTranscribeASR
 from src.punctuation.base import PunctuationModel
+from src.punctuation.cadence import CadencePunctuation
 from src.punctuation.prosody import ProsodyPunctuation
 from src.t2t.base import T2TModel
 from src.t2t.pipeline import T2TPipeline
@@ -28,6 +29,7 @@ _ALIGNER_REGISTRY: dict[str, Type[AlignerModel]] = {
 
 _PUNCTUATION_REGISTRY: dict[str, Type[PunctuationModel]] = {
     "prosody_punct": ProsodyPunctuation,
+    "cadence": CadencePunctuation,
 }
 
 _T2T_REGISTRY: dict[str, Type[T2TModel]] = {

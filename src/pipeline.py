@@ -52,6 +52,8 @@ def run(
     punct_params: dict | None = None,
     t2t_name: str | None = None,
     t2t_params: dict | None = None,
+    with_cadence: bool = False,
+    cadence_model_name: str = "ai4bharat/Cadence",
     overwrite: bool = False,
     shard_id: int = 0,
     num_shards: int = 1,
@@ -88,6 +90,14 @@ def run(
 
     punct_params = punct_params or {}
     punct_model: PunctuationModel = get_punctuation(punct_name, **punct_params)
+
+    cadence_model: PunctuationModel | None = None
+    if with_cadence:
+        log.info("Enabling Cadence punctuation model (%s) for dual-engine evaluation", cadence_model_name)
+        try:
+            cadence_model = get_punctuation("cadence", model_name=cadence_model_name, device=device)
+        except Exception as e:
+            log.warning("Could not initialize Cadence punctuation model: %s", e)
 
     output_dir.mkdir(parents=True, exist_ok=True)
     preproc_dir = output_dir / "preprocessed"
@@ -126,13 +136,11 @@ def run(
         tmp_path.replace(target_path)
 
     for idx, clip in enumerate(clips, 1):
-        # Periodic memory defragmentation every 50 clips
         if idx % 50 == 0:
             gc.collect()
             if torch.cuda.is_available():
                 torch.cuda.empty_cache()
 
-        # Periodic throughput & ETA status logging
         now = time.monotonic()
         if now - last_log_time >= 30.0 or (idx % 25 == 0 and idx > 1):
             elapsed = now - start_time
@@ -162,6 +170,7 @@ def run(
                 needs_punct = (
                     existing_result.hi_punctuated is None
                     or any(s.hi_punctuated is None for s in existing_result.sentences)
+                    or (with_cadence and existing_result.hi_punctuated_cadence is None)
                 )
                 already_translated = (
                     bool(existing_result.sentences)
@@ -189,10 +198,21 @@ def run(
                             words=words,
                         )
                         transcript = Transcript(text=existing_result.sentences[0].hi_text)
-                        punctuated_text = punct_model.punctuate(wav_path, transcript, alignment)
-                        existing_result.hi_punctuated = punctuated_text
+                        prosody_text = punct_model.punctuate(wav_path, transcript, alignment)
+                        cadence_text = None
+                        if cadence_model is not None:
+                            try:
+                                cadence_text = cadence_model.punctuate(wav_path, transcript, alignment)
+                            except Exception as e:
+                                log.warning("Cadence punctuation error: %s", e)
+
+                        existing_result.hi_punctuated = prosody_text
+                        existing_result.hi_punctuated_prosody = prosody_text
+                        existing_result.hi_punctuated_cadence = cadence_text
                         for s in existing_result.sentences:
-                            s.hi_punctuated = punctuated_text
+                            s.hi_punctuated = prosody_text
+                            s.hi_punctuated_prosody = prosody_text
+                            s.hi_punctuated_cadence = cadence_text
                         updated = True
                     else:
                         existing_result = None
@@ -225,7 +245,14 @@ def run(
 
             transcript = asr.transcribe(wav_path)
             alignment = aligner.align(wav_path, transcript)
-            punctuated_text = punct_model.punctuate(wav_path, transcript, alignment)
+            
+            prosody_text = punct_model.punctuate(wav_path, transcript, alignment)
+            cadence_text = None
+            if cadence_model is not None:
+                try:
+                    cadence_text = cadence_model.punctuate(wav_path, transcript, alignment)
+                except Exception as e:
+                    log.warning("Cadence punctuation error on %s: %s", clip.name, e)
 
             en_text = None
             en_alt: list[str] = []
@@ -247,11 +274,15 @@ def run(
             result = ClipResult(
                 audio=relative_audio,
                 duration=duration,
-                hi_punctuated=punctuated_text,
+                hi_punctuated=prosody_text,
+                hi_punctuated_prosody=prosody_text,
+                hi_punctuated_cadence=cadence_text,
                 sentences=[
                     SentenceOut(
                         hi_text=transcript.text,
-                        hi_punctuated=punctuated_text,
+                        hi_punctuated=prosody_text,
+                        hi_punctuated_prosody=prosody_text,
+                        hi_punctuated_cadence=cadence_text,
                         hi_start=alignment.start,
                         hi_end=alignment.end,
                         en_text=en_text,
@@ -267,7 +298,7 @@ def run(
 
             atomic_write_json(json_out, result)
             processed_count += 1
-            log.info("Wrote %s with punctuated transcript: %s", json_out.name, punctuated_text)
+            log.info("Wrote %s (Prosody: %s | Cadence: %s)", json_out.name, prosody_text, cadence_text or "N/A")
 
         except Exception as err:
             failed_count += 1

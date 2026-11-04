@@ -335,3 +335,146 @@ def test_pipeline_enriches_existing_json_missing_punctuation(tmp_path: Path) -> 
     assert updated.get("hi_punctuated") is not None
     assert updated["sentences"][0].get("hi_punctuated") is not None
     assert "नमस्ते" in updated["hi_punctuated"]
+
+
+def test_spontaneous_speech_hesitations_no_spurious_punctuation() -> None:
+    """Test that real speech hesitation pauses on non-terminal words (कोई, हमें, से, दिल्ली)
+    do not trigger full stops (।), question marks (?), or vocative commas.
+    """
+    punct = ProsodyPunctuation()
+    words_data = [
+        {"w": "कोई", "start": 0, "end": 0.12},
+        # 1.18s hesitation pause after pronoun 'कोई' -> MUST NOT terminate sentence with '।'
+        {"w": "गाड़ी", "start": 1.3, "end": 1.58},
+        {"w": "हमें", "start": 1.68, "end": 1.9},
+        # 0.94s pause after oblique pronoun 'हमें' -> MUST NOT terminate sentence with '।'
+        {"w": "निर्धारित", "start": 2.84, "end": 3.48},
+        # Adjective modifying 'समय' with 0.04s gap -> MUST NOT take vocative comma
+        {"w": "समय", "start": 3.52, "end": 3.82},
+        {"w": "से", "start": 3.92, "end": 4.1},
+        # 0.73s pause after postposition 'से' -> MUST NOT terminate or become question '?'
+        {"w": "बुक", "start": 4.83, "end": 5.05},
+        {"w": "कर", "start": 5.07, "end": 5.19},
+        {"w": "दिया", "start": 5.31, "end": 5.47},
+        {"w": "जाए", "start": 5.57, "end": 5.77},
+        # Subordinate conjunction 'जिससे' -> SHOULD take comma before it
+        {"w": "जिससे", "start": 5.81, "end": 6.11},
+        {"w": "हम", "start": 6.23, "end": 7.07},
+        {"w": "उदयपुरा", "start": 7.19, "end": 7.63},
+        {"w": "से", "start": 7.83, "end": 7.93},
+        # Stutter repetition 'दिल्ली दिल्ली' -> MUST NOT be split by '।' or comma
+        {"w": "दिल्ली", "start": 9.13, "end": 9.41},
+        {"w": "दिल्ली", "start": 10.41, "end": 10.67},
+        {"w": "स्टेशन", "start": 10.73, "end": 11.29},
+        {"w": "जा", "start": 11.93, "end": 12.11},
+        {"w": "पाएँ", "start": 12.19, "end": 12.45},
+        {"w": "इसके", "start": 12.59, "end": 12.87},
+        {"w": "लिए", "start": 12.97, "end": 13.13},
+        {"w": "हमें", "start": 13.25, "end": 13.69}
+    ]
+    words = [WordSpan(word=d["w"], start=d["start"], end=d["end"]) for d in words_data]
+    alignment = Alignment(start=0, end=13.69, words=words)
+    transcript = Transcript(text=" ".join(w.word for w in words))
+
+    result = punct.punctuate(None, transcript, alignment)
+
+    # Assertions ensuring zero broken fragments and zero accidental question marks
+    assert "कोई।" not in result
+    assert "गाड़ी हमें।" not in result
+    assert "हमें निर्धारित" in result
+    assert "से?" not in result
+    assert "स्टेशन?" not in result
+    assert "निर्धारित," not in result
+    assert "दिल्ली। दिल्ली" not in result
+    assert "?" not in result
+    assert "बुक कर दिया जाए, जिससे" in result
+    assert result.endswith("।")
+
+
+
+def test_morphological_verb_multi_sentence() -> None:
+    """Test that open-vocabulary verbs with inflectional suffixes (e.g. पहुंचे)
+    trigger clean sentence boundaries on major pause without hallucination.
+    """
+    punct = ProsodyPunctuation()
+    words_data = [
+        {"w": "हम", "start": 0.0, "end": 0.20},
+        {"w": "कल", "start": 0.22, "end": 0.40},
+        {"w": "दिल्ली", "start": 0.42, "end": 0.80},
+        {"w": "पहुंचे", "start": 0.82, "end": 1.20},
+        # 0.85s pause after verb पहुंचे
+        {"w": "वहाँ", "start": 2.05, "end": 2.30},
+        {"w": "बहुत", "start": 2.32, "end": 2.50},
+        {"w": "बारिश", "start": 2.52, "end": 2.80},
+        {"w": "थी", "start": 2.82, "end": 3.10},
+    ]
+    words = [WordSpan(word=d["w"], start=d["start"], end=d["end"]) for d in words_data]
+    alignment = Alignment(start=0.0, end=3.10, words=words)
+    transcript = Transcript(text="हम कल दिल्ली पहुंचे वहाँ बहुत बारिश थी")
+
+    result = punct.punctuate(None, transcript, alignment)
+    assert result == "हम कल दिल्ली पहुंचे। वहाँ बहुत बारिश थी।"
+
+
+def test_indirect_question_terminates_with_purna_viram() -> None:
+    """Test that indirect speech clauses (e.g. 'मुझे नहीं पता कि वह कब आएगा')
+    terminate with Purna Viram (।), NOT a question mark (?).
+    """
+    punct = ProsodyPunctuation()
+    words_data = [
+        {"w": "मुझे", "start": 0.0, "end": 0.20},
+        {"w": "नहीं", "start": 0.22, "end": 0.40},
+        {"w": "पता", "start": 0.42, "end": 0.60},
+        {"w": "कि", "start": 0.62, "end": 0.75},
+        {"w": "वह", "start": 0.78, "end": 0.95},
+        {"w": "कब", "start": 0.98, "end": 1.15},
+        {"w": "आएगा", "start": 1.18, "end": 1.50},
+    ]
+    words = [WordSpan(word=d["w"], start=d["start"], end=d["end"]) for d in words_data]
+    alignment = Alignment(start=0.0, end=1.50, words=words)
+    transcript = Transcript(text="मुझे नहीं पता कि वह कब आएगा")
+
+    result = punct.punctuate(None, transcript, alignment)
+    assert result == "मुझे नहीं पता कि वह कब आएगा।"
+    assert "?" not in result
+
+
+def test_postposition_phrase_no_spurious_commas() -> None:
+    """Test that phrases with compound postpositions ('शहर के लिए निकल जब दोनो भाई')
+    do not have commas placed before or after 'के लिए'.
+    """
+    punct = ProsodyPunctuation()
+    words_data = [
+        {"w": "शहर", "start": 0.0, "end": 0.55},
+        {"w": "के", "start": 0.58, "end": 0.68},
+        {"w": "लिए", "start": 0.70, "end": 0.90},
+        {"w": "निकल", "start": 1.30, "end": 1.60},
+        {"w": "जब", "start": 1.65, "end": 1.80},
+        {"w": "दोनो", "start": 1.83, "end": 2.10},
+        {"w": "भाई", "start": 2.12, "end": 2.55},
+    ]
+    words = [WordSpan(word=d["w"], start=d["start"], end=d["end"]) for d in words_data]
+    alignment = Alignment(start=0.0, end=2.55, words=words)
+    transcript = Transcript(text="शहर के लिए निकल जब दोनो भाई")
+
+    result = punct.punctuate(None, transcript, alignment)
+    assert "के लिए," not in result
+    assert "शहर," not in result
+    assert result == "शहर के लिए निकल जब दोनो भाई।"
+
+
+def test_cadence_punctuation_registry() -> None:
+    """Verify CadencePunctuation is registered and instantiable from registry."""
+    from src.registry import get_punctuation
+    from src.punctuation.cadence import CadencePunctuation
+
+    model = get_punctuation("cadence", model_name="ai4bharat/Cadence")
+    assert isinstance(model, CadencePunctuation)
+    assert model.model_name == "ai4bharat/Cadence"
+
+    # Fallback when weights are not downloaded
+    alignment = Alignment(start=0.0, end=1.0, words=[WordSpan(word="परीक्षण", start=0.0, end=1.0)])
+    transcript = Transcript(text="परीक्षण")
+    # punctuate should return gracefully without crashing even if offline
+    res = model.punctuate(None, transcript, alignment)
+    assert isinstance(res, str)

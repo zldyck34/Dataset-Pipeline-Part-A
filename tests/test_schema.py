@@ -10,10 +10,14 @@ def test_clip_result_schema() -> None:
         audio="audio/rec-000123.wav",
         duration=41.36,
         hi_punctuated="नमस्ते, दुनिया!",
+        hi_punctuated_prosody="नमस्ते, दुनिया!",
+        hi_punctuated_cadence="नमस्ते, दुनिया!",
         sentences=[
             SentenceOut(
                 hi_text="नमस्ते दुनिया",
                 hi_punctuated="नमस्ते, दुनिया!",
+                hi_punctuated_prosody="नमस्ते, दुनिया!",
+                hi_punctuated_cadence="नमस्ते, दुनिया!",
                 hi_start=0.42,
                 hi_end=4.10,
                 en_text="Hello world.",
@@ -33,6 +37,8 @@ def test_clip_result_schema() -> None:
     assert parsed["audio"] == "audio/rec-000123.wav"
     assert parsed["duration"] == 41.36
     assert parsed["hi_punctuated"] == "नमस्ते, दुनिया!"
+    assert parsed["hi_punctuated_prosody"] == "नमस्ते, दुनिया!"
+    assert parsed["hi_punctuated_cadence"] == "नमस्ते, दुनिया!"
     assert len(parsed["sentences"]) == 1
     assert parsed["sentences"][0]["hi_text"] == "नमस्ते दुनिया"
     assert parsed["sentences"][0]["hi_punctuated"] == "नमस्ते, दुनिया!"
@@ -60,4 +66,8 @@ def test_no_extra_fields() -> None:
         hi_punctuated="परीक्षण।",
     )
     keys = set(json.loads(result.model_dump_json()).keys())
-    assert keys == {"audio", "duration", "sentences", "hi_words", "hi_punctuated", "translation_method"}
+    expected = {
+        "audio", "duration", "sentences", "hi_words", "hi_punctuated",
+        "hi_punctuated_prosody", "hi_punctuated_cadence", "translation_method",
+    }
+    assert keys == expected
