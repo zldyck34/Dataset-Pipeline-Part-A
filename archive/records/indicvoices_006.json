@@ -1,0 +1,217 @@
+{
+  "audio": "outputs/preprocessed/indicvoices_006.wav",
+  "duration": 11.25,
+  "hi_punctuated": "नहीं, मेरा ज़मीन, है। तब हम गए पुलिस, स्टेशन, पुलिस, स्टेशन, गए तो पुलिस के बारे में बोले, कि भैया देखिए हमने ज़मीन पर घर बना लिया है। घर बना लिया है बोलता, है कि नहीं, हमारा ज़मीन, है।",
+  "sentences": [
+    {
+      "hi_text": "नहीं मेरा ज़मीन है तब हम गए पुलिस स्टेशन पुलिस स्टेशन गए तो पुलिस के बारे में बोले कि भैया देखिए हमने ज़मीन पर घर बना लिया है घर बना लिया है बोलता है कि नहीं हमारा ज़मीन है",
+      "hi_text_whisper": "नहीं मेरा जमीन है तब हम गए पुलिस इस्टेसन पुलिस इस्टेसन गए तो पुलिस के बारे में बोले कि भैया देखिए हमने जमीन पे घर बना लिया है घर बना लिया है ई बोलता है कि नहीं हमरा जमीन है",
+      "hi_punctuated": "नहीं, मेरा ज़मीन, है। तब हम गए पुलिस, स्टेशन, पुलिस, स्टेशन, गए तो पुलिस के बारे में बोले, कि भैया देखिए हमने ज़मीन पर घर बना लिया है। घर बना लिया है बोलता, है कि नहीं, हमारा ज़मीन, है।",
+      "hi_start": 0.0,
+      "hi_end": 11.25,
+      "en_text": "No, my land it is; then we went to the police station, went to the police station, and regarding the police said, 'Bhaiya, see, we have built a house on the land.'",
+      "en_alt": [
+        "No, it is my land; then we went to the police station, went to the police station, and spoke about the police, saying, 'Brother, look, we have built a house on the land.'",
+        "No, the land is mine; then we went to the police station, went to the police station, and told the police, 'Bhaiya, look, we have built a house on the land.'"
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "नहीं",
+      "start": 0.0,
+      "end": 0.3
+    },
+    {
+      "w": "मेरा",
+      "start": 0.54,
+      "end": 0.72
+    },
+    {
+      "w": "ज़मीन",
+      "start": 0.82,
+      "end": 1.1
+    },
+    {
+      "w": "है",
+      "start": 1.16,
+      "end": 1.22
+    },
+    {
+      "w": "तब",
+      "start": 1.76,
+      "end": 1.88
+    },
+    {
+      "w": "हम",
+      "start": 1.94,
+      "end": 2.02
+    },
+    {
+      "w": "गए",
+      "start": 2.14,
+      "end": 2.32
+    },
+    {
+      "w": "पुलिस",
+      "start": 2.4,
+      "end": 2.62
+    },
+    {
+      "w": "स्टेशन",
+      "start": 2.8,
+      "end": 3.12
+    },
+    {
+      "w": "पुलिस",
+      "start": 3.22,
+      "end": 3.46
+    },
+    {
+      "w": "स्टेशन",
+      "start": 3.5,
+      "end": 3.86
+    },
+    {
+      "w": "गए",
+      "start": 3.96,
+      "end": 4.04
+    },
+    {
+      "w": "तो",
+      "start": 4.12,
+      "end": 4.18
+    },
+    {
+      "w": "पुलिस",
+      "start": 4.24,
+      "end": 4.6
+    },
+    {
+      "w": "के",
+      "start": 4.9,
+      "end": 4.98
+    },
+    {
+      "w": "बारे",
+      "start": 5.08,
+      "end": 5.3
+    },
+    {
+      "w": "में",
+      "start": 5.38,
+      "end": 5.46
+    },
+    {
+      "w": "बोले",
+      "start": 5.56,
+      "end": 5.79
+    },
+    {
+      "w": "कि",
+      "start": 5.89,
+      "end": 5.97
+    },
+    {
+      "w": "भैया",
+      "start": 6.03,
+      "end": 6.25
+    },
+    {
+      "w": "देखिए",
+      "start": 6.31,
+      "end": 6.61
+    },
+    {
+      "w": "हमने",
+      "start": 6.65,
+      "end": 6.83
+    },
+    {
+      "w": "ज़मीन",
+      "start": 6.89,
+      "end": 7.13
+    },
+    {
+      "w": "पर",
+      "start": 7.21,
+      "end": 7.31
+    },
+    {
+      "w": "घर",
+      "start": 7.45,
+      "end": 7.59
+    },
+    {
+      "w": "बना",
+      "start": 7.69,
+      "end": 7.87
+    },
+    {
+      "w": "लिया",
+      "start": 7.99,
+      "end": 8.15
+    },
+    {
+      "w": "है",
+      "start": 8.23,
+      "end": 8.31
+    },
+    {
+      "w": "घर",
+      "start": 8.81,
+      "end": 8.91
+    },
+    {
+      "w": "बना",
+      "start": 8.99,
+      "end": 9.19
+    },
+    {
+      "w": "लिया",
+      "start": 9.27,
+      "end": 9.45
+    },
+    {
+      "w": "है",
+      "start": 9.51,
+      "end": 9.59
+    },
+    {
+      "w": "बोलता",
+      "start": 9.73,
+      "end": 9.97
+    },
+    {
+      "w": "है",
+      "start": 10.03,
+      "end": 10.09
+    },
+    {
+      "w": "कि",
+      "start": 10.15,
+      "end": 10.21
+    },
+    {
+      "w": "नहीं",
+      "start": 10.29,
+      "end": 10.39
+    },
+    {
+      "w": "हमारा",
+      "start": 10.43,
+      "end": 10.65
+    },
+    {
+      "w": "ज़मीन",
+      "start": 10.71,
+      "end": 11.01
+    },
+    {
+      "w": "है",
+      "start": 11.05,
+      "end": 11.25
+    }
+  ],
+  "translation_method": "llm"
+}

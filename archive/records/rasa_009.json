@@ -1,0 +1,147 @@
+{
+  "audio": "outputs/preprocessed/rasa_009.wav",
+  "duration": 10.8,
+  "hi_punctuated": "मानव, संसाधन, विकास, मंत्री, प्रकाश, जावडेकर ने कहा है, कि पिछले पाँच वर्षों में सरकार ने, ज़्यादा रोज़गार, पैदा करने के लगातार, प्रयास किए हैं।",
+  "sentences": [
+    {
+      "hi_text": "मानव संसाधन विकास मंत्री प्रकाश जावडेकर ने कहा है कि पिछले पाँच वर्षों में सरकार ने ज़्यादा रोज़गार पैदा करने के लगातार प्रयास किए हैं",
+      "hi_text_whisper": "मान्व साधन विकास मंत्री प्रकाश जावडेकर ने कहा है की पिछले पांच वर्षों में सरकार ने ज्यादा रोजगार पैदा करने के लगातार प्रयास किए हैं",
+      "hi_punctuated": "मानव, संसाधन, विकास, मंत्री, प्रकाश, जावडेकर ने कहा है, कि पिछले पाँच वर्षों में सरकार ने, ज़्यादा रोज़गार, पैदा करने के लगातार, प्रयास किए हैं।",
+      "hi_start": 0.0,
+      "hi_end": 10.8,
+      "en_text": "Human Resource Development Minister Prakash Javadekar has said that in the last five years, the government has made continuous efforts to create more jobs.",
+      "en_alt": [
+        "Human Resource Development Minister Prakash Javadekar said that over the last five years, the government has undertaken continuous efforts to generate more employment.",
+        "As stated by Human Resource Development Minister Prakash Javadekar, in the past five years, the government has consistently strived to create more jobs."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "मानव",
+      "start": 0.0,
+      "end": 0.56
+    },
+    {
+      "w": "संसाधन",
+      "start": 0.64,
+      "end": 1.24
+    },
+    {
+      "w": "विकास",
+      "start": 1.28,
+      "end": 1.64
+    },
+    {
+      "w": "मंत्री",
+      "start": 1.72,
+      "end": 2.08
+    },
+    {
+      "w": "प्रकाश",
+      "start": 2.41,
+      "end": 2.85
+    },
+    {
+      "w": "जावडेकर",
+      "start": 2.95,
+      "end": 3.57
+    },
+    {
+      "w": "ने",
+      "start": 3.61,
+      "end": 3.69
+    },
+    {
+      "w": "कहा",
+      "start": 3.75,
+      "end": 4.03
+    },
+    {
+      "w": "है",
+      "start": 4.07,
+      "end": 4.19
+    },
+    {
+      "w": "कि",
+      "start": 4.39,
+      "end": 4.63
+    },
+    {
+      "w": "पिछले",
+      "start": 4.77,
+      "end": 5.07
+    },
+    {
+      "w": "पाँच",
+      "start": 5.21,
+      "end": 5.53
+    },
+    {
+      "w": "वर्षों",
+      "start": 5.57,
+      "end": 5.95
+    },
+    {
+      "w": "में",
+      "start": 5.99,
+      "end": 6.09
+    },
+    {
+      "w": "सरकार",
+      "start": 6.17,
+      "end": 6.63
+    },
+    {
+      "w": "ने",
+      "start": 6.69,
+      "end": 6.77
+    },
+    {
+      "w": "ज़्यादा",
+      "start": 7.12,
+      "end": 7.48
+    },
+    {
+      "w": "रोज़गार",
+      "start": 7.54,
+      "end": 8.04
+    },
+    {
+      "w": "पैदा",
+      "start": 8.12,
+      "end": 8.4
+    },
+    {
+      "w": "करने",
+      "start": 8.46,
+      "end": 8.76
+    },
+    {
+      "w": "के",
+      "start": 8.82,
+      "end": 8.9
+    },
+    {
+      "w": "लगातार",
+      "start": 9.0,
+      "end": 9.56
+    },
+    {
+      "w": "प्रयास",
+      "start": 9.62,
+      "end": 10.0
+    },
+    {
+      "w": "किए",
+      "start": 10.06,
+      "end": 10.28
+    },
+    {
+      "w": "हैं",
+      "start": 10.34,
+      "end": 10.8
+    }
+  ],
+  "translation_method": "llm"
+}

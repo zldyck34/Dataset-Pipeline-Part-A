@@ -1,0 +1,237 @@
+{
+  "audio": "outputs/preprocessed/indicvoices_011.wav",
+  "duration": 18.81,
+  "hi_punctuated": "बड़ों को सम्मान कैसे करना चाहिए? छोटों का कैसे करना चाहिए हम, उनको बताते, हैं, अपने, बच्चों को संस्कार, देते हैं? बड़ों को कैसे बोलना चाहिए, बड़ों से, आभा करके बोलना चाहिए, बड़ों? को सम्मान, देना चाहिए। छोटों को प्यार से बुलाना चाहिए।",
+  "sentences": [
+    {
+      "hi_text": "बड़ों को सम्मान कैसे करना चाहिए छोटों का कैसे करना चाहिए हम उनको बताते हैं अपने बच्चों को संस्कार देते हैं बड़ों को कैसे बोलना चाहिए बड़ों से आभा करके बोलना चाहिए बड़ों को सम्मान देना चाहिए छोटों को प्यार से बुलाना चाहिए",
+      "hi_text_whisper": "बड़ों को सम्मान कैसे करना चाहिए छोटों कर स करना चाहिए हम उनको बताते हैं अपने लच्चे को संस्कार देते हैं बड़ों क कैसे बोलना चाहिए बड़ों क को सम्मान देना चाहिए छोटों क क क प्यार से बुलाना चाइए",
+      "hi_punctuated": "बड़ों को सम्मान कैसे करना चाहिए? छोटों का कैसे करना चाहिए हम, उनको बताते, हैं, अपने, बच्चों को संस्कार, देते हैं? बड़ों को कैसे बोलना चाहिए, बड़ों से, आभा करके बोलना चाहिए, बड़ों? को सम्मान, देना चाहिए। छोटों को प्यार से बुलाना चाहिए।",
+      "hi_start": 0.0,
+      "hi_end": 18.81,
+      "en_text": "How to respect elders, how to treat younger ones, we explain to them; we give sanskar to our children: how to speak to elders, one must speak to elders with respect, one must give respect to elders, and younger ones must be called with love.",
+      "en_alt": [
+        "We tell them how elders should be respected, how younger ones should be treated; we give our children sanskar: how one should speak to elders, one should speak to elders with respect, one should give respect to elders, and younger ones should be called with love.",
+        "We tell them how elders should be respected, how younger ones should be treated; we give our children sanskar, how to speak to elders, one should speak to elders with respect, one should give respect to elders, younger ones should be called with love."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "बड़ों",
+      "start": 0.0,
+      "end": 0.38
+    },
+    {
+      "w": "को",
+      "start": 0.42,
+      "end": 0.48
+    },
+    {
+      "w": "सम्मान",
+      "start": 0.58,
+      "end": 0.96
+    },
+    {
+      "w": "कैसे",
+      "start": 1.0,
+      "end": 1.26
+    },
+    {
+      "w": "करना",
+      "start": 1.36,
+      "end": 1.62
+    },
+    {
+      "w": "चाहिए",
+      "start": 1.7,
+      "end": 2.02
+    },
+    {
+      "w": "छोटों",
+      "start": 2.68,
+      "end": 2.98
+    },
+    {
+      "w": "का",
+      "start": 3.04,
+      "end": 3.12
+    },
+    {
+      "w": "कैसे",
+      "start": 3.18,
+      "end": 3.5
+    },
+    {
+      "w": "करना",
+      "start": 3.62,
+      "end": 3.92
+    },
+    {
+      "w": "चाहिए",
+      "start": 4.0,
+      "end": 4.3
+    },
+    {
+      "w": "हम",
+      "start": 4.44,
+      "end": 5.02
+    },
+    {
+      "w": "उनको",
+      "start": 5.08,
+      "end": 5.28
+    },
+    {
+      "w": "बताते",
+      "start": 5.38,
+      "end": 5.8
+    },
+    {
+      "w": "हैं",
+      "start": 5.9,
+      "end": 6.64
+    },
+    {
+      "w": "अपने",
+      "start": 6.89,
+      "end": 7.13
+    },
+    {
+      "w": "बच्चों",
+      "start": 7.33,
+      "end": 7.63
+    },
+    {
+      "w": "को",
+      "start": 7.67,
+      "end": 7.71
+    },
+    {
+      "w": "संस्कार",
+      "start": 7.81,
+      "end": 8.27
+    },
+    {
+      "w": "देते",
+      "start": 8.35,
+      "end": 8.57
+    },
+    {
+      "w": "हैं",
+      "start": 8.67,
+      "end": 8.83
+    },
+    {
+      "w": "बड़ों",
+      "start": 9.51,
+      "end": 9.79
+    },
+    {
+      "w": "को",
+      "start": 9.81,
+      "end": 9.87
+    },
+    {
+      "w": "कैसे",
+      "start": 9.93,
+      "end": 10.21
+    },
+    {
+      "w": "बोलना",
+      "start": 10.33,
+      "end": 10.59
+    },
+    {
+      "w": "चाहिए",
+      "start": 10.65,
+      "end": 11.01
+    },
+    {
+      "w": "बड़ों",
+      "start": 11.09,
+      "end": 11.33
+    },
+    {
+      "w": "से",
+      "start": 11.37,
+      "end": 11.49
+    },
+    {
+      "w": "आभा",
+      "start": 11.81,
+      "end": 11.95
+    },
+    {
+      "w": "करके",
+      "start": 11.99,
+      "end": 12.27
+    },
+    {
+      "w": "बोलना",
+      "start": 12.37,
+      "end": 12.61
+    },
+    {
+      "w": "चाहिए",
+      "start": 12.69,
+      "end": 13.93
+    },
+    {
+      "w": "बड़ों",
+      "start": 14.09,
+      "end": 14.45
+    },
+    {
+      "w": "को",
+      "start": 15.03,
+      "end": 15.11
+    },
+    {
+      "w": "सम्मान",
+      "start": 15.21,
+      "end": 15.59
+    },
+    {
+      "w": "देना",
+      "start": 15.63,
+      "end": 15.87
+    },
+    {
+      "w": "चाहिए",
+      "start": 15.95,
+      "end": 16.31
+    },
+    {
+      "w": "छोटों",
+      "start": 16.85,
+      "end": 17.15
+    },
+    {
+      "w": "को",
+      "start": 17.19,
+      "end": 17.27
+    },
+    {
+      "w": "प्यार",
+      "start": 17.35,
+      "end": 17.61
+    },
+    {
+      "w": "से",
+      "start": 17.71,
+      "end": 17.79
+    },
+    {
+      "w": "बुलाना",
+      "start": 17.89,
+      "end": 18.23
+    },
+    {
+      "w": "चाहिए",
+      "start": 18.33,
+      "end": 18.81
+    }
+  ],
+  "translation_method": "llm"
+}

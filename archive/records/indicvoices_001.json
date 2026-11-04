@@ -1,0 +1,87 @@
+{
+  "audio": "outputs/preprocessed/indicvoices_001.wav",
+  "duration": 11.52,
+  "hi_punctuated": "बे? प्रोस्वेरा, प्लस में। केलोना। ब्रिटिश। कोलंबिया में। अपने, घरेलू, खेल खेलते, हैं।",
+  "sentences": [
+    {
+      "hi_text": "बे प्रोस्वेरा प्लस में केलोना ब्रिटिश कोलंबिया में अपने घरेलू खेल खेलते हैं",
+      "hi_text_whisper": "बे प्रोस्वेरा प्लस में केलोना ब्रिटिस कोलंबिया में अपने घरेलू खेल खेलते हैं",
+      "hi_punctuated": "बे? प्रोस्वेरा, प्लस में। केलोना। ब्रिटिश। कोलंबिया में। अपने, घरेलू, खेल खेलते, हैं।",
+      "hi_start": 0.0,
+      "hi_end": 11.52,
+      "en_text": "The Bay Prosvera Plus, in Kelowna, British Columbia, play their home games.",
+      "en_alt": [
+        "In the Bay Prosvera Plus, they play their home games in Kelowna, British Columbia.",
+        "The Bay Prosvera Plus play their home games in Kelowna, British Columbia."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "बे",
+      "start": 0.0,
+      "end": 0.24
+    },
+    {
+      "w": "प्रोस्वेरा",
+      "start": 0.9,
+      "end": 2.53
+    },
+    {
+      "w": "प्लस",
+      "start": 2.89,
+      "end": 3.77
+    },
+    {
+      "w": "में",
+      "start": 3.85,
+      "end": 4.27
+    },
+    {
+      "w": "केलोना",
+      "start": 5.25,
+      "end": 5.97
+    },
+    {
+      "w": "ब्रिटिश",
+      "start": 6.45,
+      "end": 6.77
+    },
+    {
+      "w": "कोलंबिया",
+      "start": 7.56,
+      "end": 8.36
+    },
+    {
+      "w": "में",
+      "start": 8.52,
+      "end": 8.68
+    },
+    {
+      "w": "अपने",
+      "start": 9.34,
+      "end": 9.66
+    },
+    {
+      "w": "घरेलू",
+      "start": 9.86,
+      "end": 10.32
+    },
+    {
+      "w": "खेल",
+      "start": 10.48,
+      "end": 10.72
+    },
+    {
+      "w": "खेलते",
+      "start": 10.84,
+      "end": 11.2
+    },
+    {
+      "w": "हैं",
+      "start": 11.32,
+      "end": 11.52
+    }
+  ],
+  "translation_method": "llm"
+}

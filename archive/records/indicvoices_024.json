@@ -1,0 +1,297 @@
+{
+  "audio": "outputs/preprocessed/indicvoices_024.wav",
+  "duration": 19.7,
+  "hi_punctuated": "की, मुस्लिम, पत्नी के दो बेटे, आज़म, और अजमत, पैदा हुए थे। और कहा जाता है कि, आज़म शाह ने ही। सोलह सौ पैंसठ, ईस्वी में आज़मगढ़ की स्थापना की थी। और उसी की और इसी के दौरान, उन्होंने, नदी के किनारे, एक, किला भी बनवाया, था। जो, वर्तमान में, वो जो वर्तमान, काल में?",
+  "sentences": [
+    {
+      "hi_text": "की मुस्लिम पत्नी के दो बेटे आज़म और अजमत पैदा हुए थे और कहा जाता है कि आज़म शाह ने ही सोलह सौ पैंसठ ईस्वी में आज़मगढ़ की स्थापना की थी और उसी की और इसी के दौरान उन्होंने नदी के किनारे एक किला भी बनवाया था जो वर्तमान में वो जो वर्तमान काल में",
+      "hi_text_whisper": "की मुस्लिम पत्नी के दो बेटे आजम और अजमत पैदा हुए थे और कहा जाता है की आजम शाह ने ही अ सोलह सौ पैसठ ईसवी में आजम गण की स्थापना की थी और उसी की और उसी के दौरान उन्होंने नदी के किनारे एक किला भी बनवाया था जो वर्तमान मे वो जो वर्तमान काल काल मे",
+      "hi_punctuated": "की, मुस्लिम, पत्नी के दो बेटे, आज़म, और अजमत, पैदा हुए थे। और कहा जाता है कि, आज़म शाह ने ही। सोलह सौ पैंसठ, ईस्वी में आज़मगढ़ की स्थापना की थी। और उसी की और इसी के दौरान, उन्होंने, नदी के किनारे, एक, किला भी बनवाया, था। जो, वर्तमान में, वो जो वर्तमान, काल में?",
+      "hi_start": 0.0,
+      "hi_end": 19.7,
+      "en_text": "His Muslim wife gave birth to two sons, Azam and Azmat, and it is said that Azam Shah himself established Azamgarh in sixteen hundred sixty-five CE, and in that same period he also constructed a fort on the river bank, which is the present one.",
+      "en_alt": [
+        "His Muslim wife bore two sons, Azam and Azmat, and it is said that Azam Shah himself founded Azamgarh in sixteen hundred sixty-five CE, and during that very time he also had a fort built on the river bank, which is the one in the present time.",
+        "Two sons, Azam and Azmat, were born to his Muslim wife, and it is said that Azam Shah himself founded Azamgarh in sixteen hundred sixty-five CE, and during this time he also built a fort on the river bank, which is the current one in the present time."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "की",
+      "start": 0.0,
+      "end": 0.34
+    },
+    {
+      "w": "मुस्लिम",
+      "start": 0.44,
+      "end": 0.84
+    },
+    {
+      "w": "पत्नी",
+      "start": 0.88,
+      "end": 1.18
+    },
+    {
+      "w": "के",
+      "start": 1.28,
+      "end": 1.38
+    },
+    {
+      "w": "दो",
+      "start": 1.5,
+      "end": 1.6
+    },
+    {
+      "w": "बेटे",
+      "start": 1.72,
+      "end": 2.0
+    },
+    {
+      "w": "आज़म",
+      "start": 2.44,
+      "end": 2.82
+    },
+    {
+      "w": "और",
+      "start": 2.88,
+      "end": 3.0
+    },
+    {
+      "w": "अजमत",
+      "start": 3.06,
+      "end": 3.44
+    },
+    {
+      "w": "पैदा",
+      "start": 3.5,
+      "end": 3.76
+    },
+    {
+      "w": "हुए",
+      "start": 3.8,
+      "end": 3.96
+    },
+    {
+      "w": "थे",
+      "start": 4.04,
+      "end": 4.14
+    },
+    {
+      "w": "और",
+      "start": 4.62,
+      "end": 4.71
+    },
+    {
+      "w": "कहा",
+      "start": 4.77,
+      "end": 4.95
+    },
+    {
+      "w": "जाता",
+      "start": 5.05,
+      "end": 5.27
+    },
+    {
+      "w": "है",
+      "start": 5.33,
+      "end": 5.39
+    },
+    {
+      "w": "कि",
+      "start": 5.45,
+      "end": 5.51
+    },
+    {
+      "w": "आज़म",
+      "start": 5.69,
+      "end": 5.97
+    },
+    {
+      "w": "शाह",
+      "start": 6.03,
+      "end": 6.21
+    },
+    {
+      "w": "ने",
+      "start": 6.29,
+      "end": 6.37
+    },
+    {
+      "w": "ही",
+      "start": 6.47,
+      "end": 6.55
+    },
+    {
+      "w": "सोलह",
+      "start": 7.43,
+      "end": 7.69
+    },
+    {
+      "w": "सौ",
+      "start": 7.75,
+      "end": 7.81
+    },
+    {
+      "w": "पैंसठ",
+      "start": 7.87,
+      "end": 8.17
+    },
+    {
+      "w": "ईस्वी",
+      "start": 8.33,
+      "end": 8.53
+    },
+    {
+      "w": "में",
+      "start": 8.57,
+      "end": 8.67
+    },
+    {
+      "w": "आज़मगढ़",
+      "start": 8.75,
+      "end": 9.17
+    },
+    {
+      "w": "की",
+      "start": 9.21,
+      "end": 9.27
+    },
+    {
+      "w": "स्थापना",
+      "start": 9.41,
+      "end": 9.91
+    },
+    {
+      "w": "की",
+      "start": 9.95,
+      "end": 10.03
+    },
+    {
+      "w": "थी",
+      "start": 10.13,
+      "end": 10.23
+    },
+    {
+      "w": "और",
+      "start": 10.83,
+      "end": 10.93
+    },
+    {
+      "w": "उसी",
+      "start": 11.03,
+      "end": 11.27
+    },
+    {
+      "w": "की",
+      "start": 11.33,
+      "end": 11.43
+    },
+    {
+      "w": "और",
+      "start": 11.55,
+      "end": 11.67
+    },
+    {
+      "w": "इसी",
+      "start": 11.73,
+      "end": 11.93
+    },
+    {
+      "w": "के",
+      "start": 11.97,
+      "end": 12.03
+    },
+    {
+      "w": "दौरान",
+      "start": 12.13,
+      "end": 12.47
+    },
+    {
+      "w": "उन्होंने",
+      "start": 12.61,
+      "end": 12.91
+    },
+    {
+      "w": "नदी",
+      "start": 12.99,
+      "end": 13.21
+    },
+    {
+      "w": "के",
+      "start": 13.29,
+      "end": 13.35
+    },
+    {
+      "w": "किनारे",
+      "start": 13.45,
+      "end": 13.81
+    },
+    {
+      "w": "एक",
+      "start": 13.91,
+      "end": 14.3
+    },
+    {
+      "w": "किला",
+      "start": 14.44,
+      "end": 14.64
+    },
+    {
+      "w": "भी",
+      "start": 14.72,
+      "end": 14.78
+    },
+    {
+      "w": "बनवाया",
+      "start": 14.82,
+      "end": 15.14
+    },
+    {
+      "w": "था",
+      "start": 15.2,
+      "end": 15.3
+    },
+    {
+      "w": "जो",
+      "start": 15.86,
+      "end": 16.0
+    },
+    {
+      "w": "वर्तमान",
+      "start": 16.28,
+      "end": 17.12
+    },
+    {
+      "w": "में",
+      "start": 17.2,
+      "end": 17.32
+    },
+    {
+      "w": "वो",
+      "start": 17.7,
+      "end": 17.78
+    },
+    {
+      "w": "जो",
+      "start": 17.82,
+      "end": 17.9
+    },
+    {
+      "w": "वर्तमान",
+      "start": 17.98,
+      "end": 18.44
+    },
+    {
+      "w": "काल",
+      "start": 18.48,
+      "end": 18.76
+    },
+    {
+      "w": "में",
+      "start": 19.08,
+      "end": 19.7
+    }
+  ],
+  "translation_method": "llm"
+}

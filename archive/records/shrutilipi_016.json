@@ -1,0 +1,232 @@
+{
+  "audio": "outputs/preprocessed/shrutilipi_016.wav",
+  "duration": 14.6,
+  "hi_punctuated": "उत्तराखंड, उच्च न्यायालय ने देहरादून, स्थित वादिया हिमालयन, भू विज्ञान संस्थान को इसरो के साथ मिलकर हर तीन महीने में, गोमुख का सर्वेक्षण, करके, यह, पता लगाने के निर्देश दिए हैं कि हिमनद के पास कोई झील, तो, नहीं बन रही है।",
+  "sentences": [
+    {
+      "hi_text": "उत्तराखंड उच्च न्यायालय ने देहरादून स्थित वादिया हिमालयन भू विज्ञान संस्थान को इसरो के साथ मिलकर हर तीन महीने में गोमुख का सर्वेक्षण करके यह पता लगाने के निर्देश दिए हैं कि हिमनद के पास कोई झील तो नहीं बन रही है",
+      "hi_text_whisper": "उत्तराखंड उचित न्यायालय ने देहरादून स्थित वाडिया हिमालयन भूविज्ञान संस्थान को इसरो के साथ मिलकर हर तीन महीने में गोमुख का सर्वेक्षण करके ये पता लगाने के निर्देश दिए है की हिमनत के पास कोई झिल तो नहीं बन रही है",
+      "hi_punctuated": "उत्तराखंड, उच्च न्यायालय ने देहरादून, स्थित वादिया हिमालयन, भू विज्ञान संस्थान को इसरो के साथ मिलकर हर तीन महीने में, गोमुख का सर्वेक्षण, करके, यह, पता लगाने के निर्देश दिए हैं कि हिमनद के पास कोई झील, तो, नहीं बन रही है।",
+      "hi_start": 0.0,
+      "hi_end": 14.6,
+      "en_text": "Directed by the Uttarakhand High Court, the Dehradun-based Wadia Institute of Himalayan Geology, in collaboration with ISRO, must survey Gomukh every three months to determine if a lake is forming near the glacier.",
+      "en_alt": [
+        "The Uttarakhand High Court has directed the Dehradun-based Wadia Institute of Himalayan Geology, along with ISRO, to conduct a survey of Gomukh every three months to find out if any lake is forming near the glacier.",
+        "The Uttarakhand High Court has given instructions to the Dehradun-based Wadia Institute of Himalayan Geology, together with ISRO, to survey Gomukh every three months in order to ascertain whether any lake is forming near the glacier."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "उत्तराखंड",
+      "start": 0.0,
+      "end": 1.9
+    },
+    {
+      "w": "उच्च",
+      "start": 1.96,
+      "end": 2.1
+    },
+    {
+      "w": "न्यायालय",
+      "start": 2.16,
+      "end": 2.54
+    },
+    {
+      "w": "ने",
+      "start": 2.58,
+      "end": 2.66
+    },
+    {
+      "w": "देहरादून",
+      "start": 2.78,
+      "end": 3.22
+    },
+    {
+      "w": "स्थित",
+      "start": 3.32,
+      "end": 3.54
+    },
+    {
+      "w": "वादिया",
+      "start": 3.58,
+      "end": 3.89
+    },
+    {
+      "w": "हिमालयन",
+      "start": 3.95,
+      "end": 4.35
+    },
+    {
+      "w": "भू",
+      "start": 4.39,
+      "end": 4.49
+    },
+    {
+      "w": "विज्ञान",
+      "start": 4.57,
+      "end": 4.91
+    },
+    {
+      "w": "संस्थान",
+      "start": 4.95,
+      "end": 5.35
+    },
+    {
+      "w": "को",
+      "start": 5.41,
+      "end": 5.57
+    },
+    {
+      "w": "इसरो",
+      "start": 5.69,
+      "end": 6.23
+    },
+    {
+      "w": "के",
+      "start": 6.27,
+      "end": 6.33
+    },
+    {
+      "w": "साथ",
+      "start": 6.41,
+      "end": 6.63
+    },
+    {
+      "w": "मिलकर",
+      "start": 6.69,
+      "end": 6.99
+    },
+    {
+      "w": "हर",
+      "start": 7.05,
+      "end": 7.17
+    },
+    {
+      "w": "तीन",
+      "start": 7.23,
+      "end": 7.37
+    },
+    {
+      "w": "महीने",
+      "start": 7.43,
+      "end": 7.69
+    },
+    {
+      "w": "में",
+      "start": 7.75,
+      "end": 7.85
+    },
+    {
+      "w": "गोमुख",
+      "start": 8.23,
+      "end": 8.55
+    },
+    {
+      "w": "का",
+      "start": 8.59,
+      "end": 8.67
+    },
+    {
+      "w": "सर्वेक्षण",
+      "start": 8.73,
+      "end": 9.21
+    },
+    {
+      "w": "करके",
+      "start": 9.27,
+      "end": 9.65
+    },
+    {
+      "w": "यह",
+      "start": 9.69,
+      "end": 10.09
+    },
+    {
+      "w": "पता",
+      "start": 10.15,
+      "end": 10.33
+    },
+    {
+      "w": "लगाने",
+      "start": 10.41,
+      "end": 10.67
+    },
+    {
+      "w": "के",
+      "start": 10.71,
+      "end": 10.77
+    },
+    {
+      "w": "निर्देश",
+      "start": 10.81,
+      "end": 11.12
+    },
+    {
+      "w": "दिए",
+      "start": 11.2,
+      "end": 11.4
+    },
+    {
+      "w": "हैं",
+      "start": 11.44,
+      "end": 11.58
+    },
+    {
+      "w": "कि",
+      "start": 11.64,
+      "end": 11.94
+    },
+    {
+      "w": "हिमनद",
+      "start": 12.0,
+      "end": 12.34
+    },
+    {
+      "w": "के",
+      "start": 12.4,
+      "end": 12.48
+    },
+    {
+      "w": "पास",
+      "start": 12.56,
+      "end": 12.82
+    },
+    {
+      "w": "कोई",
+      "start": 12.86,
+      "end": 13.08
+    },
+    {
+      "w": "झील",
+      "start": 13.12,
+      "end": 13.36
+    },
+    {
+      "w": "तो",
+      "start": 13.48,
+      "end": 13.62
+    },
+    {
+      "w": "नहीं",
+      "start": 13.88,
+      "end": 14.04
+    },
+    {
+      "w": "बन",
+      "start": 14.1,
+      "end": 14.24
+    },
+    {
+      "w": "रही",
+      "start": 14.28,
+      "end": 14.4
+    },
+    {
+      "w": "है",
+      "start": 14.48,
+      "end": 14.6
+    }
+  ],
+  "translation_method": "llm"
+}

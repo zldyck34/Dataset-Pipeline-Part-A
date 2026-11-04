@@ -1,0 +1,202 @@
+{
+  "audio": "outputs/preprocessed/shrutilipi_012.wav",
+  "duration": 11.84,
+  "hi_punctuated": "अपने ट्विटर हैंडल पर एक वीडियो पोस्ट के जरिए, सूचना, और प्रसारण, मंत्री ने कहा कि प्रिंट, और इलेक्ट्रॉनिक, मीडिया पर, समाचारों के संग्रह के लिए, पहले भी इसी प्रकार के अनुबंध, जारी किए गए थे।",
+  "sentences": [
+    {
+      "hi_text": "अपने ट्विटर हैंडल पर एक वीडियो पोस्ट के जरिए सूचना और प्रसारण मंत्री ने कहा कि प्रिंट और इलेक्ट्रॉनिक मीडिया पर समाचारों के संग्रह के लिए पहले भी इसी प्रकार के अनुबंध जारी किए गए थे",
+      "hi_text_whisper": "अपने ट्विटर हैंडल पर एक विडियो पोस्ट के जरिए सूचना और प्रसारण मंत्री ने कहा की प्रिंट और इलेक्ट्रॉनिक मीडिया पर समाचारों के संग्रह के लिए पहले भी इसी प्रकार के अनुबंध जारी किए गए थे",
+      "hi_punctuated": "अपने ट्विटर हैंडल पर एक वीडियो पोस्ट के जरिए, सूचना, और प्रसारण, मंत्री ने कहा कि प्रिंट, और इलेक्ट्रॉनिक, मीडिया पर, समाचारों के संग्रह के लिए, पहले भी इसी प्रकार के अनुबंध, जारी किए गए थे।",
+      "hi_start": 0.0,
+      "hi_end": 11.84,
+      "en_text": "On his Twitter handle, by a video post, the I&B Minister informed that for the gathering of news on print and electronic media, contracts of this kind were issued in the past as well.",
+      "en_alt": [
+        "On his Twitter handle, through a video post, the I&B Minister said that for collection of news on print and electronic media, similar contracts were issued earlier also.",
+        "On his Twitter handle, via a video post, the I&B Minister said that earlier too, similar contracts had been issued for collection of news on print and electronic media."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "अपने",
+      "start": 0.0,
+      "end": 0.14
+    },
+    {
+      "w": "ट्विटर",
+      "start": 0.24,
+      "end": 0.54
+    },
+    {
+      "w": "हैंडल",
+      "start": 0.58,
+      "end": 0.9
+    },
+    {
+      "w": "पर",
+      "start": 0.96,
+      "end": 1.08
+    },
+    {
+      "w": "एक",
+      "start": 1.16,
+      "end": 1.32
+    },
+    {
+      "w": "वीडियो",
+      "start": 1.4,
+      "end": 1.68
+    },
+    {
+      "w": "पोस्ट",
+      "start": 1.78,
+      "end": 2.04
+    },
+    {
+      "w": "के",
+      "start": 2.08,
+      "end": 2.18
+    },
+    {
+      "w": "जरिए",
+      "start": 2.24,
+      "end": 2.6
+    },
+    {
+      "w": "सूचना",
+      "start": 2.97,
+      "end": 3.29
+    },
+    {
+      "w": "और",
+      "start": 3.33,
+      "end": 3.39
+    },
+    {
+      "w": "प्रसारण",
+      "start": 3.41,
+      "end": 3.79
+    },
+    {
+      "w": "मंत्री",
+      "start": 3.87,
+      "end": 4.13
+    },
+    {
+      "w": "ने",
+      "start": 4.19,
+      "end": 4.27
+    },
+    {
+      "w": "कहा",
+      "start": 4.33,
+      "end": 4.51
+    },
+    {
+      "w": "कि",
+      "start": 4.59,
+      "end": 4.67
+    },
+    {
+      "w": "प्रिंट",
+      "start": 4.77,
+      "end": 5.09
+    },
+    {
+      "w": "और",
+      "start": 5.17,
+      "end": 5.33
+    },
+    {
+      "w": "इलेक्ट्रॉनिक",
+      "start": 5.39,
+      "end": 6.01
+    },
+    {
+      "w": "मीडिया",
+      "start": 6.09,
+      "end": 6.39
+    },
+    {
+      "w": "पर",
+      "start": 6.45,
+      "end": 6.61
+    },
+    {
+      "w": "समाचारों",
+      "start": 6.95,
+      "end": 7.59
+    },
+    {
+      "w": "के",
+      "start": 7.65,
+      "end": 7.73
+    },
+    {
+      "w": "संग्रह",
+      "start": 7.83,
+      "end": 8.21
+    },
+    {
+      "w": "के",
+      "start": 8.27,
+      "end": 8.35
+    },
+    {
+      "w": "लिए",
+      "start": 8.41,
+      "end": 8.65
+    },
+    {
+      "w": "पहले",
+      "start": 8.94,
+      "end": 9.22
+    },
+    {
+      "w": "भी",
+      "start": 9.3,
+      "end": 9.42
+    },
+    {
+      "w": "इसी",
+      "start": 9.48,
+      "end": 9.68
+    },
+    {
+      "w": "प्रकार",
+      "start": 9.76,
+      "end": 10.08
+    },
+    {
+      "w": "के",
+      "start": 10.14,
+      "end": 10.28
+    },
+    {
+      "w": "अनुबंध",
+      "start": 10.32,
+      "end": 10.78
+    },
+    {
+      "w": "जारी",
+      "start": 10.88,
+      "end": 11.14
+    },
+    {
+      "w": "किए",
+      "start": 11.22,
+      "end": 11.46
+    },
+    {
+      "w": "गए",
+      "start": 11.5,
+      "end": 11.64
+    },
+    {
+      "w": "थे",
+      "start": 11.72,
+      "end": 11.84
+    }
+  ],
+  "translation_method": "llm"
+}

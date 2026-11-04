@@ -1,0 +1,232 @@
+{
+  "audio": "outputs/preprocessed/gramvaani_006.wav",
+  "duration": 11.86,
+  "hi_punctuated": "तो जो भी है पहले का पंचायत, भवन पुराना, टोटल टोटल उसमें हम लोग बाइटिंग, चलाते, हैं तो उसमें बरसात का सीजन में पानी घुस जाता है और दसने का वाला भी है। कहीं बैठे समय, दस, जाएगा तो फिर लोगों की।",
+  "sentences": [
+    {
+      "hi_text": "तो जो भी है पहले का पंचायत भवन पुराना टोटल टोटल उसमें हम लोग बाइटिंग चलाते हैं तो उसमें बरसात का सीजन में पानी घुस जाता है और दसने का वाला भी है कहीं बैठे समय दस जाएगा तो फिर लोगों की",
+      "hi_text_whisper": "जो भी है पहले कब पंचायत भवन पुराना टूटल फुटाल उसमे हम लोग बैठक चलाते है तो उसमे वर्षा का सीजन में पानी घुस जाता है और दसमे का वाला भी है कहीं बैठक समय दस जाएगा तो फिर लोगों की",
+      "hi_punctuated": "तो जो भी है पहले का पंचायत, भवन पुराना, टोटल टोटल उसमें हम लोग बाइटिंग, चलाते, हैं तो उसमें बरसात का सीजन में पानी घुस जाता है और दसने का वाला भी है। कहीं बैठे समय, दस, जाएगा तो फिर लोगों की।",
+      "hi_start": 0.0,
+      "hi_end": 11.86,
+      "en_text": "So whatever it is, the previous panchayat building old total total in that we run biting so in it in rainy season water enters and there is also a tenning one if sitting time it bites then people's",
+      "en_alt": [
+        "So whatever it is, the earlier panchayat building old total total in that we run biting so in it in rainy season water enters and there is also a tenning one sitting time it will bite then people's",
+        "So whatever it is, first the old panchayat building total total in that we run biting so in it in rainy season water enters and tenning also is there somewhere sitting time it will bite then people's"
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "तो",
+      "start": 0.0,
+      "end": 0.38
+    },
+    {
+      "w": "जो",
+      "start": 0.44,
+      "end": 0.62
+    },
+    {
+      "w": "भी",
+      "start": 0.66,
+      "end": 0.8
+    },
+    {
+      "w": "है",
+      "start": 0.84,
+      "end": 0.92
+    },
+    {
+      "w": "पहले",
+      "start": 1.02,
+      "end": 1.28
+    },
+    {
+      "w": "का",
+      "start": 1.34,
+      "end": 1.48
+    },
+    {
+      "w": "पंचायत",
+      "start": 1.52,
+      "end": 2.04
+    },
+    {
+      "w": "भवन",
+      "start": 2.08,
+      "end": 2.34
+    },
+    {
+      "w": "पुराना",
+      "start": 2.38,
+      "end": 2.76
+    },
+    {
+      "w": "टोटल",
+      "start": 2.92,
+      "end": 3.2
+    },
+    {
+      "w": "टोटल",
+      "start": 3.24,
+      "end": 3.48
+    },
+    {
+      "w": "उसमें",
+      "start": 3.56,
+      "end": 3.81
+    },
+    {
+      "w": "हम",
+      "start": 3.83,
+      "end": 3.91
+    },
+    {
+      "w": "लोग",
+      "start": 3.95,
+      "end": 4.05
+    },
+    {
+      "w": "बाइटिंग",
+      "start": 4.09,
+      "end": 4.37
+    },
+    {
+      "w": "चलाते",
+      "start": 4.43,
+      "end": 4.77
+    },
+    {
+      "w": "हैं",
+      "start": 4.81,
+      "end": 4.91
+    },
+    {
+      "w": "तो",
+      "start": 4.95,
+      "end": 5.07
+    },
+    {
+      "w": "उसमें",
+      "start": 5.11,
+      "end": 5.29
+    },
+    {
+      "w": "बरसात",
+      "start": 5.33,
+      "end": 5.65
+    },
+    {
+      "w": "का",
+      "start": 5.69,
+      "end": 5.77
+    },
+    {
+      "w": "सीजन",
+      "start": 5.83,
+      "end": 6.07
+    },
+    {
+      "w": "में",
+      "start": 6.11,
+      "end": 6.21
+    },
+    {
+      "w": "पानी",
+      "start": 6.25,
+      "end": 6.49
+    },
+    {
+      "w": "घुस",
+      "start": 6.55,
+      "end": 6.73
+    },
+    {
+      "w": "जाता",
+      "start": 6.77,
+      "end": 6.99
+    },
+    {
+      "w": "है",
+      "start": 7.03,
+      "end": 7.09
+    },
+    {
+      "w": "और",
+      "start": 7.19,
+      "end": 7.33
+    },
+    {
+      "w": "दसने",
+      "start": 7.37,
+      "end": 7.73
+    },
+    {
+      "w": "का",
+      "start": 7.81,
+      "end": 7.93
+    },
+    {
+      "w": "वाला",
+      "start": 7.99,
+      "end": 8.19
+    },
+    {
+      "w": "भी",
+      "start": 8.25,
+      "end": 8.33
+    },
+    {
+      "w": "है",
+      "start": 8.41,
+      "end": 8.49
+    },
+    {
+      "w": "कहीं",
+      "start": 9.13,
+      "end": 9.29
+    },
+    {
+      "w": "बैठे",
+      "start": 9.33,
+      "end": 9.57
+    },
+    {
+      "w": "समय",
+      "start": 9.67,
+      "end": 9.91
+    },
+    {
+      "w": "दस",
+      "start": 10.13,
+      "end": 10.43
+    },
+    {
+      "w": "जाएगा",
+      "start": 10.47,
+      "end": 10.73
+    },
+    {
+      "w": "तो",
+      "start": 10.79,
+      "end": 10.89
+    },
+    {
+      "w": "फिर",
+      "start": 10.93,
+      "end": 11.11
+    },
+    {
+      "w": "लोगों",
+      "start": 11.16,
+      "end": 11.42
+    },
+    {
+      "w": "की",
+      "start": 11.5,
+      "end": 11.86
+    }
+  ],
+  "translation_method": "llm"
+}

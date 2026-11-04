@@ -1,0 +1,187 @@
+{
+  "audio": "outputs/preprocessed/rasa_010.wav",
+  "duration": 12.18,
+  "hi_punctuated": "मैं, इस विचार से ही घबरा, जाता हूँ, कि मुझे, आधी रात में, अमेरिका के एक छोटे, शहर तक पहुँचने के लिए, सार्वजनिक, परिवहन, लेना होगा। क्योंकि, बाहर, भारी, बर्फबारी, हो रही है?",
+  "sentences": [
+    {
+      "hi_text": "मैं इस विचार से ही घबरा जाता हूँ कि मुझे आधी रात में अमेरिका के एक छोटे शहर तक पहुँचने के लिए सार्वजनिक परिवहन लेना होगा क्योंकि बाहर भारी बर्फबारी हो रही है",
+      "hi_text_whisper": "मैं इस विचार से ही घबरा जाता हूँ कि मुझे आधी रात में अमेरिका के एक छोटे शहर तक पहुचने के लिए सार्वजनिक परिवाहन लेना होगा क्यूंकि बाहर भारी बर्फबारी हो रही है",
+      "hi_punctuated": "मैं, इस विचार से ही घबरा, जाता हूँ, कि मुझे, आधी रात में, अमेरिका के एक छोटे, शहर तक पहुँचने के लिए, सार्वजनिक, परिवहन, लेना होगा। क्योंकि, बाहर, भारी, बर्फबारी, हो रही है?",
+      "hi_start": 0.0,
+      "hi_end": 12.18,
+      "en_text": "The thought itself makes me panic that I must use public transportation to get to a small American town at midnight since it is snowing heavily outside.",
+      "en_alt": [
+        "I get nervous at the very thought that I will have to take public transport to reach a small town in America in the middle of the night because heavy snowfall is happening outside.",
+        "I shudder at the idea of needing to take public transit to reach a small town in the US in the middle of the night because outside there is heavy snow."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "मैं",
+      "start": 0.0,
+      "end": 0.32
+    },
+    {
+      "w": "इस",
+      "start": 0.44,
+      "end": 0.58
+    },
+    {
+      "w": "विचार",
+      "start": 0.62,
+      "end": 1.0
+    },
+    {
+      "w": "से",
+      "start": 1.06,
+      "end": 1.16
+    },
+    {
+      "w": "ही",
+      "start": 1.22,
+      "end": 1.32
+    },
+    {
+      "w": "घबरा",
+      "start": 1.36,
+      "end": 1.46
+    },
+    {
+      "w": "जाता",
+      "start": 1.72,
+      "end": 1.98
+    },
+    {
+      "w": "हूँ",
+      "start": 2.02,
+      "end": 2.12
+    },
+    {
+      "w": "कि",
+      "start": 2.52,
+      "end": 2.62
+    },
+    {
+      "w": "मुझे",
+      "start": 2.7,
+      "end": 2.94
+    },
+    {
+      "w": "आधी",
+      "start": 3.26,
+      "end": 3.34
+    },
+    {
+      "w": "रात",
+      "start": 3.44,
+      "end": 3.7
+    },
+    {
+      "w": "में",
+      "start": 3.75,
+      "end": 3.87
+    },
+    {
+      "w": "अमेरिका",
+      "start": 4.17,
+      "end": 4.67
+    },
+    {
+      "w": "के",
+      "start": 4.75,
+      "end": 4.85
+    },
+    {
+      "w": "एक",
+      "start": 4.91,
+      "end": 4.99
+    },
+    {
+      "w": "छोटे",
+      "start": 5.09,
+      "end": 5.43
+    },
+    {
+      "w": "शहर",
+      "start": 5.51,
+      "end": 5.81
+    },
+    {
+      "w": "तक",
+      "start": 5.87,
+      "end": 6.01
+    },
+    {
+      "w": "पहुँचने",
+      "start": 6.07,
+      "end": 6.45
+    },
+    {
+      "w": "के",
+      "start": 6.51,
+      "end": 6.59
+    },
+    {
+      "w": "लिए",
+      "start": 6.65,
+      "end": 6.81
+    },
+    {
+      "w": "सार्वजनिक",
+      "start": 7.21,
+      "end": 7.77
+    },
+    {
+      "w": "परिवहन",
+      "start": 7.85,
+      "end": 8.31
+    },
+    {
+      "w": "लेना",
+      "start": 8.35,
+      "end": 8.59
+    },
+    {
+      "w": "होगा",
+      "start": 8.65,
+      "end": 8.87
+    },
+    {
+      "w": "क्योंकि",
+      "start": 9.33,
+      "end": 9.69
+    },
+    {
+      "w": "बाहर",
+      "start": 10.13,
+      "end": 10.45
+    },
+    {
+      "w": "भारी",
+      "start": 10.53,
+      "end": 10.85
+    },
+    {
+      "w": "बर्फबारी",
+      "start": 10.95,
+      "end": 11.5
+    },
+    {
+      "w": "हो",
+      "start": 11.54,
+      "end": 11.62
+    },
+    {
+      "w": "रही",
+      "start": 11.7,
+      "end": 11.82
+    },
+    {
+      "w": "है",
+      "start": 11.92,
+      "end": 12.18
+    }
+  ],
+  "translation_method": "llm"
+}

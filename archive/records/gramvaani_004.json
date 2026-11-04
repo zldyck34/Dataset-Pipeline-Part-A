@@ -1,0 +1,207 @@
+{
+  "audio": "outputs/preprocessed/gramvaani_004.wav",
+  "duration": 13.63,
+  "hi_punctuated": "सचेतना के जरिए अधिकारियो को, कर्मचारी के दायित्व को सौंपने, और गाँव गाँव में बारिश व, रोकने का सन्देश, पहुँचाने पर भी जोर देना चाहिए, और हम, सभी रिपोर्टर, एवम, वॉलेंटियर, बिहार मोबाइल वाणी के माध्यम से।",
+  "sentences": [
+    {
+      "hi_text": "सचेतना के जरिए अधिकारियो को कर्मचारी के दायित्व को सौंपने और गाँव गाँव में बारिश व रोकने का सन्देश पहुँचाने पर भी जोर देना चाहिए और हम सभी रिपोर्टर एवम वॉलेंटियर बिहार मोबाइल वाणी के माध्यम से",
+      "hi_text_whisper": "सचेतना के ज़रिए अधिकारियो को कर्मचारी के दायित्व को साँपने और गाँव गाँव में बाल विवाह रोकने का सन्देश पहुँचाने आरोप भी जोर देना चाहिए और हम सभी रिपोर्टर एवम वालंटियर बिहार मोबाइल वाणी के माध्यम ऐसी",
+      "hi_punctuated": "सचेतना के जरिए अधिकारियो को, कर्मचारी के दायित्व को सौंपने, और गाँव गाँव में बारिश व, रोकने का सन्देश, पहुँचाने पर भी जोर देना चाहिए, और हम, सभी रिपोर्टर, एवम, वॉलेंटियर, बिहार मोबाइल वाणी के माध्यम से।",
+      "hi_start": 0.0,
+      "hi_end": 13.63,
+      "en_text": "Through awareness, handing over the employee's responsibility to officers, and in every village spreading the message of rain and its prevention, emphasis should be given, and all of us reporters and volunteers through Bihar Mobile Vani.",
+      "en_alt": [
+        "The emphasis should also be on entrusting the employee's duty to officers via awareness, and conveying the message of rain and stopping it to every village, and all of us reporters and volunteers through Bihar Mobile Vani.",
+        "Emphasis should also be placed on assigning the employee's responsibility to officers through awareness, and on spreading the message of rain and its prevention in every village, and all of us reporters and volunteers through Bihar Mobile Vani."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "सचेतना",
+      "start": 0.0,
+      "end": 0.72
+    },
+    {
+      "w": "के",
+      "start": 0.8,
+      "end": 0.88
+    },
+    {
+      "w": "जरिए",
+      "start": 0.96,
+      "end": 1.26
+    },
+    {
+      "w": "अधिकारियो",
+      "start": 1.32,
+      "end": 2.04
+    },
+    {
+      "w": "को",
+      "start": 2.1,
+      "end": 2.26
+    },
+    {
+      "w": "कर्मचारी",
+      "start": 2.44,
+      "end": 2.96
+    },
+    {
+      "w": "के",
+      "start": 3.0,
+      "end": 3.08
+    },
+    {
+      "w": "दायित्व",
+      "start": 3.14,
+      "end": 3.44
+    },
+    {
+      "w": "को",
+      "start": 3.48,
+      "end": 3.56
+    },
+    {
+      "w": "सौंपने",
+      "start": 3.62,
+      "end": 4.0
+    },
+    {
+      "w": "और",
+      "start": 4.34,
+      "end": 4.46
+    },
+    {
+      "w": "गाँव",
+      "start": 4.52,
+      "end": 4.68
+    },
+    {
+      "w": "गाँव",
+      "start": 4.72,
+      "end": 4.84
+    },
+    {
+      "w": "में",
+      "start": 4.88,
+      "end": 5.0
+    },
+    {
+      "w": "बारिश",
+      "start": 5.04,
+      "end": 5.24
+    },
+    {
+      "w": "व",
+      "start": 5.36,
+      "end": 5.42
+    },
+    {
+      "w": "रोकने",
+      "start": 5.83,
+      "end": 6.11
+    },
+    {
+      "w": "का",
+      "start": 6.15,
+      "end": 6.25
+    },
+    {
+      "w": "सन्देश",
+      "start": 6.31,
+      "end": 6.63
+    },
+    {
+      "w": "पहुँचाने",
+      "start": 6.97,
+      "end": 7.39
+    },
+    {
+      "w": "पर",
+      "start": 7.45,
+      "end": 7.57
+    },
+    {
+      "w": "भी",
+      "start": 7.61,
+      "end": 7.71
+    },
+    {
+      "w": "जोर",
+      "start": 7.75,
+      "end": 7.93
+    },
+    {
+      "w": "देना",
+      "start": 7.97,
+      "end": 8.19
+    },
+    {
+      "w": "चाहिए",
+      "start": 8.23,
+      "end": 8.51
+    },
+    {
+      "w": "और",
+      "start": 8.91,
+      "end": 9.07
+    },
+    {
+      "w": "हम",
+      "start": 9.13,
+      "end": 9.33
+    },
+    {
+      "w": "सभी",
+      "start": 9.77,
+      "end": 10.01
+    },
+    {
+      "w": "रिपोर्टर",
+      "start": 10.07,
+      "end": 10.49
+    },
+    {
+      "w": "एवम",
+      "start": 10.57,
+      "end": 11.07
+    },
+    {
+      "w": "वॉलेंटियर",
+      "start": 11.13,
+      "end": 11.61
+    },
+    {
+      "w": "बिहार",
+      "start": 12.01,
+      "end": 12.25
+    },
+    {
+      "w": "मोबाइल",
+      "start": 12.29,
+      "end": 12.51
+    },
+    {
+      "w": "वाणी",
+      "start": 12.55,
+      "end": 12.77
+    },
+    {
+      "w": "के",
+      "start": 12.79,
+      "end": 12.87
+    },
+    {
+      "w": "माध्यम",
+      "start": 12.91,
+      "end": 13.23
+    },
+    {
+      "w": "से",
+      "start": 13.59,
+      "end": 13.63
+    }
+  ],
+  "translation_method": "llm"
+}

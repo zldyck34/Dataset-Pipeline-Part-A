@@ -1,0 +1,212 @@
+{
+  "audio": "outputs/preprocessed/shrutilipi_005.wav",
+  "duration": 12.76,
+  "hi_punctuated": "दैनिक प्रभात, खबर, रांची एक्सप्रेस, और हिन्दुस्तान ने। देवघर में विश्व प्रसिद्ध, श्रावणी, मेले के स्थगित, करने, और, श्रद्धालुओं के लिए बाबा वैद्यनाथ के लाइव दर्शन की व्यवस्था की खबर को भी पहले, पन्ने पर जगह दी है।",
+  "sentences": [
+    {
+      "hi_text": "दैनिक प्रभात खबर रांची एक्सप्रेस और हिन्दुस्तान ने देवघर में विश्व प्रसिद्ध श्रावणी मेले के स्थगित करने और श्रद्धालुओं के लिए बाबा वैद्यनाथ के लाइव दर्शन की व्यवस्था की खबर को भी पहले पन्ने पर जगह दी है",
+      "hi_text_whisper": "दैनिक प्रभात खबर रांची एक्सप्रेस और हिंदुस्तान ने देवघर में विश्व प्रसिद्ध श्रावणी मेले को स्थगित करने और श्रद्धालुओं के लिए बाबा वैद्यनाथ के लाइव दर्शन की व्यवस्था की खबर को भी पहले पन्ने पर जगह दी है",
+      "hi_punctuated": "दैनिक प्रभात, खबर, रांची एक्सप्रेस, और हिन्दुस्तान ने। देवघर में विश्व प्रसिद्ध, श्रावणी, मेले के स्थगित, करने, और, श्रद्धालुओं के लिए बाबा वैद्यनाथ के लाइव दर्शन की व्यवस्था की खबर को भी पहले, पन्ने पर जगह दी है।",
+      "hi_start": 0.0,
+      "hi_end": 12.76,
+      "en_text": "The front page also carries the news, in Daily Prabhat Khabar Ranchi Express and Hindustan, of the postponement of the world-famous Shravani Mela in Deoghar and the arrangement for live darshan of Baba Baidyanath for the devotees.",
+      "en_alt": [
+        "Daily Prabhat Khabar Ranchi Express and Hindustan have placed on the front page the news about the postponement of the world-famous Shravani Mela in Deoghar and the arrangement of live darshan of Baba Baidyanath for devotees.",
+        "Daily Prabhat Khabar Ranchi Express and Hindustan have also given space on the front page to the news of the postponement of the world-famous Shravani Mela in Deoghar and the arrangement of live darshan of Baba Baidyanath for the devotees."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "दैनिक",
+      "start": 0.0,
+      "end": 0.22
+    },
+    {
+      "w": "प्रभात",
+      "start": 0.26,
+      "end": 0.6
+    },
+    {
+      "w": "खबर",
+      "start": 0.64,
+      "end": 0.88
+    },
+    {
+      "w": "रांची",
+      "start": 1.16,
+      "end": 1.44
+    },
+    {
+      "w": "एक्सप्रेस",
+      "start": 1.52,
+      "end": 2.04
+    },
+    {
+      "w": "और",
+      "start": 2.14,
+      "end": 2.3
+    },
+    {
+      "w": "हिन्दुस्तान",
+      "start": 2.34,
+      "end": 2.88
+    },
+    {
+      "w": "ने",
+      "start": 2.92,
+      "end": 3.0
+    },
+    {
+      "w": "देवघर",
+      "start": 3.45,
+      "end": 3.91
+    },
+    {
+      "w": "में",
+      "start": 3.95,
+      "end": 4.03
+    },
+    {
+      "w": "विश्व",
+      "start": 4.09,
+      "end": 4.41
+    },
+    {
+      "w": "प्रसिद्ध",
+      "start": 4.45,
+      "end": 4.79
+    },
+    {
+      "w": "श्रावणी",
+      "start": 4.85,
+      "end": 5.19
+    },
+    {
+      "w": "मेले",
+      "start": 5.25,
+      "end": 5.49
+    },
+    {
+      "w": "के",
+      "start": 5.55,
+      "end": 5.65
+    },
+    {
+      "w": "स्थगित",
+      "start": 5.69,
+      "end": 6.03
+    },
+    {
+      "w": "करने",
+      "start": 6.07,
+      "end": 6.43
+    },
+    {
+      "w": "और",
+      "start": 6.55,
+      "end": 6.79
+    },
+    {
+      "w": "श्रद्धालुओं",
+      "start": 7.11,
+      "end": 7.75
+    },
+    {
+      "w": "के",
+      "start": 7.81,
+      "end": 7.87
+    },
+    {
+      "w": "लिए",
+      "start": 7.93,
+      "end": 8.03
+    },
+    {
+      "w": "बाबा",
+      "start": 8.11,
+      "end": 8.37
+    },
+    {
+      "w": "वैद्यनाथ",
+      "start": 8.41,
+      "end": 8.91
+    },
+    {
+      "w": "के",
+      "start": 8.97,
+      "end": 9.03
+    },
+    {
+      "w": "लाइव",
+      "start": 9.11,
+      "end": 9.39
+    },
+    {
+      "w": "दर्शन",
+      "start": 9.43,
+      "end": 9.76
+    },
+    {
+      "w": "की",
+      "start": 9.8,
+      "end": 9.86
+    },
+    {
+      "w": "व्यवस्था",
+      "start": 9.9,
+      "end": 10.24
+    },
+    {
+      "w": "की",
+      "start": 10.3,
+      "end": 10.4
+    },
+    {
+      "w": "खबर",
+      "start": 10.46,
+      "end": 10.68
+    },
+    {
+      "w": "को",
+      "start": 10.76,
+      "end": 10.82
+    },
+    {
+      "w": "भी",
+      "start": 10.9,
+      "end": 10.98
+    },
+    {
+      "w": "पहले",
+      "start": 11.1,
+      "end": 11.64
+    },
+    {
+      "w": "पन्ने",
+      "start": 11.72,
+      "end": 11.94
+    },
+    {
+      "w": "पर",
+      "start": 12.02,
+      "end": 12.12
+    },
+    {
+      "w": "जगह",
+      "start": 12.2,
+      "end": 12.48
+    },
+    {
+      "w": "दी",
+      "start": 12.54,
+      "end": 12.62
+    },
+    {
+      "w": "है",
+      "start": 12.66,
+      "end": 12.76
+    }
+  ],
+  "translation_method": "llm"
+}

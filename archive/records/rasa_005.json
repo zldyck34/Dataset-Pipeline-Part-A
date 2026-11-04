@@ -1,0 +1,157 @@
+{
+  "audio": "outputs/preprocessed/rasa_005.wav",
+  "duration": 11.33,
+  "hi_punctuated": "बाड़मेर, ज़िले में आज। ज़िला कलेक्टर, और अतिरिक्त ज़िला कलेक्टर ने स्कूलों के विद्यार्थियों से रूबरू होकर, उन्हें लोकतंत्र के विभिन्न, पहलुओं के बारे में जानकारी? दी।",
+  "sentences": [
+    {
+      "hi_text": "बाड़मेर ज़िले में आज ज़िला कलेक्टर और अतिरिक्त ज़िला कलेक्टर ने स्कूलों के विद्यार्थियों से रूबरू होकर उन्हें लोकतंत्र के विभिन्न पहलुओं के बारे में जानकारी दी",
+      "hi_text_whisper": "बाड़मेर जिले में आज जिला कलक्टर और अतिरिक्त जिला कलक्टर ने स्कूलों के विद्यार्थियों से रूबरू होकर उन्हें लोकतंत्र के विभिन्न पहलुओं के बारे में जानकारी दी",
+      "hi_punctuated": "बाड़मेर, ज़िले में आज। ज़िला कलेक्टर, और अतिरिक्त ज़िला कलेक्टर ने स्कूलों के विद्यार्थियों से रूबरू होकर, उन्हें लोकतंत्र के विभिन्न, पहलुओं के बारे में जानकारी? दी।",
+      "hi_start": 0.0,
+      "hi_end": 11.33,
+      "en_text": "In Barmer district today, the District Collector and Additional District Collector met with school students directly and briefed them on various aspects of democracy.",
+      "en_alt": [
+        "In Barmer district today, the District Collector and Additional District Collector interacted with school students face to face and informed them about various aspects of democracy.",
+        "In Barmer district today, the District Collector and Additional District Collector came face to face with school students and gave them information about various aspects of democracy."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "बाड़मेर",
+      "start": 0.0,
+      "end": 0.8
+    },
+    {
+      "w": "ज़िले",
+      "start": 0.88,
+      "end": 1.18
+    },
+    {
+      "w": "में",
+      "start": 1.22,
+      "end": 1.32
+    },
+    {
+      "w": "आज",
+      "start": 1.38,
+      "end": 1.48
+    },
+    {
+      "w": "ज़िला",
+      "start": 1.96,
+      "end": 2.22
+    },
+    {
+      "w": "कलेक्टर",
+      "start": 2.28,
+      "end": 2.76
+    },
+    {
+      "w": "और",
+      "start": 2.96,
+      "end": 3.08
+    },
+    {
+      "w": "अतिरिक्त",
+      "start": 3.14,
+      "end": 3.5
+    },
+    {
+      "w": "ज़िला",
+      "start": 3.56,
+      "end": 3.82
+    },
+    {
+      "w": "कलेक्टर",
+      "start": 3.88,
+      "end": 4.37
+    },
+    {
+      "w": "ने",
+      "start": 4.43,
+      "end": 4.51
+    },
+    {
+      "w": "स्कूलों",
+      "start": 4.59,
+      "end": 5.27
+    },
+    {
+      "w": "के",
+      "start": 5.31,
+      "end": 5.41
+    },
+    {
+      "w": "विद्यार्थियों",
+      "start": 5.49,
+      "end": 6.17
+    },
+    {
+      "w": "से",
+      "start": 6.23,
+      "end": 6.35
+    },
+    {
+      "w": "रूबरू",
+      "start": 6.45,
+      "end": 6.83
+    },
+    {
+      "w": "होकर",
+      "start": 6.87,
+      "end": 7.25
+    },
+    {
+      "w": "उन्हें",
+      "start": 7.57,
+      "end": 7.81
+    },
+    {
+      "w": "लोकतंत्र",
+      "start": 7.87,
+      "end": 8.41
+    },
+    {
+      "w": "के",
+      "start": 8.49,
+      "end": 8.57
+    },
+    {
+      "w": "विभिन्न",
+      "start": 8.65,
+      "end": 9.07
+    },
+    {
+      "w": "पहलुओं",
+      "start": 9.13,
+      "end": 9.49
+    },
+    {
+      "w": "के",
+      "start": 9.55,
+      "end": 9.67
+    },
+    {
+      "w": "बारे",
+      "start": 9.73,
+      "end": 9.99
+    },
+    {
+      "w": "में",
+      "start": 10.03,
+      "end": 10.13
+    },
+    {
+      "w": "जानकारी",
+      "start": 10.23,
+      "end": 10.77
+    },
+    {
+      "w": "दी",
+      "start": 11.29,
+      "end": 11.33
+    }
+  ],
+  "translation_method": "llm"
+}

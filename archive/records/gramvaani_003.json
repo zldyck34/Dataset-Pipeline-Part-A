@@ -1,0 +1,132 @@
+{
+  "audio": "outputs/preprocessed/gramvaani_003.wav",
+  "duration": 11.63,
+  "hi_punctuated": "धनबाद के जिला कोर्डिनेटर, सफाजुल, आजाद, रविन्द्र महतो फर्तेश्वर, महतो, मदन लाल चौहान, राधू, राय बीरबल महतो कंचन, कुमारी रानी कुमारी। गुलाम।",
+  "sentences": [
+    {
+      "hi_text": "धनबाद के जिला कोर्डिनेटर सफाजुल आजाद रविन्द्र महतो फर्तेश्वर महतो मदन लाल चौहान राधू राय बीरबल महतो कंचन कुमारी रानी कुमारी गुलाम",
+      "hi_text_whisper": "धनबाद कोडिनेट रविंदर मतो मदनलाल चौहान राजे बीरबल मतो कंचन कुमारी रानी कुमारी उलाम",
+      "hi_punctuated": "धनबाद के जिला कोर्डिनेटर, सफाजुल, आजाद, रविन्द्र महतो फर्तेश्वर, महतो, मदन लाल चौहान, राधू, राय बीरबल महतो कंचन, कुमारी रानी कुमारी। गुलाम।",
+      "hi_start": 0.0,
+      "hi_end": 11.63,
+      "en_text": "Dhanbad's district coordinator Safajul Azad, Ravindra Mahato, Farteshwar Mahato, Madan Lal Chauhan, Radhu Rai, Birbal Mahato, Kanchan Kumari, Rani Kumari, Ghulam.",
+      "en_alt": [
+        "District coordinators of Dhanbad: Safajul Azad, Ravindra Mahato, Farteshwar Mahato, Madan Lal Chauhan, Radhu Rai, Birbal Mahato, Kanchan Kumari, Rani Kumari, Ghulam.",
+        "The Dhanbad district coordinators are Safajul Azad, Ravindra Mahato, Farteshwar Mahato, Madan Lal Chauhan, Radhu Rai, Birbal Mahato, Kanchan Kumari, Rani Kumari, and Ghulam."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "धनबाद",
+      "start": 0.0,
+      "end": 0.42
+    },
+    {
+      "w": "के",
+      "start": 0.7,
+      "end": 0.82
+    },
+    {
+      "w": "जिला",
+      "start": 0.88,
+      "end": 1.16
+    },
+    {
+      "w": "कोर्डिनेटर",
+      "start": 1.2,
+      "end": 1.8
+    },
+    {
+      "w": "सफाजुल",
+      "start": 1.84,
+      "end": 2.32
+    },
+    {
+      "w": "आजाद",
+      "start": 2.64,
+      "end": 2.74
+    },
+    {
+      "w": "रविन्द्र",
+      "start": 3.14,
+      "end": 3.54
+    },
+    {
+      "w": "महतो",
+      "start": 3.58,
+      "end": 3.74
+    },
+    {
+      "w": "फर्तेश्वर",
+      "start": 3.8,
+      "end": 4.9
+    },
+    {
+      "w": "महतो",
+      "start": 4.94,
+      "end": 5.36
+    },
+    {
+      "w": "मदन",
+      "start": 5.72,
+      "end": 6.0
+    },
+    {
+      "w": "लाल",
+      "start": 6.06,
+      "end": 6.24
+    },
+    {
+      "w": "चौहान",
+      "start": 6.32,
+      "end": 6.7
+    },
+    {
+      "w": "राधू",
+      "start": 7.08,
+      "end": 7.35
+    },
+    {
+      "w": "राय",
+      "start": 7.61,
+      "end": 7.71
+    },
+    {
+      "w": "बीरबल",
+      "start": 7.79,
+      "end": 8.15
+    },
+    {
+      "w": "महतो",
+      "start": 8.19,
+      "end": 8.53
+    },
+    {
+      "w": "कंचन",
+      "start": 8.57,
+      "end": 8.97
+    },
+    {
+      "w": "कुमारी",
+      "start": 9.03,
+      "end": 9.35
+    },
+    {
+      "w": "रानी",
+      "start": 9.45,
+      "end": 9.77
+    },
+    {
+      "w": "कुमारी",
+      "start": 9.87,
+      "end": 10.29
+    },
+    {
+      "w": "गुलाम",
+      "start": 10.91,
+      "end": 11.63
+    }
+  ],
+  "translation_method": "llm"
+}

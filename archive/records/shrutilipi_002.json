@@ -1,0 +1,232 @@
+{
+  "audio": "outputs/preprocessed/shrutilipi_002.wav",
+  "duration": 12.56,
+  "hi_punctuated": "देहरादून में इस कार्यक्रम की व्यवस्था की समीक्षा, करते हुए, उन्होंने कहा कि कार्यक्रम में पहुंचने, वाले लोगों के लिए, बसों, आदि की व्यवस्था, करते समय, यह भी ध्यान रखा जाए कि, चारधाम, यात्रियों की यात्रा पर, इसका कोई प्रभाव, न पड़े।",
+  "sentences": [
+    {
+      "hi_text": "देहरादून में इस कार्यक्रम की व्यवस्था की समीक्षा करते हुए उन्होंने कहा कि कार्यक्रम में पहुंचने वाले लोगों के लिए बसों आदि की व्यवस्था करते समय यह भी ध्यान रखा जाए कि चारधाम यात्रियों की यात्रा पर इसका कोई प्रभाव न पड़े",
+      "hi_text_whisper": "देहरादून में इस कार्यक्रम की व्यवस्था की समीक्षा करते हुए उन्होंने कहा की कार्यक्रम में पहुँचने वाले लोगों के लिए बसों आदि की व्यवस्था करते समय ये भी ध्यान रखा जाए की चारधाम यात्रियों की यात्रा पर इसका कोई प्रभाव न पड़े",
+      "hi_punctuated": "देहरादून में इस कार्यक्रम की व्यवस्था की समीक्षा, करते हुए, उन्होंने कहा कि कार्यक्रम में पहुंचने, वाले लोगों के लिए, बसों, आदि की व्यवस्था, करते समय, यह भी ध्यान रखा जाए कि, चारधाम, यात्रियों की यात्रा पर, इसका कोई प्रभाव, न पड़े।",
+      "hi_start": 0.0,
+      "hi_end": 12.56,
+      "en_text": "During the review of the event's arrangements in Dehradun, he said that while making bus etc. arrangements for those arriving for the event, care must be taken that the journey of Chardham pilgrims is not impacted.",
+      "en_alt": [
+        "Reviewing the arrangements for this event in Dehradun, he said that while arranging buses etc. for people arriving for the event, care should also be taken that no effect falls on the journey of Chardham pilgrims.",
+        "While reviewing the arrangements of this event in Dehradun, he said that when making arrangements for buses etc. for people reaching the event, it should also be kept in mind that it does not affect the travel of Chardham yatris."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "देहरादून",
+      "start": 0.0,
+      "end": 0.38
+    },
+    {
+      "w": "में",
+      "start": 0.42,
+      "end": 0.52
+    },
+    {
+      "w": "इस",
+      "start": 0.56,
+      "end": 0.66
+    },
+    {
+      "w": "कार्यक्रम",
+      "start": 0.7,
+      "end": 1.06
+    },
+    {
+      "w": "की",
+      "start": 1.1,
+      "end": 1.16
+    },
+    {
+      "w": "व्यवस्था",
+      "start": 1.2,
+      "end": 1.56
+    },
+    {
+      "w": "की",
+      "start": 1.62,
+      "end": 1.68
+    },
+    {
+      "w": "समीक्षा",
+      "start": 1.74,
+      "end": 2.14
+    },
+    {
+      "w": "करते",
+      "start": 2.2,
+      "end": 2.42
+    },
+    {
+      "w": "हुए",
+      "start": 2.48,
+      "end": 2.62
+    },
+    {
+      "w": "उन्होंने",
+      "start": 3.04,
+      "end": 3.29
+    },
+    {
+      "w": "कहा",
+      "start": 3.31,
+      "end": 3.47
+    },
+    {
+      "w": "कि",
+      "start": 3.55,
+      "end": 3.59
+    },
+    {
+      "w": "कार्यक्रम",
+      "start": 3.67,
+      "end": 4.03
+    },
+    {
+      "w": "में",
+      "start": 4.07,
+      "end": 4.13
+    },
+    {
+      "w": "पहुंचने",
+      "start": 4.21,
+      "end": 4.59
+    },
+    {
+      "w": "वाले",
+      "start": 4.63,
+      "end": 4.81
+    },
+    {
+      "w": "लोगों",
+      "start": 4.89,
+      "end": 5.11
+    },
+    {
+      "w": "के",
+      "start": 5.15,
+      "end": 5.23
+    },
+    {
+      "w": "लिए",
+      "start": 5.27,
+      "end": 5.49
+    },
+    {
+      "w": "बसों",
+      "start": 5.93,
+      "end": 6.23
+    },
+    {
+      "w": "आदि",
+      "start": 6.31,
+      "end": 6.49
+    },
+    {
+      "w": "की",
+      "start": 6.55,
+      "end": 6.63
+    },
+    {
+      "w": "व्यवस्था",
+      "start": 6.67,
+      "end": 7.07
+    },
+    {
+      "w": "करते",
+      "start": 7.13,
+      "end": 7.39
+    },
+    {
+      "w": "समय",
+      "start": 7.43,
+      "end": 7.71
+    },
+    {
+      "w": "यह",
+      "start": 8.05,
+      "end": 8.21
+    },
+    {
+      "w": "भी",
+      "start": 8.29,
+      "end": 8.43
+    },
+    {
+      "w": "ध्यान",
+      "start": 8.49,
+      "end": 8.69
+    },
+    {
+      "w": "रखा",
+      "start": 8.73,
+      "end": 8.93
+    },
+    {
+      "w": "जाए",
+      "start": 8.99,
+      "end": 9.23
+    },
+    {
+      "w": "कि",
+      "start": 9.27,
+      "end": 9.6
+    },
+    {
+      "w": "चारधाम",
+      "start": 9.68,
+      "end": 10.1
+    },
+    {
+      "w": "यात्रियों",
+      "start": 10.14,
+      "end": 10.5
+    },
+    {
+      "w": "की",
+      "start": 10.54,
+      "end": 10.6
+    },
+    {
+      "w": "यात्रा",
+      "start": 10.66,
+      "end": 10.98
+    },
+    {
+      "w": "पर",
+      "start": 11.04,
+      "end": 11.2
+    },
+    {
+      "w": "इसका",
+      "start": 11.38,
+      "end": 11.6
+    },
+    {
+      "w": "कोई",
+      "start": 11.66,
+      "end": 11.84
+    },
+    {
+      "w": "प्रभाव",
+      "start": 11.9,
+      "end": 12.2
+    },
+    {
+      "w": "न",
+      "start": 12.24,
+      "end": 12.28
+    },
+    {
+      "w": "पड़े",
+      "start": 12.36,
+      "end": 12.56
+    }
+  ],
+  "translation_method": "llm"
+}

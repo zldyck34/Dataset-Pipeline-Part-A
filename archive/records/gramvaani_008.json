@@ -1,0 +1,167 @@
+{
+  "audio": "outputs/preprocessed/gramvaani_008.wav",
+  "duration": 11.83,
+  "hi_punctuated": "और, गुप्त, रूप से छापामारी, कर, कार्रवाई, करने का मापदंड, अपनाने, चाहिए। मैं चेयरमैन, रमन सिंह, शांति क्लब की ओर से बिहार मोबाइल वाणी के लिए मधुबनी से, धन्यवाद।",
+  "sentences": [
+    {
+      "hi_text": "और गुप्त रूप से छापामारी कर कार्रवाई करने का मापदंड अपनाने चाहिए मैं चेयरमैन रमन सिंह शांति क्लब की ओर से बिहार मोबाइल वाणी के लिए मधुबनी से धन्यवाद",
+      "hi_text_whisper": "और गुपुरूप साथामारी करते का मापदंड अपने चाहिए मैं शेर नरेंद्र मसीह शांति की ओर से बिहार मोबाइल वाणी के लिए मधुबनी से धन्यवाद",
+      "hi_punctuated": "और, गुप्त, रूप से छापामारी, कर, कार्रवाई, करने का मापदंड, अपनाने, चाहिए। मैं चेयरमैन, रमन सिंह, शांति क्लब की ओर से बिहार मोबाइल वाणी के लिए मधुबनी से, धन्यवाद।",
+      "hi_start": 0.0,
+      "hi_end": 11.83,
+      "en_text": "And covert raid-based action criteria should be adopted. I, Chairman Raman Singh, on behalf of the Peace Club, from Madhubani, for Bihar Mobile Vani, thank you.",
+      "en_alt": [
+        "And standards for acting through secret raids ought to be followed. Speaking as Chairman Raman Singh of the Peace Club, from Madhubani, for Bihar Mobile Vani, thanks.",
+        "And the criterion of taking action by conducting raids secretly should be adopted. I am Chairman Raman Singh, from the Peace Club, from Madhubani, for Bihar Mobile Vani, thank you."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "और",
+      "start": 0.0,
+      "end": 0.04
+    },
+    {
+      "w": "गुप्त",
+      "start": 0.44,
+      "end": 1.32
+    },
+    {
+      "w": "रूप",
+      "start": 1.38,
+      "end": 1.52
+    },
+    {
+      "w": "से",
+      "start": 1.56,
+      "end": 1.66
+    },
+    {
+      "w": "छापामारी",
+      "start": 1.78,
+      "end": 2.44
+    },
+    {
+      "w": "कर",
+      "start": 2.48,
+      "end": 2.68
+    },
+    {
+      "w": "कार्रवाई",
+      "start": 3.06,
+      "end": 3.52
+    },
+    {
+      "w": "करने",
+      "start": 3.6,
+      "end": 3.86
+    },
+    {
+      "w": "का",
+      "start": 3.9,
+      "end": 4.02
+    },
+    {
+      "w": "मापदंड",
+      "start": 4.06,
+      "end": 4.5
+    },
+    {
+      "w": "अपनाने",
+      "start": 4.6,
+      "end": 4.98
+    },
+    {
+      "w": "चाहिए",
+      "start": 5.06,
+      "end": 5.45
+    },
+    {
+      "w": "मैं",
+      "start": 5.91,
+      "end": 6.05
+    },
+    {
+      "w": "चेयरमैन",
+      "start": 6.13,
+      "end": 6.49
+    },
+    {
+      "w": "रमन",
+      "start": 6.65,
+      "end": 6.93
+    },
+    {
+      "w": "सिंह",
+      "start": 6.99,
+      "end": 7.13
+    },
+    {
+      "w": "शांति",
+      "start": 7.41,
+      "end": 7.75
+    },
+    {
+      "w": "क्लब",
+      "start": 7.83,
+      "end": 7.99
+    },
+    {
+      "w": "की",
+      "start": 8.07,
+      "end": 8.15
+    },
+    {
+      "w": "ओर",
+      "start": 8.23,
+      "end": 8.33
+    },
+    {
+      "w": "से",
+      "start": 8.37,
+      "end": 8.49
+    },
+    {
+      "w": "बिहार",
+      "start": 8.51,
+      "end": 8.79
+    },
+    {
+      "w": "मोबाइल",
+      "start": 8.83,
+      "end": 9.11
+    },
+    {
+      "w": "वाणी",
+      "start": 9.15,
+      "end": 9.35
+    },
+    {
+      "w": "के",
+      "start": 9.39,
+      "end": 9.51
+    },
+    {
+      "w": "लिए",
+      "start": 9.55,
+      "end": 9.73
+    },
+    {
+      "w": "मधुबनी",
+      "start": 9.79,
+      "end": 10.13
+    },
+    {
+      "w": "से",
+      "start": 10.47,
+      "end": 10.59
+    },
+    {
+      "w": "धन्यवाद",
+      "start": 11.03,
+      "end": 11.83
+    }
+  ],
+  "translation_method": "llm"
+}

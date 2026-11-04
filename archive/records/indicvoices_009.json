@@ -1,0 +1,257 @@
+{
+  "audio": "outputs/preprocessed/indicvoices_009.wav",
+  "duration": 15.14,
+  "hi_punctuated": "मेरा ज़मीन, है तो हम बोले कि न, भैया बोला कि नहीं, मेरा, ज़मीन, है, तो वहाँ पुलिस, आया पुलिस, आया तो फिर पुलिस, भी। देखा तो पुलिस भी, उसी, आदमी को बोला कि नहीं, ज़मीन, तो। इसी दीदी का, है, आप काहे ज़बरदस्ती, कर रहे, हैं।",
+  "sentences": [
+    {
+      "hi_text": "मेरा ज़मीन है तो हम बोले कि न भैया बोला कि नहीं मेरा ज़मीन है तो वहाँ पुलिस आया पुलिस आया तो फिर पुलिस भी देखा तो पुलिस भी उसी आदमी को बोला कि नहीं ज़मीन तो इसी दीदी का है आप काहे ज़बरदस्ती कर रहे हैं",
+      "hi_text_whisper": "मेरा जमीन है तो हम बोले कि नई मेरा जमीनन है तो वहां पुलिस आया पुलिस आया तो फिर पुलिस भी उसी आदमी को बोला कि नई जमीन तो ई उसी दीदी का है आप का है जबरदस्ती कर र रहे हैं",
+      "hi_punctuated": "मेरा ज़मीन, है तो हम बोले कि न, भैया बोला कि नहीं, मेरा, ज़मीन, है, तो वहाँ पुलिस, आया पुलिस, आया तो फिर पुलिस, भी। देखा तो पुलिस भी, उसी, आदमी को बोला कि नहीं, ज़मीन, तो। इसी दीदी का, है, आप काहे ज़बरदस्ती, कर रहे, हैं।",
+      "hi_start": 0.0,
+      "hi_end": 15.14,
+      "en_text": "My land it is, so we told him, no, brother said no, my land it is, then police came, police came, then police also saw, then police also told that same man, no, land then this sister's is, why are you forcing it.",
+      "en_alt": [
+        "My land it is, so we spoke, no, brother said no, my land it is, so police arrived, police arrived, then police also looked, then police also told that same man that no, land is this sister's, why are you doing forcefully.",
+        "My land it is, so we said that, no, brother said that no, my land it is, so there police came, police came, then police also saw, then police also that same man to said that no, land then this sister's is, why you forcibly doing are."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "मेरा",
+      "start": 0.0,
+      "end": 0.22
+    },
+    {
+      "w": "ज़मीन",
+      "start": 0.26,
+      "end": 0.52
+    },
+    {
+      "w": "है",
+      "start": 0.56,
+      "end": 0.64
+    },
+    {
+      "w": "तो",
+      "start": 0.74,
+      "end": 0.84
+    },
+    {
+      "w": "हम",
+      "start": 0.9,
+      "end": 1.0
+    },
+    {
+      "w": "बोले",
+      "start": 1.04,
+      "end": 1.26
+    },
+    {
+      "w": "कि",
+      "start": 1.34,
+      "end": 1.42
+    },
+    {
+      "w": "न",
+      "start": 1.54,
+      "end": 1.92
+    },
+    {
+      "w": "भैया",
+      "start": 2.7,
+      "end": 2.9
+    },
+    {
+      "w": "बोला",
+      "start": 2.98,
+      "end": 3.18
+    },
+    {
+      "w": "कि",
+      "start": 3.24,
+      "end": 3.3
+    },
+    {
+      "w": "नहीं",
+      "start": 3.4,
+      "end": 3.52
+    },
+    {
+      "w": "मेरा",
+      "start": 3.58,
+      "end": 3.68
+    },
+    {
+      "w": "ज़मीन",
+      "start": 3.86,
+      "end": 4.16
+    },
+    {
+      "w": "है",
+      "start": 4.18,
+      "end": 4.26
+    },
+    {
+      "w": "तो",
+      "start": 4.7,
+      "end": 4.75
+    },
+    {
+      "w": "वहाँ",
+      "start": 4.79,
+      "end": 4.93
+    },
+    {
+      "w": "पुलिस",
+      "start": 5.01,
+      "end": 5.29
+    },
+    {
+      "w": "आया",
+      "start": 5.39,
+      "end": 5.55
+    },
+    {
+      "w": "पुलिस",
+      "start": 5.63,
+      "end": 5.89
+    },
+    {
+      "w": "आया",
+      "start": 5.99,
+      "end": 6.17
+    },
+    {
+      "w": "तो",
+      "start": 6.25,
+      "end": 6.33
+    },
+    {
+      "w": "फिर",
+      "start": 6.45,
+      "end": 6.59
+    },
+    {
+      "w": "पुलिस",
+      "start": 6.69,
+      "end": 6.99
+    },
+    {
+      "w": "भी",
+      "start": 7.05,
+      "end": 7.11
+    },
+    {
+      "w": "देखा",
+      "start": 7.71,
+      "end": 7.95
+    },
+    {
+      "w": "तो",
+      "start": 8.05,
+      "end": 8.11
+    },
+    {
+      "w": "पुलिस",
+      "start": 8.21,
+      "end": 8.45
+    },
+    {
+      "w": "भी",
+      "start": 8.55,
+      "end": 8.59
+    },
+    {
+      "w": "उसी",
+      "start": 8.77,
+      "end": 9.03
+    },
+    {
+      "w": "आदमी",
+      "start": 9.09,
+      "end": 9.39
+    },
+    {
+      "w": "को",
+      "start": 9.45,
+      "end": 9.53
+    },
+    {
+      "w": "बोला",
+      "start": 9.63,
+      "end": 9.87
+    },
+    {
+      "w": "कि",
+      "start": 9.97,
+      "end": 10.11
+    },
+    {
+      "w": "नहीं",
+      "start": 10.15,
+      "end": 10.31
+    },
+    {
+      "w": "ज़मीन",
+      "start": 10.47,
+      "end": 10.67
+    },
+    {
+      "w": "तो",
+      "start": 10.87,
+      "end": 10.95
+    },
+    {
+      "w": "इसी",
+      "start": 11.67,
+      "end": 11.79
+    },
+    {
+      "w": "दीदी",
+      "start": 11.91,
+      "end": 12.11
+    },
+    {
+      "w": "का",
+      "start": 12.19,
+      "end": 12.35
+    },
+    {
+      "w": "है",
+      "start": 12.61,
+      "end": 12.93
+    },
+    {
+      "w": "आप",
+      "start": 13.01,
+      "end": 13.11
+    },
+    {
+      "w": "काहे",
+      "start": 13.19,
+      "end": 13.39
+    },
+    {
+      "w": "ज़बरदस्ती",
+      "start": 13.47,
+      "end": 14.05
+    },
+    {
+      "w": "कर",
+      "start": 14.09,
+      "end": 14.24
+    },
+    {
+      "w": "रहे",
+      "start": 14.34,
+      "end": 14.66
+    },
+    {
+      "w": "हैं",
+      "start": 14.8,
+      "end": 15.14
+    }
+  ],
+  "translation_method": "llm"
+}

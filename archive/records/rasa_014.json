@@ -1,0 +1,157 @@
+{
+  "audio": "outputs/preprocessed/rasa_014.wav",
+  "duration": 11.49,
+  "hi_punctuated": "हालांकि, दोनों, पुर्तगाली, अधिकारियों, और समाचार, एजेंसियों ने कहा था, कि बंधकों में से दो महिलाएँ, थीं। बंधकों में वास्तव में, तीन पुरुष, और एक महिला थीं।",
+  "sentences": [
+    {
+      "hi_text": "हालांकि दोनों पुर्तगाली अधिकारियों और समाचार एजेंसियों ने कहा था कि बंधकों में से दो महिलाएँ थीं बंधकों में वास्तव में तीन पुरुष और एक महिला थीं",
+      "hi_text_whisper": "हालांकि दोनों पुर्तगाली अधिकारियों और समाचार एजेंसियों ने कहा था कि बंधकों में से दो महिलाएं थीं बंधकों में वास्तव में तीन पुरुष और एक महिला थी",
+      "hi_punctuated": "हालांकि, दोनों, पुर्तगाली, अधिकारियों, और समाचार, एजेंसियों ने कहा था, कि बंधकों में से दो महिलाएँ, थीं। बंधकों में वास्तव में, तीन पुरुष, और एक महिला थीं।",
+      "hi_start": 0.0,
+      "hi_end": 11.49,
+      "en_text": "However, both Portuguese officials and news agencies stated that two of the hostages were women, but the hostages actually were three men and one woman.",
+      "en_alt": [
+        "Even though both Portuguese officials and news agencies said that two of the hostages were women, the hostages in fact were three men and a woman.",
+        "Although both Portuguese officials and news agencies had said that two of the hostages were women, in reality the hostages were three men and one woman."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "हालांकि",
+      "start": 0.0,
+      "end": 0.58
+    },
+    {
+      "w": "दोनों",
+      "start": 0.78,
+      "end": 1.14
+    },
+    {
+      "w": "पुर्तगाली",
+      "start": 1.22,
+      "end": 1.88
+    },
+    {
+      "w": "अधिकारियों",
+      "start": 1.96,
+      "end": 2.7
+    },
+    {
+      "w": "और",
+      "start": 2.8,
+      "end": 2.92
+    },
+    {
+      "w": "समाचार",
+      "start": 3.0,
+      "end": 3.52
+    },
+    {
+      "w": "एजेंसियों",
+      "start": 3.6,
+      "end": 4.18
+    },
+    {
+      "w": "ने",
+      "start": 4.24,
+      "end": 4.34
+    },
+    {
+      "w": "कहा",
+      "start": 4.42,
+      "end": 4.66
+    },
+    {
+      "w": "था",
+      "start": 4.74,
+      "end": 4.9
+    },
+    {
+      "w": "कि",
+      "start": 5.2,
+      "end": 5.26
+    },
+    {
+      "w": "बंधकों",
+      "start": 5.36,
+      "end": 5.82
+    },
+    {
+      "w": "में",
+      "start": 5.88,
+      "end": 5.98
+    },
+    {
+      "w": "से",
+      "start": 6.04,
+      "end": 6.14
+    },
+    {
+      "w": "दो",
+      "start": 6.26,
+      "end": 6.42
+    },
+    {
+      "w": "महिलाएँ",
+      "start": 6.48,
+      "end": 6.96
+    },
+    {
+      "w": "थीं",
+      "start": 7.02,
+      "end": 7.25
+    },
+    {
+      "w": "बंधकों",
+      "start": 7.85,
+      "end": 8.31
+    },
+    {
+      "w": "में",
+      "start": 8.39,
+      "end": 8.51
+    },
+    {
+      "w": "वास्तव",
+      "start": 8.63,
+      "end": 9.03
+    },
+    {
+      "w": "में",
+      "start": 9.11,
+      "end": 9.21
+    },
+    {
+      "w": "तीन",
+      "start": 9.37,
+      "end": 9.69
+    },
+    {
+      "w": "पुरुष",
+      "start": 9.77,
+      "end": 10.03
+    },
+    {
+      "w": "और",
+      "start": 10.35,
+      "end": 10.47
+    },
+    {
+      "w": "एक",
+      "start": 10.53,
+      "end": 10.69
+    },
+    {
+      "w": "महिला",
+      "start": 10.77,
+      "end": 11.09
+    },
+    {
+      "w": "थीं",
+      "start": 11.15,
+      "end": 11.49
+    }
+  ],
+  "translation_method": "llm"
+}

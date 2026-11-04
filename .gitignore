@@ -48,3 +48,6 @@ stop_studio.bat
 # Test artifacts
 test_audio/
 test_output/
+
+# Rebuild test artifacts
+rebuilt_outputs/

@@ -1,0 +1,197 @@
+{
+  "audio": "outputs/preprocessed/indicvoices_037.wav",
+  "duration": 15.26,
+  "hi_punctuated": "हलो, जी। सर, आपकी बात, उत्तर प्रदेश के एवं, शक्ति नगर, इलाके के, सबसे बेहतरीन, कार मैकेनिक से हो रही है? आपका हमारे, यहाँ, स्वागत, है बताइए, हम आपकी किस प्रकार से सहायता, कर पाएँगे।",
+  "sentences": [
+    {
+      "hi_text": "हलो जी सर आपकी बात उत्तर प्रदेश के एवं शक्ति नगर इलाके के सबसे बेहतरीन कार मैकेनिक से हो रही है आपका हमारे यहाँ स्वागत है बताइए हम आपकी किस प्रकार से सहायता कर पाएँगे",
+      "hi_text_whisper": "हेलो जी सर आज की बात उत्तर प्रदेश के एवं सक्तिनगर इलाके के सबसे बेहतरीन कार मैकेनिक से हो रही है आपका हमारे यहाँ स्वागत है बताइए हम आपकी किस प्रकार से सहायता कर पाएंगे",
+      "hi_punctuated": "हलो, जी। सर, आपकी बात, उत्तर प्रदेश के एवं, शक्ति नगर, इलाके के, सबसे बेहतरीन, कार मैकेनिक से हो रही है? आपका हमारे, यहाँ, स्वागत, है बताइए, हम आपकी किस प्रकार से सहायता, कर पाएँगे।",
+      "hi_start": 0.0,
+      "hi_end": 15.26,
+      "en_text": "Hello sir, you are talking to the finest car mechanic in Uttar Pradesh and the Shakti Nagar area, you are welcome here, please tell us how we can be of assistance to you.",
+      "en_alt": [
+        "Hello sir, you are speaking to the best car mechanic of Uttar Pradesh and the Shakti Nagar area, welcome to our place, tell me how we can help you.",
+        "Hello sir, your call is with the best car mechanic of Uttar Pradesh and the Shakti Nagar area, welcome to our shop, tell us how we can help you."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "हलो",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "w": "जी",
+      "start": 0.34,
+      "end": 0.42
+    },
+    {
+      "w": "सर",
+      "start": 5.02,
+      "end": 5.21
+    },
+    {
+      "w": "आपकी",
+      "start": 5.37,
+      "end": 5.63
+    },
+    {
+      "w": "बात",
+      "start": 5.67,
+      "end": 5.93
+    },
+    {
+      "w": "उत्तर",
+      "start": 6.09,
+      "end": 6.29
+    },
+    {
+      "w": "प्रदेश",
+      "start": 6.35,
+      "end": 6.75
+    },
+    {
+      "w": "के",
+      "start": 6.83,
+      "end": 6.99
+    },
+    {
+      "w": "एवं",
+      "start": 7.03,
+      "end": 7.33
+    },
+    {
+      "w": "शक्ति",
+      "start": 7.43,
+      "end": 7.65
+    },
+    {
+      "w": "नगर",
+      "start": 7.71,
+      "end": 7.79
+    },
+    {
+      "w": "इलाके",
+      "start": 8.03,
+      "end": 8.31
+    },
+    {
+      "w": "के",
+      "start": 8.37,
+      "end": 8.45
+    },
+    {
+      "w": "सबसे",
+      "start": 8.61,
+      "end": 8.83
+    },
+    {
+      "w": "बेहतरीन",
+      "start": 8.93,
+      "end": 9.31
+    },
+    {
+      "w": "कार",
+      "start": 9.41,
+      "end": 9.59
+    },
+    {
+      "w": "मैकेनिक",
+      "start": 9.67,
+      "end": 10.05
+    },
+    {
+      "w": "से",
+      "start": 10.09,
+      "end": 10.23
+    },
+    {
+      "w": "हो",
+      "start": 10.27,
+      "end": 10.35
+    },
+    {
+      "w": "रही",
+      "start": 10.43,
+      "end": 10.53
+    },
+    {
+      "w": "है",
+      "start": 10.61,
+      "end": 10.69
+    },
+    {
+      "w": "आपका",
+      "start": 11.27,
+      "end": 11.53
+    },
+    {
+      "w": "हमारे",
+      "start": 11.59,
+      "end": 11.87
+    },
+    {
+      "w": "यहाँ",
+      "start": 11.93,
+      "end": 12.13
+    },
+    {
+      "w": "स्वागत",
+      "start": 12.33,
+      "end": 12.71
+    },
+    {
+      "w": "है",
+      "start": 12.77,
+      "end": 12.81
+    },
+    {
+      "w": "बताइए",
+      "start": 12.89,
+      "end": 13.19
+    },
+    {
+      "w": "हम",
+      "start": 13.23,
+      "end": 13.31
+    },
+    {
+      "w": "आपकी",
+      "start": 13.37,
+      "end": 13.55
+    },
+    {
+      "w": "किस",
+      "start": 13.61,
+      "end": 13.77
+    },
+    {
+      "w": "प्रकार",
+      "start": 13.81,
+      "end": 14.09
+    },
+    {
+      "w": "से",
+      "start": 14.15,
+      "end": 14.21
+    },
+    {
+      "w": "सहायता",
+      "start": 14.31,
+      "end": 14.69
+    },
+    {
+      "w": "कर",
+      "start": 14.73,
+      "end": 14.83
+    },
+    {
+      "w": "पाएँगे",
+      "start": 14.89,
+      "end": 15.26
+    }
+  ],
+  "translation_method": "llm"
+}

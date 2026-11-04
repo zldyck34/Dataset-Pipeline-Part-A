@@ -1,0 +1,277 @@
+{
+  "audio": "outputs/preprocessed/indicvoices_018.wav",
+  "duration": 18.75,
+  "hi_punctuated": "और जौन बा कि, साफ सफाई से रहता? है। पूजा पाठ में जौन बा कि ध्यान, ज़्यादा देते हैं मैंने। उसको, जौन बा कि, गणेश, जी का मूर्ति बनाना, है मैंने अपने मम्मी से सीखे थे कभी कभी भी गलती हो जाता है, तो, गलती का माफ़ भी कर देता हूँ।",
+  "sentences": [
+    {
+      "hi_text": "और जौन बा कि साफ सफाई से रहता है पूजा पाठ में जौन बा कि ध्यान ज़्यादा देते हैं मैंने उसको जौन बा कि गणेश जी का मूर्ति बनाना है मैंने अपने मम्मी से सीखे थे कभी कभी भी गलती हो जाता है तो गलती का माफ़ भी कर देता हूँ",
+      "hi_text_whisper": "औ जौन बा कि साफाई सफाई से रहता है पूजौंपाट मैंनपाटा है है औरररर जौनपाई जौनबा कि साफिरियाँ हैं",
+      "hi_punctuated": "और जौन बा कि, साफ सफाई से रहता? है। पूजा पाठ में जौन बा कि ध्यान, ज़्यादा देते हैं मैंने। उसको, जौन बा कि, गणेश, जी का मूर्ति बनाना, है मैंने अपने मम्मी से सीखे थे कभी कभी भी गलती हो जाता है, तो, गलती का माफ़ भी कर देता हूँ।",
+      "hi_start": 0.0,
+      "hi_end": 18.75,
+      "en_text": "And the person who lives with cleanliness, the person who focuses more on pooja, I said he should make an idol of Ganesha, I learnt from my mother that if a mistake happens at times, I forgive that mistake.",
+      "en_alt": [
+        "And whoever lives in cleanliness, whoever gives more attention to worship, I told him to make a Ganesha idol, I learned from my mother that if a mistake occurs sometimes, I forgive the mistake.",
+        "And the one who lives with cleanliness, the one who pays more attention to pooja, I told him that he should make a Ganesha idol, I had learned from my mother that sometimes if a mistake happens, then I forgive the mistake."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "और",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "w": "जौन",
+      "start": 0.32,
+      "end": 0.52
+    },
+    {
+      "w": "बा",
+      "start": 0.64,
+      "end": 0.8
+    },
+    {
+      "w": "कि",
+      "start": 0.84,
+      "end": 0.92
+    },
+    {
+      "w": "साफ",
+      "start": 1.12,
+      "end": 1.28
+    },
+    {
+      "w": "सफाई",
+      "start": 1.38,
+      "end": 1.8
+    },
+    {
+      "w": "से",
+      "start": 1.84,
+      "end": 1.94
+    },
+    {
+      "w": "रहता",
+      "start": 2.04,
+      "end": 2.32
+    },
+    {
+      "w": "है",
+      "start": 2.8,
+      "end": 3.3
+    },
+    {
+      "w": "पूजा",
+      "start": 4.22,
+      "end": 4.46
+    },
+    {
+      "w": "पाठ",
+      "start": 4.54,
+      "end": 4.76
+    },
+    {
+      "w": "में",
+      "start": 4.88,
+      "end": 4.96
+    },
+    {
+      "w": "जौन",
+      "start": 5.04,
+      "end": 5.26
+    },
+    {
+      "w": "बा",
+      "start": 5.36,
+      "end": 5.5
+    },
+    {
+      "w": "कि",
+      "start": 5.54,
+      "end": 5.6
+    },
+    {
+      "w": "ध्यान",
+      "start": 5.7,
+      "end": 6.0
+    },
+    {
+      "w": "ज़्यादा",
+      "start": 6.06,
+      "end": 6.34
+    },
+    {
+      "w": "देते",
+      "start": 6.44,
+      "end": 6.68
+    },
+    {
+      "w": "हैं",
+      "start": 6.78,
+      "end": 6.92
+    },
+    {
+      "w": "मैंने",
+      "start": 7.02,
+      "end": 7.42
+    },
+    {
+      "w": "उसको",
+      "start": 8.08,
+      "end": 8.32
+    },
+    {
+      "w": "जौन",
+      "start": 8.56,
+      "end": 8.76
+    },
+    {
+      "w": "बा",
+      "start": 8.86,
+      "end": 9.0
+    },
+    {
+      "w": "कि",
+      "start": 9.04,
+      "end": 9.12
+    },
+    {
+      "w": "गणेश",
+      "start": 9.49,
+      "end": 9.73
+    },
+    {
+      "w": "जी",
+      "start": 9.91,
+      "end": 9.99
+    },
+    {
+      "w": "का",
+      "start": 10.03,
+      "end": 10.17
+    },
+    {
+      "w": "मूर्ति",
+      "start": 10.23,
+      "end": 10.49
+    },
+    {
+      "w": "बनाना",
+      "start": 10.59,
+      "end": 11.03
+    },
+    {
+      "w": "है",
+      "start": 11.09,
+      "end": 11.17
+    },
+    {
+      "w": "मैंने",
+      "start": 11.29,
+      "end": 11.53
+    },
+    {
+      "w": "अपने",
+      "start": 11.57,
+      "end": 11.79
+    },
+    {
+      "w": "मम्मी",
+      "start": 11.85,
+      "end": 12.09
+    },
+    {
+      "w": "से",
+      "start": 12.17,
+      "end": 12.23
+    },
+    {
+      "w": "सीखे",
+      "start": 12.33,
+      "end": 12.61
+    },
+    {
+      "w": "थे",
+      "start": 12.71,
+      "end": 12.95
+    },
+    {
+      "w": "कभी",
+      "start": 13.01,
+      "end": 14.15
+    },
+    {
+      "w": "कभी",
+      "start": 14.25,
+      "end": 14.47
+    },
+    {
+      "w": "भी",
+      "start": 14.59,
+      "end": 14.67
+    },
+    {
+      "w": "गलती",
+      "start": 14.79,
+      "end": 15.07
+    },
+    {
+      "w": "हो",
+      "start": 15.17,
+      "end": 15.25
+    },
+    {
+      "w": "जाता",
+      "start": 15.37,
+      "end": 15.65
+    },
+    {
+      "w": "है",
+      "start": 15.75,
+      "end": 15.85
+    },
+    {
+      "w": "तो",
+      "start": 16.03,
+      "end": 16.57
+    },
+    {
+      "w": "गलती",
+      "start": 16.91,
+      "end": 17.17
+    },
+    {
+      "w": "का",
+      "start": 17.25,
+      "end": 17.33
+    },
+    {
+      "w": "माफ़",
+      "start": 17.39,
+      "end": 17.65
+    },
+    {
+      "w": "भी",
+      "start": 17.73,
+      "end": 17.79
+    },
+    {
+      "w": "कर",
+      "start": 17.91,
+      "end": 18.05
+    },
+    {
+      "w": "देता",
+      "start": 18.13,
+      "end": 18.39
+    },
+    {
+      "w": "हूँ",
+      "start": 18.49,
+      "end": 18.75
+    }
+  ],
+  "translation_method": "llm"
+}

@@ -1,0 +1,257 @@
+{
+  "audio": "outputs/preprocessed/shrutilipi_018.wav",
+  "duration": 14.4,
+  "hi_punctuated": "एक जनहित, याचिका पर सुनवाई, करते हुए, उच्च न्यायालय के मुख्य न्यायाधीश के एम, जोसेफ, और न्यायमूर्ति, शरद शर्मा ने वारिया, संस्थान से कहा, कि अगर गंगा के उद्गम, स्थल, गोमुख में कोई, अस्थायी, झील बनी हुई है, तो उसे वैज्ञानिक, तरीके से हटा दिया जाना चाहिए।",
+  "sentences": [
+    {
+      "hi_text": "एक जनहित याचिका पर सुनवाई करते हुए उच्च न्यायालय के मुख्य न्यायाधीश के एम जोसेफ और न्यायमूर्ति शरद शर्मा ने वारिया संस्थान से कहा कि अगर गंगा के उद्गम स्थल गोमुख में कोई अस्थायी झील बनी हुई है तो उसे वैज्ञानिक तरीके से हटा दिया जाना चाहिए",
+      "hi_text_whisper": "एक जनहित याचिका पर सुनवाई करते हुए उचित न्यायलय के मुख्य न्यायाधीश के एम जोसेफ और न्यायमूर्ति शरद शर्मा ने वारिया संस्थान से कहा की अगर गंगा के उद्गम सलगोमुख में कोई अस्थायी झील बनी हुई है तो उसे वैज्ञानिक तरीके से हटा दिया जाना चाहिए",
+      "hi_punctuated": "एक जनहित, याचिका पर सुनवाई, करते हुए, उच्च न्यायालय के मुख्य न्यायाधीश के एम, जोसेफ, और न्यायमूर्ति, शरद शर्मा ने वारिया, संस्थान से कहा, कि अगर गंगा के उद्गम, स्थल, गोमुख में कोई, अस्थायी, झील बनी हुई है, तो उसे वैज्ञानिक, तरीके से हटा दिया जाना चाहिए।",
+      "hi_start": 0.0,
+      "hi_end": 14.4,
+      "en_text": "Hearing a public interest litigation, the Chief Justice of the High Court K-M Joseph and Justice Sharad Sharma directed the Varia Institute that if there is any temporary lake at Gomukh, the origin point of the Ganga, it should be removed scientifically.",
+      "en_alt": [
+        "While hearing a PIL, High Court Chief Justice K-M Joseph and Justice Sharad Sharma said to the Varia Institute that if a temporary lake exists at Gomukh, the source of the Ganga, then it must be removed through scientific methods.",
+        "Hearing a PIL, the High Court Chief Justice K-M Joseph and Justice Sharad Sharma told the Varia Institute that if any temporary lake has formed at Gomukh, the origin of the Ganga, it should be removed scientifically."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "एक",
+      "start": 0.0,
+      "end": 0.1
+    },
+    {
+      "w": "जनहित",
+      "start": 0.16,
+      "end": 0.48
+    },
+    {
+      "w": "याचिका",
+      "start": 0.56,
+      "end": 0.96
+    },
+    {
+      "w": "पर",
+      "start": 1.06,
+      "end": 1.18
+    },
+    {
+      "w": "सुनवाई",
+      "start": 1.28,
+      "end": 1.6
+    },
+    {
+      "w": "करते",
+      "start": 1.66,
+      "end": 1.86
+    },
+    {
+      "w": "हुए",
+      "start": 1.92,
+      "end": 2.08
+    },
+    {
+      "w": "उच्च",
+      "start": 2.44,
+      "end": 2.62
+    },
+    {
+      "w": "न्यायालय",
+      "start": 2.66,
+      "end": 3.02
+    },
+    {
+      "w": "के",
+      "start": 3.06,
+      "end": 3.14
+    },
+    {
+      "w": "मुख्य",
+      "start": 3.2,
+      "end": 3.4
+    },
+    {
+      "w": "न्यायाधीश",
+      "start": 3.44,
+      "end": 3.91
+    },
+    {
+      "w": "के",
+      "start": 3.99,
+      "end": 4.11
+    },
+    {
+      "w": "एम",
+      "start": 4.17,
+      "end": 4.29
+    },
+    {
+      "w": "जोसेफ",
+      "start": 4.67,
+      "end": 4.77
+    },
+    {
+      "w": "और",
+      "start": 5.07,
+      "end": 5.17
+    },
+    {
+      "w": "न्यायमूर्ति",
+      "start": 5.21,
+      "end": 5.71
+    },
+    {
+      "w": "शरद",
+      "start": 5.83,
+      "end": 6.09
+    },
+    {
+      "w": "शर्मा",
+      "start": 6.13,
+      "end": 6.39
+    },
+    {
+      "w": "ने",
+      "start": 6.43,
+      "end": 6.51
+    },
+    {
+      "w": "वारिया",
+      "start": 6.55,
+      "end": 6.85
+    },
+    {
+      "w": "संस्थान",
+      "start": 6.89,
+      "end": 7.25
+    },
+    {
+      "w": "से",
+      "start": 7.31,
+      "end": 7.39
+    },
+    {
+      "w": "कहा",
+      "start": 7.43,
+      "end": 7.61
+    },
+    {
+      "w": "कि",
+      "start": 7.91,
+      "end": 8.15
+    },
+    {
+      "w": "अगर",
+      "start": 8.19,
+      "end": 8.35
+    },
+    {
+      "w": "गंगा",
+      "start": 8.41,
+      "end": 8.65
+    },
+    {
+      "w": "के",
+      "start": 8.71,
+      "end": 8.79
+    },
+    {
+      "w": "उद्गम",
+      "start": 8.85,
+      "end": 9.15
+    },
+    {
+      "w": "स्थल",
+      "start": 9.19,
+      "end": 9.49
+    },
+    {
+      "w": "गोमुख",
+      "start": 9.53,
+      "end": 9.85
+    },
+    {
+      "w": "में",
+      "start": 9.89,
+      "end": 10.03
+    },
+    {
+      "w": "कोई",
+      "start": 10.07,
+      "end": 10.49
+    },
+    {
+      "w": "अस्थायी",
+      "start": 10.53,
+      "end": 10.96
+    },
+    {
+      "w": "झील",
+      "start": 11.0,
+      "end": 11.26
+    },
+    {
+      "w": "बनी",
+      "start": 11.3,
+      "end": 11.5
+    },
+    {
+      "w": "हुई",
+      "start": 11.52,
+      "end": 11.7
+    },
+    {
+      "w": "है",
+      "start": 11.74,
+      "end": 11.84
+    },
+    {
+      "w": "तो",
+      "start": 11.96,
+      "end": 12.26
+    },
+    {
+      "w": "उसे",
+      "start": 12.3,
+      "end": 12.42
+    },
+    {
+      "w": "वैज्ञानिक",
+      "start": 12.48,
+      "end": 12.9
+    },
+    {
+      "w": "तरीके",
+      "start": 12.94,
+      "end": 13.22
+    },
+    {
+      "w": "से",
+      "start": 13.3,
+      "end": 13.42
+    },
+    {
+      "w": "हटा",
+      "start": 13.46,
+      "end": 13.66
+    },
+    {
+      "w": "दिया",
+      "start": 13.72,
+      "end": 13.84
+    },
+    {
+      "w": "जाना",
+      "start": 13.88,
+      "end": 14.1
+    },
+    {
+      "w": "चाहिए",
+      "start": 14.14,
+      "end": 14.4
+    }
+  ],
+  "translation_method": "llm"
+}

@@ -1,0 +1,147 @@
+{
+  "audio": "outputs/preprocessed/indicvoices_036.wav",
+  "duration": 10.11,
+  "hi_punctuated": "सरयू, नदी में, डूबकर, उन। डूबने से, उनकी मौत हो गई थी। और जिसके बाद उनके चारों, पुत्रों को जेल में डाल दिया गया था।",
+  "sentences": [
+    {
+      "hi_text": "सरयू नदी में डूबकर उन डूबने से उनकी मौत हो गई थी और जिसके बाद उनके चारों पुत्रों को जेल में डाल दिया गया था",
+      "hi_text_whisper": "सरयू नदी में डूब कर उन डूब डूबने से उनकी मौत हो गई थी और जिसके बाद उनके चारों पुत्रों को जेल में डाल दिया गया था",
+      "hi_punctuated": "सरयू, नदी में, डूबकर, उन। डूबने से, उनकी मौत हो गई थी। और जिसके बाद उनके चारों, पुत्रों को जेल में डाल दिया गया था।",
+      "hi_start": 0.0,
+      "hi_end": 10.11,
+      "en_text": "In the Saryu river, drowning, he died, and following that, their four sons were imprisoned.",
+      "en_alt": [
+        "Drowning in the Saryu river, he died, and after that, their four sons were put in jail.",
+        "By drowning in the Saryu river, his death occurred, and after which, their four sons were sent to jail."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "सरयू",
+      "start": 0.0,
+      "end": 0.62
+    },
+    {
+      "w": "नदी",
+      "start": 0.76,
+      "end": 1.1
+    },
+    {
+      "w": "में",
+      "start": 1.16,
+      "end": 1.28
+    },
+    {
+      "w": "डूबकर",
+      "start": 1.44,
+      "end": 1.96
+    },
+    {
+      "w": "उन",
+      "start": 2.3,
+      "end": 2.4
+    },
+    {
+      "w": "डूबने",
+      "start": 3.24,
+      "end": 3.56
+    },
+    {
+      "w": "से",
+      "start": 3.66,
+      "end": 3.74
+    },
+    {
+      "w": "उनकी",
+      "start": 3.9,
+      "end": 4.1
+    },
+    {
+      "w": "मौत",
+      "start": 4.22,
+      "end": 4.42
+    },
+    {
+      "w": "हो",
+      "start": 4.48,
+      "end": 4.56
+    },
+    {
+      "w": "गई",
+      "start": 4.64,
+      "end": 4.78
+    },
+    {
+      "w": "थी",
+      "start": 4.84,
+      "end": 4.92
+    },
+    {
+      "w": "और",
+      "start": 5.41,
+      "end": 5.47
+    },
+    {
+      "w": "जिसके",
+      "start": 5.55,
+      "end": 5.85
+    },
+    {
+      "w": "बाद",
+      "start": 5.95,
+      "end": 6.15
+    },
+    {
+      "w": "उनके",
+      "start": 6.25,
+      "end": 6.47
+    },
+    {
+      "w": "चारों",
+      "start": 6.59,
+      "end": 6.95
+    },
+    {
+      "w": "पुत्रों",
+      "start": 7.03,
+      "end": 7.43
+    },
+    {
+      "w": "को",
+      "start": 7.87,
+      "end": 7.93
+    },
+    {
+      "w": "जेल",
+      "start": 8.05,
+      "end": 8.27
+    },
+    {
+      "w": "में",
+      "start": 8.35,
+      "end": 8.45
+    },
+    {
+      "w": "डाल",
+      "start": 8.57,
+      "end": 8.77
+    },
+    {
+      "w": "दिया",
+      "start": 8.89,
+      "end": 9.07
+    },
+    {
+      "w": "गया",
+      "start": 9.13,
+      "end": 9.31
+    },
+    {
+      "w": "था",
+      "start": 9.39,
+      "end": 10.11
+    }
+  ],
+  "translation_method": "llm"
+}

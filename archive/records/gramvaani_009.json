@@ -1,0 +1,192 @@
+{
+  "audio": "outputs/preprocessed/gramvaani_009.wav",
+  "duration": 11.54,
+  "hi_punctuated": "की, कौन से बच्चा हमारे, देश का कर्णधार, होगा, ये तो जन्म की बात है की, छह वर्ष के बाद बच्चों को कार्य, करने के लिए। भेज कर लोगो के रसोई, घर से? लेकर।",
+  "sentences": [
+    {
+      "hi_text": "की कौन से बच्चा हमारे देश का कर्णधार होगा ये तो जन्म की बात है की छह वर्ष के बाद बच्चों को कार्य करने के लिए भेज कर लोगो के रसोई घर से लेकर",
+      "hi_text_whisper": "की कौन से बच्चा हमारे देश कर्णदार होगा ये तो जन की बात हैं की छः वर्ष के बाद बच्चों को कार्य करने के लिए भेज कर लोगों के रसोईघर से लेकर",
+      "hi_punctuated": "की, कौन से बच्चा हमारे, देश का कर्णधार, होगा, ये तो जन्म की बात है की, छह वर्ष के बाद बच्चों को कार्य, करने के लिए। भेज कर लोगो के रसोई, घर से? लेकर।",
+      "hi_start": 0.0,
+      "hi_end": 11.54,
+      "en_text": "Which child of ours will become the country's captain is a matter of birth, and after six years, sending children off to work, from people's kitchens.",
+      "en_alt": [
+        "It is a matter of birth who will be the captain of our country, and after six years, people send children to work, starting from their kitchens.",
+        "It is a matter of birth which child will be the captain of our country, and after six years, by sending children to work, from people's kitchens."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "की",
+      "start": 0.0,
+      "end": 0.38
+    },
+    {
+      "w": "कौन",
+      "start": 0.44,
+      "end": 0.66
+    },
+    {
+      "w": "से",
+      "start": 0.72,
+      "end": 0.82
+    },
+    {
+      "w": "बच्चा",
+      "start": 0.86,
+      "end": 1.1
+    },
+    {
+      "w": "हमारे",
+      "start": 1.18,
+      "end": 1.5
+    },
+    {
+      "w": "देश",
+      "start": 1.54,
+      "end": 1.8
+    },
+    {
+      "w": "का",
+      "start": 1.82,
+      "end": 1.94
+    },
+    {
+      "w": "कर्णधार",
+      "start": 2.02,
+      "end": 2.54
+    },
+    {
+      "w": "होगा",
+      "start": 2.6,
+      "end": 2.84
+    },
+    {
+      "w": "ये",
+      "start": 3.28,
+      "end": 3.58
+    },
+    {
+      "w": "तो",
+      "start": 3.62,
+      "end": 3.72
+    },
+    {
+      "w": "जन्म",
+      "start": 3.82,
+      "end": 4.14
+    },
+    {
+      "w": "की",
+      "start": 4.18,
+      "end": 4.34
+    },
+    {
+      "w": "बात",
+      "start": 4.38,
+      "end": 4.66
+    },
+    {
+      "w": "है",
+      "start": 4.68,
+      "end": 4.78
+    },
+    {
+      "w": "की",
+      "start": 4.92,
+      "end": 5.26
+    },
+    {
+      "w": "छह",
+      "start": 5.36,
+      "end": 5.52
+    },
+    {
+      "w": "वर्ष",
+      "start": 5.56,
+      "end": 5.78
+    },
+    {
+      "w": "के",
+      "start": 5.8,
+      "end": 5.9
+    },
+    {
+      "w": "बाद",
+      "start": 5.94,
+      "end": 6.14
+    },
+    {
+      "w": "बच्चों",
+      "start": 6.22,
+      "end": 6.5
+    },
+    {
+      "w": "को",
+      "start": 6.56,
+      "end": 6.64
+    },
+    {
+      "w": "कार्य",
+      "start": 6.78,
+      "end": 7.68
+    },
+    {
+      "w": "करने",
+      "start": 7.72,
+      "end": 7.98
+    },
+    {
+      "w": "के",
+      "start": 8.04,
+      "end": 8.16
+    },
+    {
+      "w": "लिए",
+      "start": 8.2,
+      "end": 8.44
+    },
+    {
+      "w": "भेज",
+      "start": 8.98,
+      "end": 9.28
+    },
+    {
+      "w": "कर",
+      "start": 9.32,
+      "end": 9.52
+    },
+    {
+      "w": "लोगो",
+      "start": 9.58,
+      "end": 9.8
+    },
+    {
+      "w": "के",
+      "start": 9.88,
+      "end": 9.98
+    },
+    {
+      "w": "रसोई",
+      "start": 10.04,
+      "end": 10.38
+    },
+    {
+      "w": "घर",
+      "start": 10.44,
+      "end": 10.6
+    },
+    {
+      "w": "से",
+      "start": 10.66,
+      "end": 10.74
+    },
+    {
+      "w": "लेकर",
+      "start": 11.46,
+      "end": 11.54
+    }
+  ],
+  "translation_method": "llm"
+}

@@ -1,0 +1,172 @@
+{
+  "audio": "outputs/preprocessed/indicvoices_028.wav",
+  "duration": 11.2,
+  "hi_punctuated": "उसमें, हमको? थूकने जाकर और मतलब एक, आवाज़ से, उसको हम बजाते, हैं शंख को। और शंख, जो है, क्षीरसागर से निकला था, और लक्ष्मी, जी का प्रतीक, है शंख।",
+  "sentences": [
+    {
+      "hi_text": "उसमें हमको थूकने जाकर और मतलब एक आवाज़ से उसको हम बजाते हैं शंख को और शंख जो है क्षीरसागर से निकला था और लक्ष्मी जी का प्रतीक है शंख",
+      "hi_text_whisper": "उसमें हमको थूकने जाकर मतलब एक आवाज़ से उसको हम बजाते है शंक को और शंक जो है छिर सागर से निकला था और लक्ष्मी जी का प्रतीक है शंक",
+      "hi_punctuated": "उसमें, हमको? थूकने जाकर और मतलब एक, आवाज़ से, उसको हम बजाते, हैं शंख को। और शंख, जो है, क्षीरसागर से निकला था, और लक्ष्मी, जी का प्रतीक, है शंख।",
+      "hi_start": 0.0,
+      "hi_end": 11.2,
+      "en_text": "In it, we go to spit and, I mean, we sound the conch with one sound, and the conch that came from Kshirsagar and is Lakshmi ji's symbol.",
+      "en_alt": [
+        "In that, we go to spit and, meaning, we blow the conch with a sound, and the conch which came out of Kshirsagar and is the symbol of Lakshmi ji.",
+        "In that, we go to spit and, I mean, we play the conch with a single sound, and the conch which emerged from Kshirsagar and is the symbol of Lakshmi ji."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "उसमें",
+      "start": 0.0,
+      "end": 0.48
+    },
+    {
+      "w": "हमको",
+      "start": 0.52,
+      "end": 1.1
+    },
+    {
+      "w": "थूकने",
+      "start": 1.7,
+      "end": 1.98
+    },
+    {
+      "w": "जाकर",
+      "start": 2.06,
+      "end": 2.34
+    },
+    {
+      "w": "और",
+      "start": 2.42,
+      "end": 2.48
+    },
+    {
+      "w": "मतलब",
+      "start": 2.58,
+      "end": 2.82
+    },
+    {
+      "w": "एक",
+      "start": 2.92,
+      "end": 3.06
+    },
+    {
+      "w": "आवाज़",
+      "start": 3.35,
+      "end": 3.67
+    },
+    {
+      "w": "से",
+      "start": 3.73,
+      "end": 3.81
+    },
+    {
+      "w": "उसको",
+      "start": 4.15,
+      "end": 4.35
+    },
+    {
+      "w": "हम",
+      "start": 4.39,
+      "end": 4.49
+    },
+    {
+      "w": "बजाते",
+      "start": 4.53,
+      "end": 4.89
+    },
+    {
+      "w": "हैं",
+      "start": 4.95,
+      "end": 5.05
+    },
+    {
+      "w": "शंख",
+      "start": 5.17,
+      "end": 5.33
+    },
+    {
+      "w": "को",
+      "start": 5.43,
+      "end": 5.49
+    },
+    {
+      "w": "और",
+      "start": 6.09,
+      "end": 6.15
+    },
+    {
+      "w": "शंख",
+      "start": 6.25,
+      "end": 6.43
+    },
+    {
+      "w": "जो",
+      "start": 6.59,
+      "end": 6.67
+    },
+    {
+      "w": "है",
+      "start": 6.77,
+      "end": 6.85
+    },
+    {
+      "w": "क्षीरसागर",
+      "start": 7.09,
+      "end": 8.19
+    },
+    {
+      "w": "से",
+      "start": 8.25,
+      "end": 8.31
+    },
+    {
+      "w": "निकला",
+      "start": 8.37,
+      "end": 8.61
+    },
+    {
+      "w": "था",
+      "start": 8.67,
+      "end": 8.91
+    },
+    {
+      "w": "और",
+      "start": 9.13,
+      "end": 9.21
+    },
+    {
+      "w": "लक्ष्मी",
+      "start": 9.31,
+      "end": 9.66
+    },
+    {
+      "w": "जी",
+      "start": 9.7,
+      "end": 9.78
+    },
+    {
+      "w": "का",
+      "start": 9.84,
+      "end": 9.96
+    },
+    {
+      "w": "प्रतीक",
+      "start": 10.08,
+      "end": 10.58
+    },
+    {
+      "w": "है",
+      "start": 10.62,
+      "end": 10.66
+    },
+    {
+      "w": "शंख",
+      "start": 10.8,
+      "end": 11.2
+    }
+  ],
+  "translation_method": "llm"
+}

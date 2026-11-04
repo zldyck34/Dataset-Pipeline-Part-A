@@ -1,0 +1,292 @@
+{
+  "audio": "outputs/preprocessed/indicvoices_007.wav",
+  "duration": 17.06,
+  "hi_punctuated": "और, अगर मैं बात, करूँ, मेरी, एक और बहन की, तो वो। बहुत अच्छे से नृत्य, कर लेती है पर मुझे, उतने अच्छे से नृत्य, करना, नहीं आता। तो ये कुछ। कमियाँ, हैं या ये कुछ चीज़ें, हैं जो मेरे, भाई बहनों से मुझ, अलग है जो, उनमें, है और मुझ में नहीं है।",
+  "sentences": [
+    {
+      "hi_text": "और अगर मैं बात करूँ मेरी एक और बहन की तो वो बहुत अच्छे से नृत्य कर लेती है पर मुझे उतने अच्छे से नृत्य करना नहीं आता तो ये कुछ कमियाँ हैं या ये कुछ चीज़ें हैं जो मेरे भाई बहनों से मुझ अलग है जो उनमें है और मुझ में नहीं है",
+      "hi_text_whisper": "और अगर अगर मैं बात करूँ मेरी एक और बहन की तो वो बहोत अचे से नृत्य कर लेती है पर मुझे उतन्ते से नृत्य कन्ना नहीं आता तो ये कुछ कमियाँ हैं या ये कुछ चीज़े हैं जो मेरे भाई बहनों से अलग है जो उ उम्र",
+      "hi_punctuated": "और, अगर मैं बात, करूँ, मेरी, एक और बहन की, तो वो। बहुत अच्छे से नृत्य, कर लेती है पर मुझे, उतने अच्छे से नृत्य, करना, नहीं आता। तो ये कुछ। कमियाँ, हैं या ये कुछ चीज़ें, हैं जो मेरे, भाई बहनों से मुझ, अलग है जो, उनमें, है और मुझ में नहीं है।",
+      "hi_start": 0.0,
+      "hi_end": 17.06,
+      "en_text": "And if I talk about my another sister, she dances very well but I don't know how to dance that well, so these are some shortcomings or these are some things that are different from my siblings, which are in them and not in me.",
+      "en_alt": [
+        "And if I speak of my other sister, she dances very well, but I cannot dance that well, so these are some flaws or these are some things that differ from my siblings, which they have and I do not.",
+        "And if I talk about my one more sister, she knows how to dance very well, but I do not know how to dance that well, so these are some deficiencies or these are some things that separate me from my siblings, which are present in them and absent in me."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "और",
+      "start": 0.0,
+      "end": 0.34
+    },
+    {
+      "w": "अगर",
+      "start": 0.64,
+      "end": 0.82
+    },
+    {
+      "w": "मैं",
+      "start": 0.88,
+      "end": 1.0
+    },
+    {
+      "w": "बात",
+      "start": 1.06,
+      "end": 1.3
+    },
+    {
+      "w": "करूँ",
+      "start": 1.34,
+      "end": 1.66
+    },
+    {
+      "w": "मेरी",
+      "start": 2.0,
+      "end": 2.3
+    },
+    {
+      "w": "एक",
+      "start": 2.34,
+      "end": 2.52
+    },
+    {
+      "w": "और",
+      "start": 2.6,
+      "end": 2.7
+    },
+    {
+      "w": "बहन",
+      "start": 2.78,
+      "end": 3.0
+    },
+    {
+      "w": "की",
+      "start": 3.04,
+      "end": 3.12
+    },
+    {
+      "w": "तो",
+      "start": 3.24,
+      "end": 3.34
+    },
+    {
+      "w": "वो",
+      "start": 3.56,
+      "end": 3.82
+    },
+    {
+      "w": "बहुत",
+      "start": 5.0,
+      "end": 5.19
+    },
+    {
+      "w": "अच्छे",
+      "start": 5.27,
+      "end": 5.45
+    },
+    {
+      "w": "से",
+      "start": 5.51,
+      "end": 5.63
+    },
+    {
+      "w": "नृत्य",
+      "start": 5.67,
+      "end": 6.03
+    },
+    {
+      "w": "कर",
+      "start": 6.07,
+      "end": 6.19
+    },
+    {
+      "w": "लेती",
+      "start": 6.25,
+      "end": 6.47
+    },
+    {
+      "w": "है",
+      "start": 6.53,
+      "end": 6.61
+    },
+    {
+      "w": "पर",
+      "start": 6.69,
+      "end": 6.79
+    },
+    {
+      "w": "मुझे",
+      "start": 6.87,
+      "end": 7.15
+    },
+    {
+      "w": "उतने",
+      "start": 7.17,
+      "end": 7.35
+    },
+    {
+      "w": "अच्छे",
+      "start": 7.43,
+      "end": 7.57
+    },
+    {
+      "w": "से",
+      "start": 7.63,
+      "end": 7.71
+    },
+    {
+      "w": "नृत्य",
+      "start": 7.79,
+      "end": 8.11
+    },
+    {
+      "w": "करना",
+      "start": 8.15,
+      "end": 8.37
+    },
+    {
+      "w": "नहीं",
+      "start": 8.43,
+      "end": 8.59
+    },
+    {
+      "w": "आता",
+      "start": 8.71,
+      "end": 8.93
+    },
+    {
+      "w": "तो",
+      "start": 9.43,
+      "end": 9.51
+    },
+    {
+      "w": "ये",
+      "start": 9.55,
+      "end": 9.73
+    },
+    {
+      "w": "कुछ",
+      "start": 9.77,
+      "end": 9.93
+    },
+    {
+      "w": "कमियाँ",
+      "start": 10.99,
+      "end": 11.37
+    },
+    {
+      "w": "हैं",
+      "start": 11.45,
+      "end": 11.57
+    },
+    {
+      "w": "या",
+      "start": 11.69,
+      "end": 11.77
+    },
+    {
+      "w": "ये",
+      "start": 11.89,
+      "end": 12.07
+    },
+    {
+      "w": "कुछ",
+      "start": 12.13,
+      "end": 12.29
+    },
+    {
+      "w": "चीज़ें",
+      "start": 12.43,
+      "end": 12.75
+    },
+    {
+      "w": "हैं",
+      "start": 12.79,
+      "end": 12.93
+    },
+    {
+      "w": "जो",
+      "start": 12.99,
+      "end": 13.09
+    },
+    {
+      "w": "मेरे",
+      "start": 13.17,
+      "end": 13.45
+    },
+    {
+      "w": "भाई",
+      "start": 13.55,
+      "end": 13.73
+    },
+    {
+      "w": "बहनों",
+      "start": 13.79,
+      "end": 14.01
+    },
+    {
+      "w": "से",
+      "start": 14.07,
+      "end": 14.21
+    },
+    {
+      "w": "मुझ",
+      "start": 14.25,
+      "end": 14.65
+    },
+    {
+      "w": "अलग",
+      "start": 14.93,
+      "end": 15.14
+    },
+    {
+      "w": "है",
+      "start": 15.24,
+      "end": 15.32
+    },
+    {
+      "w": "जो",
+      "start": 15.4,
+      "end": 15.52
+    },
+    {
+      "w": "उनमें",
+      "start": 15.74,
+      "end": 16.06
+    },
+    {
+      "w": "है",
+      "start": 16.12,
+      "end": 16.18
+    },
+    {
+      "w": "और",
+      "start": 16.24,
+      "end": 16.32
+    },
+    {
+      "w": "मुझ",
+      "start": 16.36,
+      "end": 16.5
+    },
+    {
+      "w": "में",
+      "start": 16.56,
+      "end": 16.66
+    },
+    {
+      "w": "नहीं",
+      "start": 16.7,
+      "end": 16.82
+    },
+    {
+      "w": "है",
+      "start": 16.88,
+      "end": 17.06
+    }
+  ],
+  "translation_method": "llm"
+}

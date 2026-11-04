@@ -1,0 +1,192 @@
+{
+  "audio": "outputs/preprocessed/indicvoices_040.wav",
+  "duration": 17.01,
+  "hi_punctuated": "मैं, अपना डिजिलॉकर, पासवर्ड भूल गया। मेरा, उपयोगकर्ता, नाम प्रिया शर्मा प्रिया शर्मा है, और। फ़ोन नंबर? पाँच, चार, पाँच पाँच, एक। सात जीरो, पाँच, चार पाँच है, मैं, इसे कैसे बदल सकता, हूँ?",
+  "sentences": [
+    {
+      "hi_text": "मैं अपना डिजिलॉकर पासवर्ड भूल गया मेरा उपयोगकर्ता नाम प्रिया शर्मा प्रिया शर्मा है और फ़ोन नंबर पाँच चार पाँच पाँच एक सात जीरो पाँच चार पाँच है मैं इसे कैसे बदल सकता हूँ",
+      "hi_text_whisper": "मैं अपना डिजी लॉकर पासवर्ड भूल गया मेरा उपयोगकर्ता नाम प्रिया शर्मा प्रिया शर्मा है और फोन नम्बर पाँच चार पाँच पाँच एक सात जीरो पाँच चार पाँच है मैं इसे कैसे बदल सकता हूँ",
+      "hi_punctuated": "मैं, अपना डिजिलॉकर, पासवर्ड भूल गया। मेरा, उपयोगकर्ता, नाम प्रिया शर्मा प्रिया शर्मा है, और। फ़ोन नंबर? पाँच, चार, पाँच पाँच, एक। सात जीरो, पाँच, चार पाँच है, मैं, इसे कैसे बदल सकता, हूँ?",
+      "hi_start": 0.0,
+      "hi_end": 17.01,
+      "en_text": "I forgot my DigiLocker password, my username Priya Sharma Priya Sharma is and phone number five four five five one seven zero five four five is, how to change it",
+      "en_alt": [
+        "I have forgotten my DigiLocker password, my username is Priya Sharma Priya Sharma and phone number is five four five five one seven zero five four five, how can I change it",
+        "My DigiLocker password I have forgotten, my username is Priya Sharma Priya Sharma and phone number five four five five one seven zero five four five is, how can I change it"
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "मैं",
+      "start": 0.0,
+      "end": 0.18
+    },
+    {
+      "w": "अपना",
+      "start": 0.42,
+      "end": 0.78
+    },
+    {
+      "w": "डिजिलॉकर",
+      "start": 0.9,
+      "end": 1.54
+    },
+    {
+      "w": "पासवर्ड",
+      "start": 1.64,
+      "end": 2.04
+    },
+    {
+      "w": "भूल",
+      "start": 2.16,
+      "end": 2.36
+    },
+    {
+      "w": "गया",
+      "start": 2.46,
+      "end": 2.66
+    },
+    {
+      "w": "मेरा",
+      "start": 3.3,
+      "end": 3.68
+    },
+    {
+      "w": "उपयोगकर्ता",
+      "start": 3.86,
+      "end": 4.56
+    },
+    {
+      "w": "नाम",
+      "start": 4.68,
+      "end": 4.9
+    },
+    {
+      "w": "प्रिया",
+      "start": 4.94,
+      "end": 5.22
+    },
+    {
+      "w": "शर्मा",
+      "start": 5.32,
+      "end": 5.56
+    },
+    {
+      "w": "प्रिया",
+      "start": 5.68,
+      "end": 6.08
+    },
+    {
+      "w": "शर्मा",
+      "start": 6.14,
+      "end": 6.44
+    },
+    {
+      "w": "है",
+      "start": 6.56,
+      "end": 6.68
+    },
+    {
+      "w": "और",
+      "start": 6.9,
+      "end": 7.11
+    },
+    {
+      "w": "फ़ोन",
+      "start": 7.59,
+      "end": 7.85
+    },
+    {
+      "w": "नंबर",
+      "start": 7.91,
+      "end": 8.29
+    },
+    {
+      "w": "पाँच",
+      "start": 9.05,
+      "end": 9.45
+    },
+    {
+      "w": "चार",
+      "start": 9.53,
+      "end": 9.93
+    },
+    {
+      "w": "पाँच",
+      "start": 10.13,
+      "end": 10.47
+    },
+    {
+      "w": "पाँच",
+      "start": 10.51,
+      "end": 10.93
+    },
+    {
+      "w": "एक",
+      "start": 10.99,
+      "end": 11.39
+    },
+    {
+      "w": "सात",
+      "start": 11.97,
+      "end": 12.37
+    },
+    {
+      "w": "जीरो",
+      "start": 12.43,
+      "end": 12.85
+    },
+    {
+      "w": "पाँच",
+      "start": 13.27,
+      "end": 13.69
+    },
+    {
+      "w": "चार",
+      "start": 13.83,
+      "end": 14.13
+    },
+    {
+      "w": "पाँच",
+      "start": 14.21,
+      "end": 14.53
+    },
+    {
+      "w": "है",
+      "start": 14.59,
+      "end": 14.71
+    },
+    {
+      "w": "मैं",
+      "start": 14.89,
+      "end": 15.13
+    },
+    {
+      "w": "इसे",
+      "start": 15.29,
+      "end": 15.49
+    },
+    {
+      "w": "कैसे",
+      "start": 15.63,
+      "end": 15.91
+    },
+    {
+      "w": "बदल",
+      "start": 16.03,
+      "end": 16.21
+    },
+    {
+      "w": "सकता",
+      "start": 16.29,
+      "end": 16.55
+    },
+    {
+      "w": "हूँ",
+      "start": 16.85,
+      "end": 17.01
+    }
+  ],
+  "translation_method": "llm"
+}

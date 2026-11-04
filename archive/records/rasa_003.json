@@ -1,0 +1,162 @@
+{
+  "audio": "outputs/preprocessed/rasa_003.wav",
+  "duration": 10.38,
+  "hi_punctuated": "मैं कभी भी अपने बेटे के म्यूज़िक, परफॉर्मेंस में पहुँच, नहीं पाया। लेकिन जब मैं वक़्त पर पहुँचा, और उसका पूरा, कार्यक्रम, देखा, तो वो आश्चर्यचकित, रह गया।",
+  "sentences": [
+    {
+      "hi_text": "मैं कभी भी अपने बेटे के म्यूज़िक परफॉर्मेंस में पहुँच नहीं पाया लेकिन जब मैं वक़्त पर पहुँचा और उसका पूरा कार्यक्रम देखा तो वो आश्चर्यचकित रह गया",
+      "hi_text_whisper": "मैं कभी भी अपने बेटे के म्यूज़िक पर्फ़ोमेंस में पहुँच नहीं पाया लेकिन जब मैं वक्त पहुँचा और उसका पूरा कार्यक्रम देखा तो वो आश्चर्यचकित रह गया",
+      "hi_punctuated": "मैं कभी भी अपने बेटे के म्यूज़िक, परफॉर्मेंस में पहुँच, नहीं पाया। लेकिन जब मैं वक़्त पर पहुँचा, और उसका पूरा, कार्यक्रम, देखा, तो वो आश्चर्यचकित, रह गया।",
+      "hi_start": 0.0,
+      "hi_end": 10.38,
+      "en_text": "I never could reach my son's music performance, but when I arrived on time and watched his full program, he was amazed.",
+      "en_alt": [
+        "I never managed to attend my son's music performance, but when I got there on time and saw his complete program, he was astonished.",
+        "I was never able to make it to my son's music performance, but when I reached on time and saw his entire performance, he was surprised."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "मैं",
+      "start": 0.0,
+      "end": 0.26
+    },
+    {
+      "w": "कभी",
+      "start": 0.36,
+      "end": 0.68
+    },
+    {
+      "w": "भी",
+      "start": 0.72,
+      "end": 0.88
+    },
+    {
+      "w": "अपने",
+      "start": 0.92,
+      "end": 1.16
+    },
+    {
+      "w": "बेटे",
+      "start": 1.22,
+      "end": 1.48
+    },
+    {
+      "w": "के",
+      "start": 1.56,
+      "end": 1.64
+    },
+    {
+      "w": "म्यूज़िक",
+      "start": 1.72,
+      "end": 2.08
+    },
+    {
+      "w": "परफॉर्मेंस",
+      "start": 2.14,
+      "end": 2.72
+    },
+    {
+      "w": "में",
+      "start": 2.76,
+      "end": 2.88
+    },
+    {
+      "w": "पहुँच",
+      "start": 2.98,
+      "end": 3.3
+    },
+    {
+      "w": "नहीं",
+      "start": 3.35,
+      "end": 3.51
+    },
+    {
+      "w": "पाया",
+      "start": 3.57,
+      "end": 3.87
+    },
+    {
+      "w": "लेकिन",
+      "start": 4.39,
+      "end": 4.71
+    },
+    {
+      "w": "जब",
+      "start": 4.77,
+      "end": 4.97
+    },
+    {
+      "w": "मैं",
+      "start": 5.03,
+      "end": 5.13
+    },
+    {
+      "w": "वक़्त",
+      "start": 5.19,
+      "end": 5.51
+    },
+    {
+      "w": "पर",
+      "start": 5.59,
+      "end": 5.71
+    },
+    {
+      "w": "पहुँचा",
+      "start": 5.77,
+      "end": 6.11
+    },
+    {
+      "w": "और",
+      "start": 6.39,
+      "end": 6.53
+    },
+    {
+      "w": "उसका",
+      "start": 6.59,
+      "end": 6.83
+    },
+    {
+      "w": "पूरा",
+      "start": 6.91,
+      "end": 7.33
+    },
+    {
+      "w": "कार्यक्रम",
+      "start": 7.39,
+      "end": 7.89
+    },
+    {
+      "w": "देखा",
+      "start": 7.93,
+      "end": 8.25
+    },
+    {
+      "w": "तो",
+      "start": 8.59,
+      "end": 8.69
+    },
+    {
+      "w": "वो",
+      "start": 8.77,
+      "end": 8.93
+    },
+    {
+      "w": "आश्चर्यचकित",
+      "start": 8.97,
+      "end": 9.79
+    },
+    {
+      "w": "रह",
+      "start": 9.85,
+      "end": 9.97
+    },
+    {
+      "w": "गया",
+      "start": 10.02,
+      "end": 10.38
+    }
+  ],
+  "translation_method": "llm"
+}

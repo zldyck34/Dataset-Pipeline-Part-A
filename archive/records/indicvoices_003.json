@@ -1,0 +1,207 @@
+{
+  "audio": "outputs/preprocessed/indicvoices_003.wav",
+  "duration": 16.77,
+  "hi_punctuated": "के, अंग। भोजन, न करने से। शरीर सुस्ती, कम महसूस होती है। और हमें भोजन, अत्यधिक, समय समय पर कर लेना चाहिए। और अन्य अन्य अन्य। अन्य लोगों को भी समय समय पर। भोजन करना जरूरी। है।",
+  "sentences": [
+    {
+      "hi_text": "के अंग भोजन न करने से शरीर सुस्ती कम महसूस होती है और हमें भोजन अत्यधिक समय समय पर कर लेना चाहिए और अन्य अन्य अन्य अन्य लोगों को भी समय समय पर भोजन करना जरूरी है",
+      "hi_text_whisper": "कि अंग भोजना करने सड़क सुस्ती का महसूस होती है और हमें भोजन अत्यधिक समय समय पर कर लेना चाहिए और अन्य अन्य अन्य अन्य लोगों को भी समय समय पर भोजन करना जरूरी है",
+      "hi_punctuated": "के, अंग। भोजन, न करने से। शरीर सुस्ती, कम महसूस होती है। और हमें भोजन, अत्यधिक, समय समय पर कर लेना चाहिए। और अन्य अन्य अन्य। अन्य लोगों को भी समय समय पर। भोजन करना जरूरी। है।",
+      "hi_start": 0.0,
+      "hi_end": 16.77,
+      "en_text": "Not consuming parts of the meal causes the body to feel less sluggish, and we must eat food again and again at short intervals, and other, other, other individuals also must eat at regular times.",
+      "en_alt": [
+        "Not eating parts of food makes the body feel less lethargic, and we should eat food at very frequent intervals, and other, other, other people also need to eat food at intervals.",
+        "From not eating parts of the food, the body experiences less lethargy, and we ought to take meals repeatedly at short gaps, and other, other, other persons also have to eat meals from time to time."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "के",
+      "start": 0.0,
+      "end": 0.1
+    },
+    {
+      "w": "अंग",
+      "start": 0.3,
+      "end": 0.52
+    },
+    {
+      "w": "भोजन",
+      "start": 1.0,
+      "end": 1.24
+    },
+    {
+      "w": "न",
+      "start": 1.26,
+      "end": 1.38
+    },
+    {
+      "w": "करने",
+      "start": 1.44,
+      "end": 1.68
+    },
+    {
+      "w": "से",
+      "start": 1.78,
+      "end": 1.86
+    },
+    {
+      "w": "शरीर",
+      "start": 2.5,
+      "end": 2.7
+    },
+    {
+      "w": "सुस्ती",
+      "start": 2.8,
+      "end": 3.14
+    },
+    {
+      "w": "कम",
+      "start": 3.28,
+      "end": 3.44
+    },
+    {
+      "w": "महसूस",
+      "start": 3.5,
+      "end": 3.8
+    },
+    {
+      "w": "होती",
+      "start": 3.86,
+      "end": 4.06
+    },
+    {
+      "w": "है",
+      "start": 4.14,
+      "end": 4.72
+    },
+    {
+      "w": "और",
+      "start": 5.36,
+      "end": 5.46
+    },
+    {
+      "w": "हमें",
+      "start": 5.52,
+      "end": 5.68
+    },
+    {
+      "w": "भोजन",
+      "start": 5.74,
+      "end": 6.1
+    },
+    {
+      "w": "अत्यधिक",
+      "start": 6.44,
+      "end": 7.2
+    },
+    {
+      "w": "समय",
+      "start": 7.3,
+      "end": 7.62
+    },
+    {
+      "w": "समय",
+      "start": 7.66,
+      "end": 7.92
+    },
+    {
+      "w": "पर",
+      "start": 7.96,
+      "end": 8.06
+    },
+    {
+      "w": "कर",
+      "start": 8.16,
+      "end": 8.28
+    },
+    {
+      "w": "लेना",
+      "start": 8.36,
+      "end": 8.6
+    },
+    {
+      "w": "चाहिए",
+      "start": 8.68,
+      "end": 9.02
+    },
+    {
+      "w": "और",
+      "start": 9.74,
+      "end": 9.88
+    },
+    {
+      "w": "अन्य",
+      "start": 10.0,
+      "end": 10.34
+    },
+    {
+      "w": "अन्य",
+      "start": 10.4,
+      "end": 10.79
+    },
+    {
+      "w": "अन्य",
+      "start": 11.21,
+      "end": 11.59
+    },
+    {
+      "w": "अन्य",
+      "start": 12.17,
+      "end": 12.43
+    },
+    {
+      "w": "लोगों",
+      "start": 12.49,
+      "end": 12.73
+    },
+    {
+      "w": "को",
+      "start": 12.81,
+      "end": 12.91
+    },
+    {
+      "w": "भी",
+      "start": 12.99,
+      "end": 13.05
+    },
+    {
+      "w": "समय",
+      "start": 13.11,
+      "end": 13.63
+    },
+    {
+      "w": "समय",
+      "start": 13.67,
+      "end": 13.97
+    },
+    {
+      "w": "पर",
+      "start": 14.03,
+      "end": 14.19
+    },
+    {
+      "w": "भोजन",
+      "start": 14.79,
+      "end": 15.09
+    },
+    {
+      "w": "करना",
+      "start": 15.15,
+      "end": 15.47
+    },
+    {
+      "w": "जरूरी",
+      "start": 15.61,
+      "end": 16.17
+    },
+    {
+      "w": "है",
+      "start": 16.73,
+      "end": 16.77
+    }
+  ],
+  "translation_method": "llm"
+}

@@ -1,0 +1,247 @@
+{
+  "audio": "outputs/preprocessed/indicvoices_039.wav",
+  "duration": 16.19,
+  "hi_punctuated": "से दूर अनेक दवाओं से दूर रहना चाहिए ये हमारे, दवाओं के कारण हमारी मृत्यु भी हो सकती, है, इसीलिए, हम, हर एक दवाओं से दूर रहने के लिए अपना, शरीर का बचाव, रखते हैं और समय समय पर अपना। भोजन, भी कर लेते हैं।",
+  "sentences": [
+    {
+      "hi_text": "से दूर अनेक दवाओं से दूर रहना चाहिए ये हमारे दवाओं के कारण हमारी मृत्यु भी हो सकती है इसीलिए हम हर एक दवाओं से दूर रहने के लिए अपना शरीर का बचाव रखते हैं और समय समय पर अपना भोजन भी कर लेते हैं",
+      "hi_text_whisper": "से दूर अनेक दवाओं से दूर रहना चाहिए ई हमारी दवाओं के कारण हमारी मृत्य भी हो सकती है इसीलिए हम हर एक दवाओं से दूर रहने के लिए अपना सरीर का बचाव रखते हैं और समय समय पर अपना भोजन भी कर लेते हैं",
+      "hi_punctuated": "से दूर अनेक दवाओं से दूर रहना चाहिए ये हमारे, दवाओं के कारण हमारी मृत्यु भी हो सकती, है, इसीलिए, हम, हर एक दवाओं से दूर रहने के लिए अपना, शरीर का बचाव, रखते हैं और समय समय पर अपना। भोजन, भी कर लेते हैं।",
+      "hi_start": 0.0,
+      "hi_end": 16.19,
+      "en_text": "From many medicines, one should stay away; these medicines can cause even our death, therefore to stay away from every medicine we keep our body protected and also eat our food from time to time.",
+      "en_alt": [
+        "Away from many medicines one must remain because these medicines can lead to our death, that is why we safeguard our body to stay away from each medicine and we also take our meals from time to time.",
+        "From numerous medicines one should keep distance, as these medicines can even cause our death, that is why we protect our body to stay away from every medicine and also consume our food from time to time."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "से",
+      "start": 0.0,
+      "end": 0.12
+    },
+    {
+      "w": "दूर",
+      "start": 0.2,
+      "end": 0.36
+    },
+    {
+      "w": "अनेक",
+      "start": 0.46,
+      "end": 0.64
+    },
+    {
+      "w": "दवाओं",
+      "start": 0.7,
+      "end": 0.94
+    },
+    {
+      "w": "से",
+      "start": 1.02,
+      "end": 1.1
+    },
+    {
+      "w": "दूर",
+      "start": 1.2,
+      "end": 1.36
+    },
+    {
+      "w": "रहना",
+      "start": 1.42,
+      "end": 1.62
+    },
+    {
+      "w": "चाहिए",
+      "start": 1.7,
+      "end": 1.98
+    },
+    {
+      "w": "ये",
+      "start": 2.0,
+      "end": 2.04
+    },
+    {
+      "w": "हमारे",
+      "start": 2.06,
+      "end": 3.2
+    },
+    {
+      "w": "दवाओं",
+      "start": 3.48,
+      "end": 3.86
+    },
+    {
+      "w": "के",
+      "start": 3.92,
+      "end": 4.0
+    },
+    {
+      "w": "कारण",
+      "start": 4.08,
+      "end": 4.32
+    },
+    {
+      "w": "हमारी",
+      "start": 4.38,
+      "end": 4.62
+    },
+    {
+      "w": "मृत्यु",
+      "start": 4.68,
+      "end": 4.98
+    },
+    {
+      "w": "भी",
+      "start": 5.06,
+      "end": 5.14
+    },
+    {
+      "w": "हो",
+      "start": 5.28,
+      "end": 5.36
+    },
+    {
+      "w": "सकती",
+      "start": 5.46,
+      "end": 5.74
+    },
+    {
+      "w": "है",
+      "start": 6.02,
+      "end": 6.66
+    },
+    {
+      "w": "इसीलिए",
+      "start": 6.9,
+      "end": 7.3
+    },
+    {
+      "w": "हम",
+      "start": 7.47,
+      "end": 7.79
+    },
+    {
+      "w": "हर",
+      "start": 8.23,
+      "end": 8.39
+    },
+    {
+      "w": "एक",
+      "start": 8.45,
+      "end": 8.55
+    },
+    {
+      "w": "दवाओं",
+      "start": 8.65,
+      "end": 8.99
+    },
+    {
+      "w": "से",
+      "start": 9.07,
+      "end": 9.15
+    },
+    {
+      "w": "दूर",
+      "start": 9.25,
+      "end": 9.43
+    },
+    {
+      "w": "रहने",
+      "start": 9.53,
+      "end": 9.85
+    },
+    {
+      "w": "के",
+      "start": 9.95,
+      "end": 10.03
+    },
+    {
+      "w": "लिए",
+      "start": 10.09,
+      "end": 10.37
+    },
+    {
+      "w": "अपना",
+      "start": 10.41,
+      "end": 10.83
+    },
+    {
+      "w": "शरीर",
+      "start": 10.91,
+      "end": 11.17
+    },
+    {
+      "w": "का",
+      "start": 11.23,
+      "end": 11.31
+    },
+    {
+      "w": "बचाव",
+      "start": 11.35,
+      "end": 11.77
+    },
+    {
+      "w": "रखते",
+      "start": 11.85,
+      "end": 12.07
+    },
+    {
+      "w": "हैं",
+      "start": 12.13,
+      "end": 12.27
+    },
+    {
+      "w": "और",
+      "start": 12.41,
+      "end": 12.51
+    },
+    {
+      "w": "समय",
+      "start": 12.61,
+      "end": 12.99
+    },
+    {
+      "w": "समय",
+      "start": 13.03,
+      "end": 13.25
+    },
+    {
+      "w": "पर",
+      "start": 13.33,
+      "end": 13.43
+    },
+    {
+      "w": "अपना",
+      "start": 13.45,
+      "end": 14.23
+    },
+    {
+      "w": "भोजन",
+      "start": 14.69,
+      "end": 15.09
+    },
+    {
+      "w": "भी",
+      "start": 15.15,
+      "end": 15.23
+    },
+    {
+      "w": "कर",
+      "start": 15.35,
+      "end": 15.47
+    },
+    {
+      "w": "लेते",
+      "start": 15.55,
+      "end": 15.77
+    },
+    {
+      "w": "हैं",
+      "start": 15.89,
+      "end": 16.19
+    }
+  ],
+  "translation_method": "llm"
+}

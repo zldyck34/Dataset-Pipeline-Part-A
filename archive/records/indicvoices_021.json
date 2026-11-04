@@ -1,0 +1,147 @@
+{
+  "audio": "outputs/preprocessed/indicvoices_021.wav",
+  "duration": 10.36,
+  "hi_punctuated": "हैं, यहाँ? यह यह, यहाँ के, सराय मीर के, आजमगढ़ के सराय मीर ज़िले के रहने वाले हैं, जिनका नाम मुंबई में, बम बम विस्फोट?",
+  "sentences": [
+    {
+      "hi_text": "हैं यहाँ यह यह यहाँ के सराय मीर के आजमगढ़ के सराय मीर ज़िले के रहने वाले हैं जिनका नाम मुंबई में बम बम विस्फोट",
+      "hi_text_whisper": "हैं यहां यह यह यहां के सरायमेर के अअ आजमगढ़ के सरायमेर जिले के रहने वाले हैं जिनका नाम मुंबई में बम बम",
+      "hi_punctuated": "हैं, यहाँ? यह यह, यहाँ के, सराय मीर के, आजमगढ़ के सराय मीर ज़िले के रहने वाले हैं, जिनका नाम मुंबई में, बम बम विस्फोट?",
+      "hi_start": 0.0,
+      "hi_end": 10.36,
+      "en_text": "They live here, in Sarai Mir, Azamgarh's Sarai Mir district, whose name is Bomb Bomb Blast in Mumbai.",
+      "en_alt": [
+        "Here they are, residents of Sarai Mir, Azamgarh district, Sarai Mir, whose name is Bomb Bomb Blast in Mumbai.",
+        "They are residents here, of Sarai Mir district of Azamgarh, of Sarai Mir here, whose name is Bomb Bomb Blast in Mumbai."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "हैं",
+      "start": 0.0,
+      "end": 0.36
+    },
+    {
+      "w": "यहाँ",
+      "start": 0.46,
+      "end": 0.7
+    },
+    {
+      "w": "यह",
+      "start": 1.18,
+      "end": 1.4
+    },
+    {
+      "w": "यह",
+      "start": 1.64,
+      "end": 2.08
+    },
+    {
+      "w": "यहाँ",
+      "start": 2.42,
+      "end": 2.6
+    },
+    {
+      "w": "के",
+      "start": 2.7,
+      "end": 2.81
+    },
+    {
+      "w": "सराय",
+      "start": 3.01,
+      "end": 3.31
+    },
+    {
+      "w": "मीर",
+      "start": 3.37,
+      "end": 3.55
+    },
+    {
+      "w": "के",
+      "start": 3.97,
+      "end": 4.41
+    },
+    {
+      "w": "आजमगढ़",
+      "start": 4.51,
+      "end": 4.95
+    },
+    {
+      "w": "के",
+      "start": 4.99,
+      "end": 5.07
+    },
+    {
+      "w": "सराय",
+      "start": 5.19,
+      "end": 5.45
+    },
+    {
+      "w": "मीर",
+      "start": 5.49,
+      "end": 5.63
+    },
+    {
+      "w": "ज़िले",
+      "start": 5.71,
+      "end": 5.91
+    },
+    {
+      "w": "के",
+      "start": 5.97,
+      "end": 6.03
+    },
+    {
+      "w": "रहने",
+      "start": 6.11,
+      "end": 6.33
+    },
+    {
+      "w": "वाले",
+      "start": 6.39,
+      "end": 6.61
+    },
+    {
+      "w": "हैं",
+      "start": 6.69,
+      "end": 6.79
+    },
+    {
+      "w": "जिनका",
+      "start": 7.13,
+      "end": 7.41
+    },
+    {
+      "w": "नाम",
+      "start": 7.49,
+      "end": 7.65
+    },
+    {
+      "w": "मुंबई",
+      "start": 7.73,
+      "end": 8.05
+    },
+    {
+      "w": "में",
+      "start": 8.24,
+      "end": 8.38
+    },
+    {
+      "w": "बम",
+      "start": 8.82,
+      "end": 9.14
+    },
+    {
+      "w": "बम",
+      "start": 9.4,
+      "end": 9.64
+    },
+    {
+      "w": "विस्फोट",
+      "start": 9.68,
+      "end": 10.36
+    }
+  ],
+  "translation_method": "llm"
+}

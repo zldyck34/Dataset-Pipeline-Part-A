@@ -1,0 +1,177 @@
+{
+  "audio": "outputs/preprocessed/rasa_013.wav",
+  "duration": 10.59,
+  "hi_punctuated": "जब हम कोलंबस के अनजान, समुद्री, जल में प्रवेश, कर रहे थे। तब कड़ाके की ठंड के कारण, बिजली के तार टूट गए। और हम अंधेरे में, डर से काँपने, लगे।",
+  "sentences": [
+    {
+      "hi_text": "जब हम कोलंबस के अनजान समुद्री जल में प्रवेश कर रहे थे तब कड़ाके की ठंड के कारण बिजली के तार टूट गए और हम अंधेरे में डर से काँपने लगे",
+      "hi_text_whisper": "जब हम कोलंबस के अंजान समुदरी जल में प्रवेश करए थे तब कडाकी ठंड कारण बिजली के तार टूट गए और हम अंधेरे में डर से कांपने लगे",
+      "hi_punctuated": "जब हम कोलंबस के अनजान, समुद्री, जल में प्रवेश, कर रहे थे। तब कड़ाके की ठंड के कारण, बिजली के तार टूट गए। और हम अंधेरे में, डर से काँपने, लगे।",
+      "hi_start": 0.0,
+      "hi_end": 10.59,
+      "en_text": "When we were entering Columbus's uncharted waters, due to severe cold the electric wires snapped, and we in the dark began shivering with fear.",
+      "en_alt": [
+        "When we were entering the uncharted sea waters of Columbus, the freezing cold caused the electric wires to snap, and we in the dark started trembling with fear.",
+        "As we entered the uncharted waters of Columbus, because of intense cold the power lines broke, and we shivered in fear in the darkness."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "जब",
+      "start": 0.0,
+      "end": 0.32
+    },
+    {
+      "w": "हम",
+      "start": 0.38,
+      "end": 0.5
+    },
+    {
+      "w": "कोलंबस",
+      "start": 0.56,
+      "end": 1.1
+    },
+    {
+      "w": "के",
+      "start": 1.12,
+      "end": 1.26
+    },
+    {
+      "w": "अनजान",
+      "start": 1.32,
+      "end": 1.76
+    },
+    {
+      "w": "समुद्री",
+      "start": 1.8,
+      "end": 2.24
+    },
+    {
+      "w": "जल",
+      "start": 2.3,
+      "end": 2.5
+    },
+    {
+      "w": "में",
+      "start": 2.54,
+      "end": 2.62
+    },
+    {
+      "w": "प्रवेश",
+      "start": 2.68,
+      "end": 3.02
+    },
+    {
+      "w": "कर",
+      "start": 3.12,
+      "end": 3.24
+    },
+    {
+      "w": "रहे",
+      "start": 3.28,
+      "end": 3.46
+    },
+    {
+      "w": "थे",
+      "start": 3.5,
+      "end": 3.62
+    },
+    {
+      "w": "तब",
+      "start": 4.14,
+      "end": 4.3
+    },
+    {
+      "w": "कड़ाके",
+      "start": 4.36,
+      "end": 4.8
+    },
+    {
+      "w": "की",
+      "start": 4.9,
+      "end": 4.96
+    },
+    {
+      "w": "ठंड",
+      "start": 5.08,
+      "end": 5.32
+    },
+    {
+      "w": "के",
+      "start": 5.36,
+      "end": 5.46
+    },
+    {
+      "w": "कारण",
+      "start": 5.52,
+      "end": 5.84
+    },
+    {
+      "w": "बिजली",
+      "start": 6.1,
+      "end": 6.4
+    },
+    {
+      "w": "के",
+      "start": 6.44,
+      "end": 6.54
+    },
+    {
+      "w": "तार",
+      "start": 6.62,
+      "end": 6.8
+    },
+    {
+      "w": "टूट",
+      "start": 6.92,
+      "end": 7.14
+    },
+    {
+      "w": "गए",
+      "start": 7.21,
+      "end": 7.39
+    },
+    {
+      "w": "और",
+      "start": 7.93,
+      "end": 8.07
+    },
+    {
+      "w": "हम",
+      "start": 8.13,
+      "end": 8.37
+    },
+    {
+      "w": "अंधेरे",
+      "start": 8.43,
+      "end": 8.85
+    },
+    {
+      "w": "में",
+      "start": 8.89,
+      "end": 9.03
+    },
+    {
+      "w": "डर",
+      "start": 9.29,
+      "end": 9.47
+    },
+    {
+      "w": "से",
+      "start": 9.53,
+      "end": 9.63
+    },
+    {
+      "w": "काँपने",
+      "start": 9.75,
+      "end": 10.15
+    },
+    {
+      "w": "लगे",
+      "start": 10.21,
+      "end": 10.59
+    }
+  ],
+  "translation_method": "llm"
+}

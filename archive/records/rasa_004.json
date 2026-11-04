@@ -1,0 +1,172 @@
+{
+  "audio": "outputs/preprocessed/rasa_004.wav",
+  "duration": 10.62,
+  "hi_punctuated": "दंगों को बढ़ावा, देने के लिए राजनीति को साम्प्रदायिकता से मिलाया जा रहा है, और इससे हमारा व्यवसाय, भी प्रभावित, होगा। इसी, खौफ़ से मैं दिन रात जूझ, रहा हूँ।",
+  "sentences": [
+    {
+      "hi_text": "दंगों को बढ़ावा देने के लिए राजनीति को साम्प्रदायिकता से मिलाया जा रहा है और इससे हमारा व्यवसाय भी प्रभावित होगा इसी खौफ़ से मैं दिन रात जूझ रहा हूँ",
+      "hi_text_whisper": "दंगों को बढ़ावा देने के लिए राजनीति को साम्प्रिदायिकता से मिलाया जा रहा है और इसे हमारा व्यवसाय भी प्रभावित होगा इसी खौफ़ से मैं दिनरात जूझ रहा हूँ",
+      "hi_punctuated": "दंगों को बढ़ावा, देने के लिए राजनीति को साम्प्रदायिकता से मिलाया जा रहा है, और इससे हमारा व्यवसाय, भी प्रभावित, होगा। इसी, खौफ़ से मैं दिन रात जूझ, रहा हूँ।",
+      "hi_start": 0.0,
+      "hi_end": 10.62,
+      "en_text": "For promoting riots, politics is being combined with communalism, and because of the dread that it will also affect our business, I am contending day and night.",
+      "en_alt": [
+        "Politics is being mixed with communalism to promote riots, and due to the fear that it will also affect our business, I am struggling day and night.",
+        "Politics is being blended with communalism for the purpose of inciting riots, and from the fear that this will impact our business as well, I am wrestling day and night."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "दंगों",
+      "start": 0.0,
+      "end": 0.5
+    },
+    {
+      "w": "को",
+      "start": 0.56,
+      "end": 0.64
+    },
+    {
+      "w": "बढ़ावा",
+      "start": 0.74,
+      "end": 1.18
+    },
+    {
+      "w": "देने",
+      "start": 1.22,
+      "end": 1.48
+    },
+    {
+      "w": "के",
+      "start": 1.54,
+      "end": 1.64
+    },
+    {
+      "w": "लिए",
+      "start": 1.7,
+      "end": 1.84
+    },
+    {
+      "w": "राजनीति",
+      "start": 1.9,
+      "end": 2.47
+    },
+    {
+      "w": "को",
+      "start": 2.57,
+      "end": 2.65
+    },
+    {
+      "w": "साम्प्रदायिकता",
+      "start": 2.77,
+      "end": 3.55
+    },
+    {
+      "w": "से",
+      "start": 3.63,
+      "end": 3.73
+    },
+    {
+      "w": "मिलाया",
+      "start": 3.77,
+      "end": 4.07
+    },
+    {
+      "w": "जा",
+      "start": 4.13,
+      "end": 4.23
+    },
+    {
+      "w": "रहा",
+      "start": 4.29,
+      "end": 4.45
+    },
+    {
+      "w": "है",
+      "start": 4.55,
+      "end": 4.67
+    },
+    {
+      "w": "और",
+      "start": 5.09,
+      "end": 5.23
+    },
+    {
+      "w": "इससे",
+      "start": 5.29,
+      "end": 5.51
+    },
+    {
+      "w": "हमारा",
+      "start": 5.61,
+      "end": 5.91
+    },
+    {
+      "w": "व्यवसाय",
+      "start": 5.97,
+      "end": 6.43
+    },
+    {
+      "w": "भी",
+      "start": 6.47,
+      "end": 6.57
+    },
+    {
+      "w": "प्रभावित",
+      "start": 6.63,
+      "end": 7.07
+    },
+    {
+      "w": "होगा",
+      "start": 7.13,
+      "end": 7.42
+    },
+    {
+      "w": "इसी",
+      "start": 8.18,
+      "end": 8.4
+    },
+    {
+      "w": "खौफ़",
+      "start": 8.7,
+      "end": 8.82
+    },
+    {
+      "w": "से",
+      "start": 8.84,
+      "end": 8.94
+    },
+    {
+      "w": "मैं",
+      "start": 9.0,
+      "end": 9.12
+    },
+    {
+      "w": "दिन",
+      "start": 9.2,
+      "end": 9.44
+    },
+    {
+      "w": "रात",
+      "start": 9.48,
+      "end": 9.78
+    },
+    {
+      "w": "जूझ",
+      "start": 9.82,
+      "end": 9.96
+    },
+    {
+      "w": "रहा",
+      "start": 10.14,
+      "end": 10.32
+    },
+    {
+      "w": "हूँ",
+      "start": 10.36,
+      "end": 10.62
+    }
+  ],
+  "translation_method": "llm"
+}

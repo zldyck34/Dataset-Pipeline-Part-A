@@ -1,0 +1,227 @@
+{
+  "audio": "outputs/preprocessed/rasa_018.wav",
+  "duration": 14.31,
+  "hi_punctuated": "आप, कल्पना, करिए, कि एक दिन आपके घरों में नल में आने वाला पानी, बंद हो जाए, या फिर, आपके घर की बिजली, अचानक, कट जाए, तब ये डेली, लाइफ हीरो ही होते हैं, जो हमारी दिक्कतों को, दूर करते हैं।",
+  "sentences": [
+    {
+      "hi_text": "आप कल्पना करिए कि एक दिन आपके घरों में नल में आने वाला पानी बंद हो जाए या फिर आपके घर की बिजली अचानक कट जाए तब ये डेली लाइफ हीरो ही होते हैं जो हमारी दिक्कतों को दूर करते हैं",
+      "hi_text_whisper": "आप कल्पना करिए कि एक दिन आपके घरों में नल में आने वाला पानी बंद हो जाए या फिर आपके घर की बिजली अचानक कट जाए तब ये डेली लाइफ हीरो ही होते हैं जो हमारी दिक्कतों को दूर करते हैं",
+      "hi_punctuated": "आप, कल्पना, करिए, कि एक दिन आपके घरों में नल में आने वाला पानी, बंद हो जाए, या फिर, आपके घर की बिजली, अचानक, कट जाए, तब ये डेली, लाइफ हीरो ही होते हैं, जो हमारी दिक्कतों को, दूर करते हैं।",
+      "hi_start": 0.0,
+      "hi_end": 14.31,
+      "en_text": "Imagine if one day the water coming in the tap in your houses stops, or the electricity of your house suddenly goes off, then these Daily Life Heroes are the ones who remove our problems.",
+      "en_alt": [
+        "Just imagine, one day the water in the tap of your houses stops, or the electricity in your house suddenly gets disconnected, then these Daily Life Heroes are the ones who solve our troubles.",
+        "Imagine that one day the tap water in your homes stops coming, or your home's electricity suddenly gets cut off, then it is these Daily Life Heroes who resolve our difficulties."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "आप",
+      "start": 0.0,
+      "end": 0.4
+    },
+    {
+      "w": "कल्पना",
+      "start": 0.44,
+      "end": 0.92
+    },
+    {
+      "w": "करिए",
+      "start": 0.98,
+      "end": 1.32
+    },
+    {
+      "w": "कि",
+      "start": 1.36,
+      "end": 1.62
+    },
+    {
+      "w": "एक",
+      "start": 1.74,
+      "end": 1.9
+    },
+    {
+      "w": "दिन",
+      "start": 1.96,
+      "end": 2.14
+    },
+    {
+      "w": "आपके",
+      "start": 2.24,
+      "end": 2.56
+    },
+    {
+      "w": "घरों",
+      "start": 2.66,
+      "end": 2.92
+    },
+    {
+      "w": "में",
+      "start": 2.96,
+      "end": 3.08
+    },
+    {
+      "w": "नल",
+      "start": 3.16,
+      "end": 3.44
+    },
+    {
+      "w": "में",
+      "start": 3.48,
+      "end": 3.6
+    },
+    {
+      "w": "आने",
+      "start": 3.7,
+      "end": 3.94
+    },
+    {
+      "w": "वाला",
+      "start": 4.0,
+      "end": 4.22
+    },
+    {
+      "w": "पानी",
+      "start": 4.34,
+      "end": 4.68
+    },
+    {
+      "w": "बंद",
+      "start": 4.74,
+      "end": 5.0
+    },
+    {
+      "w": "हो",
+      "start": 5.04,
+      "end": 5.16
+    },
+    {
+      "w": "जाए",
+      "start": 5.2,
+      "end": 5.46
+    },
+    {
+      "w": "या",
+      "start": 5.9,
+      "end": 6.04
+    },
+    {
+      "w": "फिर",
+      "start": 6.14,
+      "end": 6.32
+    },
+    {
+      "w": "आपके",
+      "start": 6.48,
+      "end": 6.78
+    },
+    {
+      "w": "घर",
+      "start": 6.88,
+      "end": 7.02
+    },
+    {
+      "w": "की",
+      "start": 7.08,
+      "end": 7.25
+    },
+    {
+      "w": "बिजली",
+      "start": 7.33,
+      "end": 7.71
+    },
+    {
+      "w": "अचानक",
+      "start": 7.97,
+      "end": 8.35
+    },
+    {
+      "w": "कट",
+      "start": 8.43,
+      "end": 8.61
+    },
+    {
+      "w": "जाए",
+      "start": 8.71,
+      "end": 9.29
+    },
+    {
+      "w": "तब",
+      "start": 9.33,
+      "end": 9.57
+    },
+    {
+      "w": "ये",
+      "start": 9.63,
+      "end": 9.77
+    },
+    {
+      "w": "डेली",
+      "start": 9.87,
+      "end": 10.21
+    },
+    {
+      "w": "लाइफ",
+      "start": 10.31,
+      "end": 10.57
+    },
+    {
+      "w": "हीरो",
+      "start": 10.61,
+      "end": 10.89
+    },
+    {
+      "w": "ही",
+      "start": 10.95,
+      "end": 11.09
+    },
+    {
+      "w": "होते",
+      "start": 11.15,
+      "end": 11.39
+    },
+    {
+      "w": "हैं",
+      "start": 11.45,
+      "end": 11.61
+    },
+    {
+      "w": "जो",
+      "start": 12.01,
+      "end": 12.11
+    },
+    {
+      "w": "हमारी",
+      "start": 12.17,
+      "end": 12.47
+    },
+    {
+      "w": "दिक्कतों",
+      "start": 12.55,
+      "end": 13.01
+    },
+    {
+      "w": "को",
+      "start": 13.07,
+      "end": 13.17
+    },
+    {
+      "w": "दूर",
+      "start": 13.39,
+      "end": 13.61
+    },
+    {
+      "w": "करते",
+      "start": 13.67,
+      "end": 13.97
+    },
+    {
+      "w": "हैं",
+      "start": 14.03,
+      "end": 14.31
+    }
+  ],
+  "translation_method": "llm"
+}

@@ -1,0 +1,147 @@
+{
+  "audio": "outputs/preprocessed/gramvaani_001.wav",
+  "duration": 11.0,
+  "hi_punctuated": "शहर के लिए निकल। जब दोनो भाई, कुछ पैसा, बचत करके। माता पिता को देते, थे, और। कुछ पैसा इकट्ठा करके, दूसरी, बार जब, घर।",
+  "sentences": [
+    {
+      "hi_text": "शहर के लिए निकल जब दोनो भाई कुछ पैसा बचत करके माता पिता को देते थे और कुछ पैसा इकट्ठा करके दूसरी बार जब घर",
+      "hi_text_whisper": "शहर के लिए निकाल जब दोनो भाई कुछ पैसा बचत करके माता पिता को देते थे और कुछ पैसा इकट्ठा करके दूसरी बार जब घर",
+      "hi_punctuated": "शहर के लिए निकल। जब दोनो भाई, कुछ पैसा, बचत करके। माता पिता को देते, थे, और। कुछ पैसा इकट्ठा करके, दूसरी, बार जब, घर।",
+      "hi_start": 0.0,
+      "hi_end": 11.0,
+      "en_text": "On leaving for the city, the two brothers would save some money and give it to their parents and collect some money, and the second time, when [going back] home.",
+      "en_alt": [
+        "When departing for the city, the two brothers would save some money and give it to their parents and accumulate some money, and the second time, when returning home.",
+        "When leaving for the city, the two brothers used to save some money and give it to their parents, and save some money, and the second time, when returning home."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "शहर",
+      "start": 0.0,
+      "end": 0.68
+    },
+    {
+      "w": "के",
+      "start": 0.72,
+      "end": 0.8
+    },
+    {
+      "w": "लिए",
+      "start": 0.88,
+      "end": 0.98
+    },
+    {
+      "w": "निकल",
+      "start": 1.04,
+      "end": 1.28
+    },
+    {
+      "w": "जब",
+      "start": 1.78,
+      "end": 1.96
+    },
+    {
+      "w": "दोनो",
+      "start": 2.02,
+      "end": 2.26
+    },
+    {
+      "w": "भाई",
+      "start": 2.32,
+      "end": 2.63
+    },
+    {
+      "w": "कुछ",
+      "start": 3.03,
+      "end": 3.21
+    },
+    {
+      "w": "पैसा",
+      "start": 3.23,
+      "end": 3.55
+    },
+    {
+      "w": "बचत",
+      "start": 3.99,
+      "end": 4.31
+    },
+    {
+      "w": "करके",
+      "start": 4.33,
+      "end": 4.63
+    },
+    {
+      "w": "माता",
+      "start": 5.31,
+      "end": 5.61
+    },
+    {
+      "w": "पिता",
+      "start": 5.67,
+      "end": 5.91
+    },
+    {
+      "w": "को",
+      "start": 5.99,
+      "end": 6.11
+    },
+    {
+      "w": "देते",
+      "start": 6.15,
+      "end": 6.59
+    },
+    {
+      "w": "थे",
+      "start": 6.79,
+      "end": 6.89
+    },
+    {
+      "w": "और",
+      "start": 7.17,
+      "end": 7.44
+    },
+    {
+      "w": "कुछ",
+      "start": 8.02,
+      "end": 8.2
+    },
+    {
+      "w": "पैसा",
+      "start": 8.24,
+      "end": 8.5
+    },
+    {
+      "w": "इकट्ठा",
+      "start": 8.64,
+      "end": 8.94
+    },
+    {
+      "w": "करके",
+      "start": 9.02,
+      "end": 9.28
+    },
+    {
+      "w": "दूसरी",
+      "start": 9.66,
+      "end": 10.0
+    },
+    {
+      "w": "बार",
+      "start": 10.06,
+      "end": 10.2
+    },
+    {
+      "w": "जब",
+      "start": 10.26,
+      "end": 10.68
+    },
+    {
+      "w": "घर",
+      "start": 10.96,
+      "end": 11.0
+    }
+  ],
+  "translation_method": "llm"
+}

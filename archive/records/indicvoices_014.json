@@ -1,0 +1,152 @@
+{
+  "audio": "outputs/preprocessed/indicvoices_014.wav",
+  "duration": 12.16,
+  "hi_punctuated": "चाहिए। ध्यान रखना चाहिए और समय समय पर भी। उन लोगों को, भी भोजन करना चाहिए। क्योंकि उनके, शरीर में कोई भी लक, कोई भी हानिकारक।",
+  "sentences": [
+    {
+      "hi_text": "चाहिए ध्यान रखना चाहिए और समय समय पर भी उन लोगों को भी भोजन करना चाहिए क्योंकि उनके शरीर में कोई भी लक कोई भी हानिकारक",
+      "hi_text_whisper": "चाहिए और ध्यान रखना चाहिए और समय समय पर भी उन लोगों को भी भोजन करना चाहिए क्योंकि उनके शरीर में कोई भी लक कोई भी हानिकार",
+      "hi_punctuated": "चाहिए। ध्यान रखना चाहिए और समय समय पर भी। उन लोगों को, भी भोजन करना चाहिए। क्योंकि उनके, शरीर में कोई भी लक, कोई भी हानिकारक।",
+      "hi_start": 0.0,
+      "hi_end": 12.16,
+      "en_text": "Care should be taken and from time to time those people should also eat food because any lump in their body is harmful.",
+      "en_alt": [
+        "Attention must be paid and those people should also eat food from time to time because any lump in their body is harmful.",
+        "One should take care and those people should also eat at intervals because any lump in their body is harmful."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "चाहिए",
+      "start": 0.0,
+      "end": 0.7
+    },
+    {
+      "w": "ध्यान",
+      "start": 1.44,
+      "end": 1.66
+    },
+    {
+      "w": "रखना",
+      "start": 1.74,
+      "end": 1.96
+    },
+    {
+      "w": "चाहिए",
+      "start": 2.0,
+      "end": 2.22
+    },
+    {
+      "w": "और",
+      "start": 2.32,
+      "end": 2.4
+    },
+    {
+      "w": "समय",
+      "start": 2.48,
+      "end": 2.9
+    },
+    {
+      "w": "समय",
+      "start": 2.94,
+      "end": 3.37
+    },
+    {
+      "w": "पर",
+      "start": 3.41,
+      "end": 3.57
+    },
+    {
+      "w": "भी",
+      "start": 3.67,
+      "end": 3.77
+    },
+    {
+      "w": "उन",
+      "start": 4.33,
+      "end": 4.51
+    },
+    {
+      "w": "लोगों",
+      "start": 4.61,
+      "end": 4.91
+    },
+    {
+      "w": "को",
+      "start": 5.23,
+      "end": 5.31
+    },
+    {
+      "w": "भी",
+      "start": 5.59,
+      "end": 5.71
+    },
+    {
+      "w": "भोजन",
+      "start": 5.83,
+      "end": 6.19
+    },
+    {
+      "w": "करना",
+      "start": 6.25,
+      "end": 6.55
+    },
+    {
+      "w": "चाहिए",
+      "start": 6.63,
+      "end": 6.95
+    },
+    {
+      "w": "क्योंकि",
+      "start": 7.67,
+      "end": 7.95
+    },
+    {
+      "w": "उनके",
+      "start": 8.07,
+      "end": 8.31
+    },
+    {
+      "w": "शरीर",
+      "start": 8.49,
+      "end": 8.81
+    },
+    {
+      "w": "में",
+      "start": 8.91,
+      "end": 8.99
+    },
+    {
+      "w": "कोई",
+      "start": 9.07,
+      "end": 9.34
+    },
+    {
+      "w": "भी",
+      "start": 9.44,
+      "end": 9.52
+    },
+    {
+      "w": "लक",
+      "start": 9.62,
+      "end": 9.8
+    },
+    {
+      "w": "कोई",
+      "start": 10.18,
+      "end": 10.36
+    },
+    {
+      "w": "भी",
+      "start": 10.46,
+      "end": 10.52
+    },
+    {
+      "w": "हानिकारक",
+      "start": 10.66,
+      "end": 12.16
+    }
+  ],
+  "translation_method": "llm"
+}

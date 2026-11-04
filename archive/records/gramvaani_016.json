@@ -1,0 +1,237 @@
+{
+  "audio": "outputs/preprocessed/gramvaani_016.wav",
+  "duration": 11.12,
+  "hi_punctuated": "उस, मोबाइल को मोबाइल से दूर रहना, चाहते नहीं, यदि उस मोबाइल से दूर किया जाता है तो, अरे बाप, मैं कहाँ, आ गया? मम्मी, पापा, मेरे, बगल में ही खड़ा है, और यदि वही, मोबाइल से भी जाए, तो वो कहते, हैं।",
+  "sentences": [
+    {
+      "hi_text": "उस मोबाइल को मोबाइल से दूर रहना चाहते नहीं यदि उस मोबाइल से दूर किया जाता है तो अरे बाप मैं कहाँ आ गया मम्मी पापा मेरे बगल में ही खड़ा है और यदि वही मोबाइल से भी जाए तो वो कहते हैं",
+      "hi_text_whisper": "मोबाइल ऐसी दूर रहना चाहते नहीं यदि मोबाइल ऐसी दूर किया तो अरे बाप में कहा आ गया मम्मी बाप मेरे बदले पे ख़राब हैं और यदि वहीं मोबाइल दे दी जाए तो वो कहते हैं",
+      "hi_punctuated": "उस, मोबाइल को मोबाइल से दूर रहना, चाहते नहीं, यदि उस मोबाइल से दूर किया जाता है तो, अरे बाप, मैं कहाँ, आ गया? मम्मी, पापा, मेरे, बगल में ही खड़ा है, और यदि वही, मोबाइल से भी जाए, तो वो कहते, हैं।",
+      "hi_start": 0.0,
+      "hi_end": 11.12,
+      "en_text": "That mobile, don't want to stay away from it; if it is taken away from that mobile, then oh my, where have I reached, mom dad are standing right next to me, and if it goes from the same mobile as well, then they say.",
+      "en_alt": [
+        "Don't want to stay away from that mobile; if kept away from that mobile, then oh my, where have I come, mom dad are standing right next to me, and if it goes from the same mobile too, then they say.",
+        "Don't want to stay away from that mobile, if taken away from that mobile then oh my god where have I landed, mom dad standing right beside me, and if goes from that same mobile also then they say."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "उस",
+      "start": 0.0,
+      "end": 0.26
+    },
+    {
+      "w": "मोबाइल",
+      "start": 0.44,
+      "end": 0.74
+    },
+    {
+      "w": "को",
+      "start": 0.76,
+      "end": 0.84
+    },
+    {
+      "w": "मोबाइल",
+      "start": 0.92,
+      "end": 1.24
+    },
+    {
+      "w": "से",
+      "start": 1.26,
+      "end": 1.34
+    },
+    {
+      "w": "दूर",
+      "start": 1.44,
+      "end": 1.62
+    },
+    {
+      "w": "रहना",
+      "start": 1.64,
+      "end": 1.84
+    },
+    {
+      "w": "चाहते",
+      "start": 1.9,
+      "end": 2.1
+    },
+    {
+      "w": "नहीं",
+      "start": 2.18,
+      "end": 2.3
+    },
+    {
+      "w": "यदि",
+      "start": 3.05,
+      "end": 3.17
+    },
+    {
+      "w": "उस",
+      "start": 3.23,
+      "end": 3.35
+    },
+    {
+      "w": "मोबाइल",
+      "start": 3.39,
+      "end": 3.63
+    },
+    {
+      "w": "से",
+      "start": 3.65,
+      "end": 3.71
+    },
+    {
+      "w": "दूर",
+      "start": 3.77,
+      "end": 3.95
+    },
+    {
+      "w": "किया",
+      "start": 4.01,
+      "end": 4.15
+    },
+    {
+      "w": "जाता",
+      "start": 4.17,
+      "end": 4.29
+    },
+    {
+      "w": "है",
+      "start": 4.33,
+      "end": 4.39
+    },
+    {
+      "w": "तो",
+      "start": 4.43,
+      "end": 4.49
+    },
+    {
+      "w": "अरे",
+      "start": 4.89,
+      "end": 5.03
+    },
+    {
+      "w": "बाप",
+      "start": 5.09,
+      "end": 5.29
+    },
+    {
+      "w": "मैं",
+      "start": 5.35,
+      "end": 5.43
+    },
+    {
+      "w": "कहाँ",
+      "start": 5.47,
+      "end": 5.69
+    },
+    {
+      "w": "आ",
+      "start": 5.73,
+      "end": 5.83
+    },
+    {
+      "w": "गया",
+      "start": 5.89,
+      "end": 6.05
+    },
+    {
+      "w": "मम्मी",
+      "start": 6.67,
+      "end": 6.89
+    },
+    {
+      "w": "पापा",
+      "start": 6.93,
+      "end": 7.07
+    },
+    {
+      "w": "मेरे",
+      "start": 7.28,
+      "end": 7.48
+    },
+    {
+      "w": "बगल",
+      "start": 7.54,
+      "end": 7.62
+    },
+    {
+      "w": "में",
+      "start": 7.64,
+      "end": 7.72
+    },
+    {
+      "w": "ही",
+      "start": 7.82,
+      "end": 7.9
+    },
+    {
+      "w": "खड़ा",
+      "start": 7.96,
+      "end": 8.12
+    },
+    {
+      "w": "है",
+      "start": 8.26,
+      "end": 8.34
+    },
+    {
+      "w": "और",
+      "start": 8.7,
+      "end": 8.8
+    },
+    {
+      "w": "यदि",
+      "start": 8.82,
+      "end": 8.96
+    },
+    {
+      "w": "वही",
+      "start": 9.0,
+      "end": 9.2
+    },
+    {
+      "w": "मोबाइल",
+      "start": 9.26,
+      "end": 9.64
+    },
+    {
+      "w": "से",
+      "start": 9.7,
+      "end": 9.76
+    },
+    {
+      "w": "भी",
+      "start": 9.8,
+      "end": 9.88
+    },
+    {
+      "w": "जाए",
+      "start": 9.92,
+      "end": 10.1
+    },
+    {
+      "w": "तो",
+      "start": 10.44,
+      "end": 10.54
+    },
+    {
+      "w": "वो",
+      "start": 10.58,
+      "end": 10.66
+    },
+    {
+      "w": "कहते",
+      "start": 10.72,
+      "end": 10.92
+    },
+    {
+      "w": "हैं",
+      "start": 10.96,
+      "end": 11.12
+    }
+  ],
+  "translation_method": "llm"
+}

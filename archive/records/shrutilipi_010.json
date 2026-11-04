@@ -1,0 +1,177 @@
+{
+  "audio": "outputs/preprocessed/shrutilipi_010.wav",
+  "duration": 10.24,
+  "hi_punctuated": "श्री जेटली ने कहा कि निर्णायक, प्रधानमंत्री, नरेन्द्र, मोदी ने, इसे संभव, बनाया, और एनडीए, सरकार ने यूपीए, कानून की नये सिरे से जांच की, और इसे पूरी तरह बदल दिया।",
+  "sentences": [
+    {
+      "hi_text": "श्री जेटली ने कहा कि निर्णायक प्रधानमंत्री नरेन्द्र मोदी ने इसे संभव बनाया और एनडीए सरकार ने यूपीए कानून की नये सिरे से जांच की और इसे पूरी तरह बदल दिया",
+      "hi_text_whisper": "श्री जेटली ने कहा की निर्णायक प्रधान मंत्री नरेंद्र मोदी ने इसे संभव बनाया और एन डी ए सरकार ने यू पी ए कानून की नए सिरे से जाँच की और इसे पूरी तरह बदल दी",
+      "hi_punctuated": "श्री जेटली ने कहा कि निर्णायक, प्रधानमंत्री, नरेन्द्र, मोदी ने, इसे संभव, बनाया, और एनडीए, सरकार ने यूपीए, कानून की नये सिरे से जांच की, और इसे पूरी तरह बदल दिया।",
+      "hi_start": 0.0,
+      "hi_end": 10.24,
+      "en_text": "Shri Jaitley said that Prime Minister Narendra Modi, being decisive, made it possible, and the NDA government reviewed the UPA law afresh and transformed it entirely.",
+      "en_alt": [
+        "Shri Jaitley said that decisive Prime Minister Narendra Modi made this possible, and the NDA government re-examined the UPA law and changed it completely.",
+        "According to Shri Jaitley, it was decisive Prime Minister Narendra Modi who made it possible, and the NDA government re-examined the UPA law and altered it completely."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "श्री",
+      "start": 0.0,
+      "end": 0.16
+    },
+    {
+      "w": "जेटली",
+      "start": 0.2,
+      "end": 0.52
+    },
+    {
+      "w": "ने",
+      "start": 0.6,
+      "end": 0.66
+    },
+    {
+      "w": "कहा",
+      "start": 0.72,
+      "end": 0.9
+    },
+    {
+      "w": "कि",
+      "start": 0.98,
+      "end": 1.04
+    },
+    {
+      "w": "निर्णायक",
+      "start": 1.16,
+      "end": 1.58
+    },
+    {
+      "w": "प्रधानमंत्री",
+      "start": 1.64,
+      "end": 2.24
+    },
+    {
+      "w": "नरेन्द्र",
+      "start": 2.34,
+      "end": 2.71
+    },
+    {
+      "w": "मोदी",
+      "start": 2.77,
+      "end": 3.01
+    },
+    {
+      "w": "ने",
+      "start": 3.07,
+      "end": 3.15
+    },
+    {
+      "w": "इसे",
+      "start": 3.47,
+      "end": 3.65
+    },
+    {
+      "w": "संभव",
+      "start": 3.77,
+      "end": 4.11
+    },
+    {
+      "w": "बनाया",
+      "start": 4.19,
+      "end": 4.55
+    },
+    {
+      "w": "और",
+      "start": 4.91,
+      "end": 5.03
+    },
+    {
+      "w": "एनडीए",
+      "start": 5.11,
+      "end": 5.49
+    },
+    {
+      "w": "सरकार",
+      "start": 5.57,
+      "end": 5.93
+    },
+    {
+      "w": "ने",
+      "start": 6.01,
+      "end": 6.09
+    },
+    {
+      "w": "यूपीए",
+      "start": 6.17,
+      "end": 6.63
+    },
+    {
+      "w": "कानून",
+      "start": 6.69,
+      "end": 7.07
+    },
+    {
+      "w": "की",
+      "start": 7.13,
+      "end": 7.19
+    },
+    {
+      "w": "नये",
+      "start": 7.31,
+      "end": 7.47
+    },
+    {
+      "w": "सिरे",
+      "start": 7.57,
+      "end": 7.78
+    },
+    {
+      "w": "से",
+      "start": 7.84,
+      "end": 7.9
+    },
+    {
+      "w": "जांच",
+      "start": 8.0,
+      "end": 8.22
+    },
+    {
+      "w": "की",
+      "start": 8.3,
+      "end": 8.38
+    },
+    {
+      "w": "और",
+      "start": 8.8,
+      "end": 8.92
+    },
+    {
+      "w": "इसे",
+      "start": 8.98,
+      "end": 9.14
+    },
+    {
+      "w": "पूरी",
+      "start": 9.28,
+      "end": 9.5
+    },
+    {
+      "w": "तरह",
+      "start": 9.58,
+      "end": 9.8
+    },
+    {
+      "w": "बदल",
+      "start": 9.84,
+      "end": 10.1
+    },
+    {
+      "w": "दिया",
+      "start": 10.12,
+      "end": 10.24
+    }
+  ],
+  "translation_method": "llm"
+}

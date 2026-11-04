@@ -1,0 +1,192 @@
+{
+  "audio": "outputs/preprocessed/indicvoices_010.wav",
+  "duration": 13.12,
+  "hi_punctuated": "और हमें, हर, एक चीज़ का ध्यान, रखना चाहिए, और अनेक दवाओं का दुरुपयोग, नहीं करना, चाहिए, क्योंकि हमारे शरीर पर अधिक अधिक। दुरुपयोग, करने से हमेशा हमारे शरीर पर हानिकारक, हो सकता है।",
+  "sentences": [
+    {
+      "hi_text": "और हमें हर एक चीज़ का ध्यान रखना चाहिए और अनेक दवाओं का दुरुपयोग नहीं करना चाहिए क्योंकि हमारे शरीर पर अधिक अधिक दुरुपयोग करने से हमेशा हमारे शरीर पर हानिकारक हो सकता है",
+      "hi_text_whisper": "और हमें हर एक चीज का ध्यान रखना चाहिए और अनेक दवाओं का दुरूप्योग नहीं करना चाहिए क्यूंकि हमारे शरीर पर अधिक अधिक दुरूपयोग करने से हमें स हमारे शरीर का हानिकारक हो सकता है",
+      "hi_punctuated": "और हमें, हर, एक चीज़ का ध्यान, रखना चाहिए, और अनेक दवाओं का दुरुपयोग, नहीं करना, चाहिए, क्योंकि हमारे शरीर पर अधिक अधिक। दुरुपयोग, करने से हमेशा हमारे शरीर पर हानिकारक, हो सकता है।",
+      "hi_start": 0.0,
+      "hi_end": 13.12,
+      "en_text": "And we must take care of each and every thing and not misuse numerous medicines, since abusing our body more and more can always be harmful to the body.",
+      "en_alt": [
+        "And we ought to look after every single thing and not abuse multiple medicines, because excessive abuse on our body may always turn out harmful for the body.",
+        "And we should take care of every single thing and should not abuse many medicines because abusing more and more on our body can always prove harmful to our body."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "और",
+      "start": 0.0,
+      "end": 0.22
+    },
+    {
+      "w": "हमें",
+      "start": 0.28,
+      "end": 0.48
+    },
+    {
+      "w": "हर",
+      "start": 0.82,
+      "end": 0.98
+    },
+    {
+      "w": "एक",
+      "start": 1.22,
+      "end": 1.38
+    },
+    {
+      "w": "चीज़",
+      "start": 1.44,
+      "end": 1.68
+    },
+    {
+      "w": "का",
+      "start": 1.72,
+      "end": 1.8
+    },
+    {
+      "w": "ध्यान",
+      "start": 1.9,
+      "end": 2.26
+    },
+    {
+      "w": "रखना",
+      "start": 2.34,
+      "end": 2.68
+    },
+    {
+      "w": "चाहिए",
+      "start": 2.74,
+      "end": 2.94
+    },
+    {
+      "w": "और",
+      "start": 3.1,
+      "end": 3.18
+    },
+    {
+      "w": "अनेक",
+      "start": 3.26,
+      "end": 3.49
+    },
+    {
+      "w": "दवाओं",
+      "start": 3.53,
+      "end": 3.89
+    },
+    {
+      "w": "का",
+      "start": 3.97,
+      "end": 4.07
+    },
+    {
+      "w": "दुरुपयोग",
+      "start": 4.19,
+      "end": 4.63
+    },
+    {
+      "w": "नहीं",
+      "start": 4.77,
+      "end": 4.95
+    },
+    {
+      "w": "करना",
+      "start": 5.11,
+      "end": 5.49
+    },
+    {
+      "w": "चाहिए",
+      "start": 5.59,
+      "end": 5.93
+    },
+    {
+      "w": "क्योंकि",
+      "start": 6.09,
+      "end": 6.73
+    },
+    {
+      "w": "हमारे",
+      "start": 6.83,
+      "end": 7.09
+    },
+    {
+      "w": "शरीर",
+      "start": 7.17,
+      "end": 7.43
+    },
+    {
+      "w": "पर",
+      "start": 7.51,
+      "end": 7.59
+    },
+    {
+      "w": "अधिक",
+      "start": 7.63,
+      "end": 8.05
+    },
+    {
+      "w": "अधिक",
+      "start": 8.09,
+      "end": 8.91
+    },
+    {
+      "w": "दुरुपयोग",
+      "start": 9.57,
+      "end": 9.93
+    },
+    {
+      "w": "करने",
+      "start": 10.01,
+      "end": 10.23
+    },
+    {
+      "w": "से",
+      "start": 10.33,
+      "end": 10.4
+    },
+    {
+      "w": "हमेशा",
+      "start": 10.5,
+      "end": 10.76
+    },
+    {
+      "w": "हमारे",
+      "start": 10.82,
+      "end": 11.04
+    },
+    {
+      "w": "शरीर",
+      "start": 11.08,
+      "end": 11.32
+    },
+    {
+      "w": "पर",
+      "start": 11.38,
+      "end": 11.58
+    },
+    {
+      "w": "हानिकारक",
+      "start": 11.64,
+      "end": 12.36
+    },
+    {
+      "w": "हो",
+      "start": 12.44,
+      "end": 12.5
+    },
+    {
+      "w": "सकता",
+      "start": 12.58,
+      "end": 12.82
+    },
+    {
+      "w": "है",
+      "start": 12.9,
+      "end": 13.12
+    }
+  ],
+  "translation_method": "llm"
+}

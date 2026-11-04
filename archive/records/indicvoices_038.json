@@ -1,0 +1,122 @@
+{
+  "audio": "outputs/preprocessed/indicvoices_038.wav",
+  "duration": 13.58,
+  "hi_punctuated": "इसके लिए मैं। आपका। सदा आभारी बना रहूँगा। और, मैं। मेरी यात्रा। मंगलमय। हो, इसके लिए, इसके? लिए मैं भी?",
+  "sentences": [
+    {
+      "hi_text": "इसके लिए मैं आपका सदा आभारी बना रहूँगा और मैं मेरी यात्रा मंगलमय हो इसके लिए इसके लिए मैं भी",
+      "hi_text_whisper": "इसक लिए मैं आपका सजा हम्मारी बना रहांगा और तो मेरी यात्रा मंगलमय हो इसके लिएए इसके लिएए मैं भी",
+      "hi_punctuated": "इसके लिए मैं। आपका। सदा आभारी बना रहूँगा। और, मैं। मेरी यात्रा। मंगलमय। हो, इसके लिए, इसके? लिए मैं भी?",
+      "hi_start": 0.0,
+      "hi_end": 13.58,
+      "en_text": "For this I will forever remain grateful to you and for my journey to be auspicious for this I also",
+      "en_alt": [
+        "For this I shall always remain grateful to you and so that my journey is auspicious for this I too",
+        "For this I will always remain grateful to you and for my journey to be auspicious for this I also"
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "इसके",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "w": "लिए",
+      "start": 0.42,
+      "end": 0.58
+    },
+    {
+      "w": "मैं",
+      "start": 0.7,
+      "end": 0.84
+    },
+    {
+      "w": "आपका",
+      "start": 1.52,
+      "end": 1.96
+    },
+    {
+      "w": "सदा",
+      "start": 2.58,
+      "end": 2.86
+    },
+    {
+      "w": "आभारी",
+      "start": 2.96,
+      "end": 3.32
+    },
+    {
+      "w": "बना",
+      "start": 3.42,
+      "end": 3.63
+    },
+    {
+      "w": "रहूँगा",
+      "start": 3.71,
+      "end": 4.11
+    },
+    {
+      "w": "और",
+      "start": 5.11,
+      "end": 5.71
+    },
+    {
+      "w": "मैं",
+      "start": 5.93,
+      "end": 6.07
+    },
+    {
+      "w": "मेरी",
+      "start": 7.15,
+      "end": 7.37
+    },
+    {
+      "w": "यात्रा",
+      "start": 7.45,
+      "end": 7.81
+    },
+    {
+      "w": "मंगलमय",
+      "start": 8.59,
+      "end": 9.25
+    },
+    {
+      "w": "हो",
+      "start": 9.71,
+      "end": 10.03
+    },
+    {
+      "w": "इसके",
+      "start": 10.27,
+      "end": 10.51
+    },
+    {
+      "w": "लिए",
+      "start": 10.65,
+      "end": 10.82
+    },
+    {
+      "w": "इसके",
+      "start": 11.04,
+      "end": 12.12
+    },
+    {
+      "w": "लिए",
+      "start": 12.7,
+      "end": 12.86
+    },
+    {
+      "w": "मैं",
+      "start": 12.98,
+      "end": 13.12
+    },
+    {
+      "w": "भी",
+      "start": 13.22,
+      "end": 13.58
+    }
+  ],
+  "translation_method": "llm"
+}

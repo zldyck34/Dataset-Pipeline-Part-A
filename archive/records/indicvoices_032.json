@@ -1,0 +1,242 @@
+{
+  "audio": "outputs/preprocessed/indicvoices_032.wav",
+  "duration": 15.43,
+  "hi_punctuated": "और, साथ ही साथ छुट्टियों में भी, उन लोग देखते, हैं कि बच्चों को दिक्कत ना, आए? कोचिंग, वगैरह के लिए। तो छुट्टी, भी उन लोग इलेवेन, ट्वेल्थ, वगैरह की जल्दी, करवा, देते हैं। और? बस यही सब, फैसिलिटी, बहुत अच्छी है जबलपुर की।",
+  "sentences": [
+    {
+      "hi_text": "और साथ ही साथ छुट्टियों में भी उन लोग देखते हैं कि बच्चों को दिक्कत ना आए कोचिंग वगैरह के लिए तो छुट्टी भी उन लोग इलेवेन ट्वेल्थ वगैरह की जल्दी करवा देते हैं और बस यही सब फैसिलिटी बहुत अच्छी है जबलपुर की",
+      "hi_text_whisper": "और साथ ही साथ छुट्टियों में भी उन लोग देखते हैं कि बच्चों को दिक्कत ना आए कोचिंग वगैरे के लिए तो छुट्टी वी उन लोग इलेवेन ट्वेल्थ वगैरे की जल्दी करवा देते हैं और बस यही सब फैसिलिटी बहोत अच्छी है जबलपुर की",
+      "hi_punctuated": "और, साथ ही साथ छुट्टियों में भी, उन लोग देखते, हैं कि बच्चों को दिक्कत ना, आए? कोचिंग, वगैरह के लिए। तो छुट्टी, भी उन लोग इलेवेन, ट्वेल्थ, वगैरह की जल्दी, करवा, देते हैं। और? बस यही सब, फैसिलिटी, बहुत अच्छी है जबलपुर की।",
+      "hi_start": 0.0,
+      "hi_end": 15.43,
+      "en_text": "And also during holidays, they see that children do not face difficulty for coaching etc., so they get holidays done early for eleventh, twelfth etc., and just this facility is very good of Jabalpur.",
+      "en_alt": [
+        "And at the same time, in holidays too, they watch that kids don't have trouble for coaching and all, so they make the holidays happen early for class eleven, twelve etc., and only this facility is very good in Jabalpur.",
+        "And simultaneously during vacations as well, they ensure that children don't get problems for coaching etc., therefore they get the vacation advanced for eleventh, twelfth etc., and just this facility is very good of Jabalpur."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "और",
+      "start": 0.0,
+      "end": 0.34
+    },
+    {
+      "w": "साथ",
+      "start": 0.44,
+      "end": 0.68
+    },
+    {
+      "w": "ही",
+      "start": 0.72,
+      "end": 0.78
+    },
+    {
+      "w": "साथ",
+      "start": 0.88,
+      "end": 1.08
+    },
+    {
+      "w": "छुट्टियों",
+      "start": 1.18,
+      "end": 1.68
+    },
+    {
+      "w": "में",
+      "start": 1.76,
+      "end": 1.88
+    },
+    {
+      "w": "भी",
+      "start": 1.98,
+      "end": 2.04
+    },
+    {
+      "w": "उन",
+      "start": 2.28,
+      "end": 2.36
+    },
+    {
+      "w": "लोग",
+      "start": 2.4,
+      "end": 2.52
+    },
+    {
+      "w": "देखते",
+      "start": 2.62,
+      "end": 2.9
+    },
+    {
+      "w": "हैं",
+      "start": 2.94,
+      "end": 3.02
+    },
+    {
+      "w": "कि",
+      "start": 3.08,
+      "end": 3.14
+    },
+    {
+      "w": "बच्चों",
+      "start": 3.22,
+      "end": 3.44
+    },
+    {
+      "w": "को",
+      "start": 3.48,
+      "end": 3.52
+    },
+    {
+      "w": "दिक्कत",
+      "start": 3.6,
+      "end": 4.0
+    },
+    {
+      "w": "ना",
+      "start": 4.08,
+      "end": 4.18
+    },
+    {
+      "w": "आए",
+      "start": 4.48,
+      "end": 4.64
+    },
+    {
+      "w": "कोचिंग",
+      "start": 5.14,
+      "end": 5.46
+    },
+    {
+      "w": "वगैरह",
+      "start": 5.54,
+      "end": 5.86
+    },
+    {
+      "w": "के",
+      "start": 5.9,
+      "end": 5.98
+    },
+    {
+      "w": "लिए",
+      "start": 6.02,
+      "end": 6.14
+    },
+    {
+      "w": "तो",
+      "start": 6.62,
+      "end": 6.66
+    },
+    {
+      "w": "छुट्टी",
+      "start": 6.76,
+      "end": 7.14
+    },
+    {
+      "w": "भी",
+      "start": 7.22,
+      "end": 7.3
+    },
+    {
+      "w": "उन",
+      "start": 7.38,
+      "end": 7.5
+    },
+    {
+      "w": "लोग",
+      "start": 7.56,
+      "end": 7.72
+    },
+    {
+      "w": "इलेवेन",
+      "start": 7.84,
+      "end": 8.22
+    },
+    {
+      "w": "ट्वेल्थ",
+      "start": 8.3,
+      "end": 8.62
+    },
+    {
+      "w": "वगैरह",
+      "start": 8.7,
+      "end": 8.98
+    },
+    {
+      "w": "की",
+      "start": 9.02,
+      "end": 9.06
+    },
+    {
+      "w": "जल्दी",
+      "start": 9.14,
+      "end": 9.44
+    },
+    {
+      "w": "करवा",
+      "start": 9.5,
+      "end": 9.8
+    },
+    {
+      "w": "देते",
+      "start": 9.84,
+      "end": 10.04
+    },
+    {
+      "w": "हैं",
+      "start": 10.12,
+      "end": 10.24
+    },
+    {
+      "w": "और",
+      "start": 11.24,
+      "end": 11.56
+    },
+    {
+      "w": "बस",
+      "start": 12.14,
+      "end": 12.34
+    },
+    {
+      "w": "यही",
+      "start": 12.44,
+      "end": 12.66
+    },
+    {
+      "w": "सब",
+      "start": 12.78,
+      "end": 13.04
+    },
+    {
+      "w": "फैसिलिटी",
+      "start": 13.22,
+      "end": 13.74
+    },
+    {
+      "w": "बहुत",
+      "start": 13.86,
+      "end": 14.06
+    },
+    {
+      "w": "अच्छी",
+      "start": 14.14,
+      "end": 14.36
+    },
+    {
+      "w": "है",
+      "start": 14.42,
+      "end": 14.46
+    },
+    {
+      "w": "जबलपुर",
+      "start": 14.52,
+      "end": 14.98
+    },
+    {
+      "w": "की",
+      "start": 15.08,
+      "end": 15.43
+    }
+  ],
+  "translation_method": "llm"
+}

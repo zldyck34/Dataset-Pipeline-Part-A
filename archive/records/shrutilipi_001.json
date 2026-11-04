@@ -1,0 +1,272 @@
+{
+  "audio": "outputs/preprocessed/shrutilipi_001.wav",
+  "duration": 17.64,
+  "hi_punctuated": "एक समाचार, पोर्टल ने हाल ही में, एक खबर प्रकाशित की थी जिसमें, कहा गया था कि, पत्र सूचना, कार्यालय ने, पिछले महीने, एक टेंडर, जारी किया है जिसमें, प्रिंट, इलेक्ट्रॉनिक, और सोशल मीडिया पर खबरों के संग्रह, विश्लेषण, और फीडबैक के लिए निजी एजेंसियों से प्रस्ताव, आमंत्रित, किए हैं।",
+  "sentences": [
+    {
+      "hi_text": "एक समाचार पोर्टल ने हाल ही में एक खबर प्रकाशित की थी जिसमें कहा गया था कि पत्र सूचना कार्यालय ने पिछले महीने एक टेंडर जारी किया है जिसमें प्रिंट इलेक्ट्रॉनिक और सोशल मीडिया पर खबरों के संग्रह विश्लेषण और फीडबैक के लिए निजी एजेंसियों से प्रस्ताव आमंत्रित किए हैं",
+      "hi_text_whisper": "एक समाचार पोर्टल ने हाल ही में एक खबर प्रकाशित की थी जिसमे कहा गया था की पत्र सूचना कार्यालय ने पिछले महीने एक टेंडर जारी किया है जिसमे प्रिंट इलेक्ट्रॉनिक और सोशल मीडिया पर खबरों के संग्रह विशलेषण और फीडबैक के लिए निजी एजेंसियों से प्रस्ताव आमंत्रित किए है",
+      "hi_punctuated": "एक समाचार, पोर्टल ने हाल ही में, एक खबर प्रकाशित की थी जिसमें, कहा गया था कि, पत्र सूचना, कार्यालय ने, पिछले महीने, एक टेंडर, जारी किया है जिसमें, प्रिंट, इलेक्ट्रॉनिक, और सोशल मीडिया पर खबरों के संग्रह, विश्लेषण, और फीडबैक के लिए निजी एजेंसियों से प्रस्ताव, आमंत्रित, किए हैं।",
+      "hi_start": 0.0,
+      "hi_end": 17.64,
+      "en_text": "A news portal had recently published a report which said that the Press Information Bureau had, in the previous month, released a tender inviting proposals from private agencies for news collection, analysis and feedback on print, electronic and social media.",
+      "en_alt": [
+        "A news portal had recently published a news item in which it was said that the Press Information Bureau had last month issued a tender inviting proposals from private agencies for collection, analysis and feedback of news on print, electronic and social media.",
+        "A news portal recently published a story stating that the Press Information Bureau, last month, floated a tender inviting proposals from private agencies for the collection, analysis and feedback of news on print, electronic and social media."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "एक",
+      "start": 0.0,
+      "end": 0.14
+    },
+    {
+      "w": "समाचार",
+      "start": 0.2,
+      "end": 0.64
+    },
+    {
+      "w": "पोर्टल",
+      "start": 0.74,
+      "end": 1.06
+    },
+    {
+      "w": "ने",
+      "start": 1.14,
+      "end": 1.2
+    },
+    {
+      "w": "हाल",
+      "start": 1.3,
+      "end": 1.52
+    },
+    {
+      "w": "ही",
+      "start": 1.6,
+      "end": 1.68
+    },
+    {
+      "w": "में",
+      "start": 1.78,
+      "end": 1.92
+    },
+    {
+      "w": "एक",
+      "start": 2.24,
+      "end": 2.34
+    },
+    {
+      "w": "खबर",
+      "start": 2.44,
+      "end": 2.68
+    },
+    {
+      "w": "प्रकाशित",
+      "start": 2.78,
+      "end": 3.24
+    },
+    {
+      "w": "की",
+      "start": 3.3,
+      "end": 3.36
+    },
+    {
+      "w": "थी",
+      "start": 3.46,
+      "end": 3.54
+    },
+    {
+      "w": "जिसमें",
+      "start": 3.62,
+      "end": 3.94
+    },
+    {
+      "w": "कहा",
+      "start": 4.0,
+      "end": 4.18
+    },
+    {
+      "w": "गया",
+      "start": 4.26,
+      "end": 4.45
+    },
+    {
+      "w": "था",
+      "start": 4.51,
+      "end": 4.61
+    },
+    {
+      "w": "कि",
+      "start": 4.69,
+      "end": 4.75
+    },
+    {
+      "w": "पत्र",
+      "start": 4.91,
+      "end": 5.15
+    },
+    {
+      "w": "सूचना",
+      "start": 5.25,
+      "end": 5.57
+    },
+    {
+      "w": "कार्यालय",
+      "start": 5.67,
+      "end": 6.11
+    },
+    {
+      "w": "ने",
+      "start": 6.15,
+      "end": 6.23
+    },
+    {
+      "w": "पिछले",
+      "start": 6.65,
+      "end": 6.95
+    },
+    {
+      "w": "महीने",
+      "start": 7.03,
+      "end": 7.33
+    },
+    {
+      "w": "एक",
+      "start": 7.65,
+      "end": 7.77
+    },
+    {
+      "w": "टेंडर",
+      "start": 7.87,
+      "end": 8.19
+    },
+    {
+      "w": "जारी",
+      "start": 8.29,
+      "end": 8.53
+    },
+    {
+      "w": "किया",
+      "start": 8.61,
+      "end": 8.81
+    },
+    {
+      "w": "है",
+      "start": 8.85,
+      "end": 8.91
+    },
+    {
+      "w": "जिसमें",
+      "start": 8.99,
+      "end": 9.31
+    },
+    {
+      "w": "प्रिंट",
+      "start": 9.37,
+      "end": 9.65
+    },
+    {
+      "w": "इलेक्ट्रॉनिक",
+      "start": 9.97,
+      "end": 10.57
+    },
+    {
+      "w": "और",
+      "start": 10.87,
+      "end": 10.95
+    },
+    {
+      "w": "सोशल",
+      "start": 11.03,
+      "end": 11.31
+    },
+    {
+      "w": "मीडिया",
+      "start": 11.41,
+      "end": 11.71
+    },
+    {
+      "w": "पर",
+      "start": 11.77,
+      "end": 11.89
+    },
+    {
+      "w": "खबरों",
+      "start": 11.99,
+      "end": 12.29
+    },
+    {
+      "w": "के",
+      "start": 12.35,
+      "end": 12.43
+    },
+    {
+      "w": "संग्रह",
+      "start": 12.53,
+      "end": 12.87
+    },
+    {
+      "w": "विश्लेषण",
+      "start": 13.15,
+      "end": 13.74
+    },
+    {
+      "w": "और",
+      "start": 14.08,
+      "end": 14.16
+    },
+    {
+      "w": "फीडबैक",
+      "start": 14.24,
+      "end": 14.7
+    },
+    {
+      "w": "के",
+      "start": 14.76,
+      "end": 14.82
+    },
+    {
+      "w": "लिए",
+      "start": 14.9,
+      "end": 15.02
+    },
+    {
+      "w": "निजी",
+      "start": 15.12,
+      "end": 15.34
+    },
+    {
+      "w": "एजेंसियों",
+      "start": 15.46,
+      "end": 15.94
+    },
+    {
+      "w": "से",
+      "start": 16.0,
+      "end": 16.06
+    },
+    {
+      "w": "प्रस्ताव",
+      "start": 16.14,
+      "end": 16.6
+    },
+    {
+      "w": "आमंत्रित",
+      "start": 16.74,
+      "end": 17.22
+    },
+    {
+      "w": "किए",
+      "start": 17.28,
+      "end": 17.46
+    },
+    {
+      "w": "हैं",
+      "start": 17.52,
+      "end": 17.64
+    }
+  ],
+  "translation_method": "llm"
+}

@@ -1,0 +1,177 @@
+{
+  "audio": "outputs/preprocessed/shrutilipi_011.wav",
+  "duration": 10.4,
+  "hi_punctuated": "अंग्रेजी, दैनिक हिंदुस्तान, टाइम्स ने गृह मंत्री अमित शाह की कोरोना संकट को लेकर, उत्तर प्रदेश हरियाणा, और दिल्ली के मुख्यमंत्रियों के साथ हुई बैठक को। प्रमुखता से प्रकाशित, किया है।",
+  "sentences": [
+    {
+      "hi_text": "अंग्रेजी दैनिक हिंदुस्तान टाइम्स ने गृह मंत्री अमित शाह की कोरोना संकट को लेकर उत्तर प्रदेश हरियाणा और दिल्ली के मुख्यमंत्रियों के साथ हुई बैठक को प्रमुखता से प्रकाशित किया है",
+      "hi_text_whisper": "अंग्रेजी दैनिक हिंदोस्तान टाइम्स ने गृह मंत्री अमित शाह की कोरोना संकट को लेकर उत्तर प्रदेश हरियाणा और दिल्ली के मुख्यमंत्रियों के साथ हुई बैठक को प्रमुखता से प्रकाशित किया है",
+      "hi_punctuated": "अंग्रेजी, दैनिक हिंदुस्तान, टाइम्स ने गृह मंत्री अमित शाह की कोरोना संकट को लेकर, उत्तर प्रदेश हरियाणा, और दिल्ली के मुख्यमंत्रियों के साथ हुई बैठक को। प्रमुखता से प्रकाशित, किया है।",
+      "hi_start": 0.0,
+      "hi_end": 10.4,
+      "en_text": "The English daily Hindustan Times has given prominence to publishing Home Minister Amit Shah's meeting with the Chief Ministers of Uttar Pradesh, Haryana and Delhi concerning the Corona crisis.",
+      "en_alt": [
+        "The English daily Hindustan Times has featured prominently the meeting held by Home Minister Amit Shah with the Chief Ministers of Uttar Pradesh, Haryana and Delhi on the Corona crisis.",
+        "The English daily Hindustan Times has prominently published the meeting of Home Minister Amit Shah with the Chief Ministers of Uttar Pradesh, Haryana and Delhi regarding the Corona crisis."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "अंग्रेजी",
+      "start": 0.0,
+      "end": 0.34
+    },
+    {
+      "w": "दैनिक",
+      "start": 0.44,
+      "end": 0.7
+    },
+    {
+      "w": "हिंदुस्तान",
+      "start": 0.74,
+      "end": 1.28
+    },
+    {
+      "w": "टाइम्स",
+      "start": 1.34,
+      "end": 1.72
+    },
+    {
+      "w": "ने",
+      "start": 1.76,
+      "end": 1.84
+    },
+    {
+      "w": "गृह",
+      "start": 1.98,
+      "end": 2.2
+    },
+    {
+      "w": "मंत्री",
+      "start": 2.26,
+      "end": 2.52
+    },
+    {
+      "w": "अमित",
+      "start": 2.65,
+      "end": 2.87
+    },
+    {
+      "w": "शाह",
+      "start": 2.91,
+      "end": 3.13
+    },
+    {
+      "w": "की",
+      "start": 3.19,
+      "end": 3.25
+    },
+    {
+      "w": "कोरोना",
+      "start": 3.35,
+      "end": 3.65
+    },
+    {
+      "w": "संकट",
+      "start": 3.71,
+      "end": 4.03
+    },
+    {
+      "w": "को",
+      "start": 4.07,
+      "end": 4.13
+    },
+    {
+      "w": "लेकर",
+      "start": 4.19,
+      "end": 4.49
+    },
+    {
+      "w": "उत्तर",
+      "start": 4.85,
+      "end": 5.07
+    },
+    {
+      "w": "प्रदेश",
+      "start": 5.11,
+      "end": 5.41
+    },
+    {
+      "w": "हरियाणा",
+      "start": 5.53,
+      "end": 6.05
+    },
+    {
+      "w": "और",
+      "start": 6.11,
+      "end": 6.27
+    },
+    {
+      "w": "दिल्ली",
+      "start": 6.31,
+      "end": 6.57
+    },
+    {
+      "w": "के",
+      "start": 6.61,
+      "end": 6.69
+    },
+    {
+      "w": "मुख्यमंत्रियों",
+      "start": 6.77,
+      "end": 7.33
+    },
+    {
+      "w": "के",
+      "start": 7.39,
+      "end": 7.45
+    },
+    {
+      "w": "साथ",
+      "start": 7.53,
+      "end": 7.75
+    },
+    {
+      "w": "हुई",
+      "start": 7.82,
+      "end": 7.9
+    },
+    {
+      "w": "बैठक",
+      "start": 7.96,
+      "end": 8.26
+    },
+    {
+      "w": "को",
+      "start": 8.32,
+      "end": 8.38
+    },
+    {
+      "w": "प्रमुखता",
+      "start": 8.84,
+      "end": 9.32
+    },
+    {
+      "w": "से",
+      "start": 9.38,
+      "end": 9.46
+    },
+    {
+      "w": "प्रकाशित",
+      "start": 9.56,
+      "end": 10.06
+    },
+    {
+      "w": "किया",
+      "start": 10.1,
+      "end": 10.28
+    },
+    {
+      "w": "है",
+      "start": 10.3,
+      "end": 10.4
+    }
+  ],
+  "translation_method": "llm"
+}

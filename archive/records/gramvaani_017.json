@@ -1,0 +1,142 @@
+{
+  "audio": "outputs/preprocessed/gramvaani_017.wav",
+  "duration": 11.2,
+  "hi_punctuated": "अब, प्रकृति। आत्मा, मानव जीवन में चार। दोषी, चार होना, पड़ता है और प्रकृति, संतुलन, बनाए रखने के लिए, जीवन में, अधिक से? अधिक।",
+  "sentences": [
+    {
+      "hi_text": "अब प्रकृति आत्मा मानव जीवन में चार दोषी चार होना पड़ता है और प्रकृति संतुलन बनाए रखने के लिए जीवन में अधिक से अधिक",
+      "hi_text_whisper": "अब प्रकृति आजता की मानस जीवन में चार दो ऐसी चार होना पड़ता है और प्रकृति संतुलन बनाये रखने के लिए जीवन में अधिक ऐसी अधिक",
+      "hi_punctuated": "अब, प्रकृति। आत्मा, मानव जीवन में चार। दोषी, चार होना, पड़ता है और प्रकृति, संतुलन, बनाए रखने के लिए, जीवन में, अधिक से? अधिक।",
+      "hi_start": 0.0,
+      "hi_end": 11.2,
+      "en_text": "Now nature spirit, in human life, four guilty four it becomes, and to maintain nature balance, more and more in life.",
+      "en_alt": [
+        "Now, nature spirit, in human life, four guilty, four, one has to become, and to maintain nature's balance, more and more in life.",
+        "Now the nature spirit, in human life, has to be four guilty four, and for maintaining nature balance, more and more in life."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "अब",
+      "start": 0.0,
+      "end": 0.04
+    },
+    {
+      "w": "प्रकृति",
+      "start": 0.28,
+      "end": 1.34
+    },
+    {
+      "w": "आत्मा",
+      "start": 1.94,
+      "end": 2.72
+    },
+    {
+      "w": "मानव",
+      "start": 2.76,
+      "end": 3.07
+    },
+    {
+      "w": "जीवन",
+      "start": 3.11,
+      "end": 3.39
+    },
+    {
+      "w": "में",
+      "start": 3.41,
+      "end": 3.51
+    },
+    {
+      "w": "चार",
+      "start": 3.57,
+      "end": 3.79
+    },
+    {
+      "w": "दोषी",
+      "start": 4.65,
+      "end": 4.81
+    },
+    {
+      "w": "चार",
+      "start": 5.01,
+      "end": 5.29
+    },
+    {
+      "w": "होना",
+      "start": 5.33,
+      "end": 6.23
+    },
+    {
+      "w": "पड़ता",
+      "start": 6.29,
+      "end": 6.55
+    },
+    {
+      "w": "है",
+      "start": 6.63,
+      "end": 6.71
+    },
+    {
+      "w": "और",
+      "start": 6.83,
+      "end": 6.95
+    },
+    {
+      "w": "प्रकृति",
+      "start": 6.99,
+      "end": 7.41
+    },
+    {
+      "w": "संतुलन",
+      "start": 7.49,
+      "end": 7.97
+    },
+    {
+      "w": "बनाए",
+      "start": 8.01,
+      "end": 8.27
+    },
+    {
+      "w": "रखने",
+      "start": 8.33,
+      "end": 8.59
+    },
+    {
+      "w": "के",
+      "start": 8.65,
+      "end": 8.77
+    },
+    {
+      "w": "लिए",
+      "start": 8.81,
+      "end": 9.4
+    },
+    {
+      "w": "जीवन",
+      "start": 9.48,
+      "end": 9.8
+    },
+    {
+      "w": "में",
+      "start": 9.82,
+      "end": 9.94
+    },
+    {
+      "w": "अधिक",
+      "start": 10.22,
+      "end": 10.48
+    },
+    {
+      "w": "से",
+      "start": 10.52,
+      "end": 10.62
+    },
+    {
+      "w": "अधिक",
+      "start": 11.12,
+      "end": 11.2
+    }
+  ],
+  "translation_method": "llm"
+}

@@ -1,0 +1,187 @@
+{
+  "audio": "outputs/preprocessed/indicvoices_017.wav",
+  "duration": 10.05,
+  "hi_punctuated": "मकान, बनाने में मकान, बनाने में, एक बीत, जो है ज़मीन, हमरे, ज़मीन में घर बना दिया। तो हम बोले भैया इस तरह से घर काहे बनाए, हैं, यह तो हमारा ज़मीन, है।",
+  "sentences": [
+    {
+      "hi_text": "मकान बनाने में मकान बनाने में एक बीत जो है ज़मीन हमरे ज़मीन में घर बना दिया तो हम बोले भैया इस तरह से घर काहे बनाए हैं यह तो हमारा ज़मीन है",
+      "hi_text_whisper": "मकान बने मकान बनने में एक बीच जो है जमीन हमरे जमीन में घर बना दिया तो हम बोले भैया इस तरह से घर काहे बनाए हैं ई तो हमरा जमीन है",
+      "hi_punctuated": "मकान, बनाने में मकान, बनाने में, एक बीत, जो है ज़मीन, हमरे, ज़मीन में घर बना दिया। तो हम बोले भैया इस तरह से घर काहे बनाए, हैं, यह तो हमारा ज़मीन, है।",
+      "hi_start": 0.0,
+      "hi_end": 10.05,
+      "en_text": "When making a house, when making a house, one issue is the land; in our land a house got built, so we said, 'Brother, why has the house been built like this? This is our land.'",
+      "en_alt": [
+        "In building a house, in building a house, there is a matter of land, in our land, a house was built, so we said, 'Brother, why did you build a house like this? This is our land.'",
+        "In the process of house-building, in house-building, a point is the land; on our land they built a house, so we said, 'Brother, why was the house built this way? This is our land.'"
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "मकान",
+      "start": 0.0,
+      "end": 0.34
+    },
+    {
+      "w": "बनाने",
+      "start": 0.4,
+      "end": 0.76
+    },
+    {
+      "w": "में",
+      "start": 0.84,
+      "end": 0.98
+    },
+    {
+      "w": "मकान",
+      "start": 1.02,
+      "end": 1.42
+    },
+    {
+      "w": "बनाने",
+      "start": 1.48,
+      "end": 1.86
+    },
+    {
+      "w": "में",
+      "start": 1.9,
+      "end": 2.04
+    },
+    {
+      "w": "एक",
+      "start": 2.3,
+      "end": 2.5
+    },
+    {
+      "w": "बीत",
+      "start": 2.54,
+      "end": 2.88
+    },
+    {
+      "w": "जो",
+      "start": 2.94,
+      "end": 3.08
+    },
+    {
+      "w": "है",
+      "start": 3.12,
+      "end": 3.2
+    },
+    {
+      "w": "ज़मीन",
+      "start": 3.26,
+      "end": 3.62
+    },
+    {
+      "w": "हमरे",
+      "start": 3.66,
+      "end": 4.0
+    },
+    {
+      "w": "ज़मीन",
+      "start": 4.2,
+      "end": 4.54
+    },
+    {
+      "w": "में",
+      "start": 4.6,
+      "end": 4.68
+    },
+    {
+      "w": "घर",
+      "start": 4.76,
+      "end": 4.92
+    },
+    {
+      "w": "बना",
+      "start": 5.02,
+      "end": 5.24
+    },
+    {
+      "w": "दिया",
+      "start": 5.34,
+      "end": 5.6
+    },
+    {
+      "w": "तो",
+      "start": 6.1,
+      "end": 6.18
+    },
+    {
+      "w": "हम",
+      "start": 6.22,
+      "end": 6.3
+    },
+    {
+      "w": "बोले",
+      "start": 6.36,
+      "end": 6.58
+    },
+    {
+      "w": "भैया",
+      "start": 6.66,
+      "end": 6.9
+    },
+    {
+      "w": "इस",
+      "start": 7.0,
+      "end": 7.08
+    },
+    {
+      "w": "तरह",
+      "start": 7.14,
+      "end": 7.35
+    },
+    {
+      "w": "से",
+      "start": 7.39,
+      "end": 7.49
+    },
+    {
+      "w": "घर",
+      "start": 7.59,
+      "end": 7.77
+    },
+    {
+      "w": "काहे",
+      "start": 7.81,
+      "end": 8.05
+    },
+    {
+      "w": "बनाए",
+      "start": 8.17,
+      "end": 8.53
+    },
+    {
+      "w": "हैं",
+      "start": 8.59,
+      "end": 8.71
+    },
+    {
+      "w": "यह",
+      "start": 8.87,
+      "end": 8.91
+    },
+    {
+      "w": "तो",
+      "start": 8.97,
+      "end": 9.05
+    },
+    {
+      "w": "हमारा",
+      "start": 9.13,
+      "end": 9.35
+    },
+    {
+      "w": "ज़मीन",
+      "start": 9.45,
+      "end": 9.75
+    },
+    {
+      "w": "है",
+      "start": 9.79,
+      "end": 10.05
+    }
+  ],
+  "translation_method": "llm"
+}

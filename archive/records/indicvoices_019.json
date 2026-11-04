@@ -1,0 +1,127 @@
+{
+  "audio": "outputs/preprocessed/indicvoices_019.wav",
+  "duration": 10.72,
+  "hi_punctuated": "उठने, बैठने, बोलने रहने सहने। और, चलने फिरने। आदि की। अनेक सुविधा होती है, हिंदी जो है एक एक अति, आवश्यक।",
+  "sentences": [
+    {
+      "hi_text": "उठने बैठने बोलने रहने सहने और चलने फिरने आदि की अनेक सुविधा होती है हिंदी जो है एक एक अति आवश्यक",
+      "hi_text_whisper": "उठे बैठने बोलने रहने सहने और चले फिरने आद की अनेक सुवधा होती है हिंदी जो है एक एक अति आवशक",
+      "hi_punctuated": "उठने, बैठने, बोलने रहने सहने। और, चलने फिरने। आदि की। अनेक सुविधा होती है, हिंदी जो है एक एक अति, आवश्यक।",
+      "hi_start": 0.0,
+      "hi_end": 10.72,
+      "en_text": "Numerous facilities are there for getting up and sitting, speaking, living and bearing, and walking and moving, etc.; Hindi is one that is highly essential.",
+      "en_alt": [
+        "Many conveniences exist for rising and sitting, speaking, living and tolerating, and walking and moving, etc.; Hindi is an absolutely essential one.",
+        "There are many facilities for getting up and sitting, speaking, living and enduring, and walking and moving about, etc.; Hindi is one extremely essential."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "उठने",
+      "start": 0.0,
+      "end": 0.66
+    },
+    {
+      "w": "बैठने",
+      "start": 0.72,
+      "end": 1.1
+    },
+    {
+      "w": "बोलने",
+      "start": 1.26,
+      "end": 1.6
+    },
+    {
+      "w": "रहने",
+      "start": 1.74,
+      "end": 2.06
+    },
+    {
+      "w": "सहने",
+      "start": 2.2,
+      "end": 2.66
+    },
+    {
+      "w": "और",
+      "start": 3.27,
+      "end": 3.43
+    },
+    {
+      "w": "चलने",
+      "start": 3.65,
+      "end": 3.95
+    },
+    {
+      "w": "फिरने",
+      "start": 4.05,
+      "end": 4.47
+    },
+    {
+      "w": "आदि",
+      "start": 4.97,
+      "end": 5.11
+    },
+    {
+      "w": "की",
+      "start": 5.13,
+      "end": 5.37
+    },
+    {
+      "w": "अनेक",
+      "start": 5.93,
+      "end": 6.31
+    },
+    {
+      "w": "सुविधा",
+      "start": 6.39,
+      "end": 6.67
+    },
+    {
+      "w": "होती",
+      "start": 6.75,
+      "end": 7.01
+    },
+    {
+      "w": "है",
+      "start": 7.11,
+      "end": 7.19
+    },
+    {
+      "w": "हिंदी",
+      "start": 7.57,
+      "end": 7.85
+    },
+    {
+      "w": "जो",
+      "start": 7.93,
+      "end": 8.03
+    },
+    {
+      "w": "है",
+      "start": 8.13,
+      "end": 8.21
+    },
+    {
+      "w": "एक",
+      "start": 8.33,
+      "end": 9.18
+    },
+    {
+      "w": "एक",
+      "start": 9.2,
+      "end": 9.58
+    },
+    {
+      "w": "अति",
+      "start": 9.62,
+      "end": 9.88
+    },
+    {
+      "w": "आवश्यक",
+      "start": 10.26,
+      "end": 10.72
+    }
+  ],
+  "translation_method": "llm"
+}

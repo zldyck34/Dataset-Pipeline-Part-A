@@ -1,0 +1,122 @@
+{
+  "audio": "outputs/preprocessed/indicvoices_026.wav",
+  "duration": 12.13,
+  "hi_punctuated": "हमें। गाड़ी की ज़रूरत, है, और, हम, अपने समय, निर्धारित पर उस। टाइम पर वहाँ पहुँच। सकूँ? इसके लिए मुझे।",
+  "sentences": [
+    {
+      "hi_text": "हमें गाड़ी की ज़रूरत है और हम अपने समय निर्धारित पर उस टाइम पर वहाँ पहुँच सकूँ इसके लिए मुझे",
+      "hi_text_whisper": "गारी कि जरुअत हम अपने समय निर्धारी उस टाइम पे वहाँ पहुच सकूँ इसके लिए मुझे",
+      "hi_punctuated": "हमें। गाड़ी की ज़रूरत, है, और, हम, अपने समय, निर्धारित पर उस। टाइम पर वहाँ पहुँच। सकूँ? इसके लिए मुझे।",
+      "hi_start": 0.0,
+      "hi_end": 12.13,
+      "en_text": "We require a car and so that I can reach there on time as per my schedule, I need.",
+      "en_alt": [
+        "We need a car and for that I need to be able to reach there on time according to my schedule.",
+        "A car is needed by us and for that I need that I can arrive there on time on my schedule."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "हमें",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "w": "गाड़ी",
+      "start": 1.98,
+      "end": 2.32
+    },
+    {
+      "w": "की",
+      "start": 2.38,
+      "end": 2.44
+    },
+    {
+      "w": "ज़रूरत",
+      "start": 2.56,
+      "end": 3.02
+    },
+    {
+      "w": "है",
+      "start": 3.12,
+      "end": 3.2
+    },
+    {
+      "w": "और",
+      "start": 3.36,
+      "end": 3.48
+    },
+    {
+      "w": "हम",
+      "start": 3.82,
+      "end": 4.55
+    },
+    {
+      "w": "अपने",
+      "start": 4.79,
+      "end": 5.03
+    },
+    {
+      "w": "समय",
+      "start": 5.11,
+      "end": 5.55
+    },
+    {
+      "w": "निर्धारित",
+      "start": 5.69,
+      "end": 6.19
+    },
+    {
+      "w": "पर",
+      "start": 6.27,
+      "end": 6.39
+    },
+    {
+      "w": "उस",
+      "start": 6.49,
+      "end": 6.71
+    },
+    {
+      "w": "टाइम",
+      "start": 7.57,
+      "end": 7.81
+    },
+    {
+      "w": "पर",
+      "start": 7.87,
+      "end": 7.93
+    },
+    {
+      "w": "वहाँ",
+      "start": 8.03,
+      "end": 8.19
+    },
+    {
+      "w": "पहुँच",
+      "start": 8.31,
+      "end": 8.61
+    },
+    {
+      "w": "सकूँ",
+      "start": 9.13,
+      "end": 9.41
+    },
+    {
+      "w": "इसके",
+      "start": 10.91,
+      "end": 11.15
+    },
+    {
+      "w": "लिए",
+      "start": 11.31,
+      "end": 11.47
+    },
+    {
+      "w": "मुझे",
+      "start": 11.61,
+      "end": 12.13
+    }
+  ],
+  "translation_method": "llm"
+}

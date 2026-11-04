@@ -1,0 +1,212 @@
+{
+  "audio": "outputs/preprocessed/indicvoices_033.wav",
+  "duration": 10.26,
+  "hi_punctuated": "जी सर तो उन्होंने, जब आपकी कार चला रहे थे तो शायद किसी गड्ढे ओड्ढे में, कार के, अचानक, जाने की वजह से आपकी कार का फ्रंट, कार का राइट की, ओर का शॉकर, खराब हो चुका है।",
+  "sentences": [
+    {
+      "hi_text": "जी सर तो उन्होंने जब आपकी कार चला रहे थे तो शायद किसी गड्ढे ओड्ढे में कार के अचानक जाने की वजह से आपकी कार का फ्रंट कार का राइट की ओर का शॉकर खराब हो चुका है",
+      "hi_text_whisper": "जी सर तो उन्होंने जब आपकी कार चला रहे थे तो शायद किसी गड्ढे वड्ढे में कार की अचानक जाने की वजह से आपकी कार का फ्रंट कार का राईट ओर का शॉकर खराब हो चुका है",
+      "hi_punctuated": "जी सर तो उन्होंने, जब आपकी कार चला रहे थे तो शायद किसी गड्ढे ओड्ढे में, कार के, अचानक, जाने की वजह से आपकी कार का फ्रंट, कार का राइट की, ओर का शॉकर, खराब हो चुका है।",
+      "hi_start": 0.0,
+      "hi_end": 10.26,
+      "en_text": "Yes sir, therefore, while he was driving your car, maybe because the car suddenly went into a pothole, your car's front, the right side's shocker, is now damaged.",
+      "en_alt": [
+        "Yes sir, so while he was driving your car, perhaps due to the car suddenly going into some pothole or ditch, your car's front, the right side's shocker, has gotten damaged.",
+        "Yes sir, so at the time he was driving your car, possibly owing to the car suddenly entering a pothole, the front right shocker of your car has been damaged."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "जी",
+      "start": 0.0,
+      "end": 0.16
+    },
+    {
+      "w": "सर",
+      "start": 0.2,
+      "end": 0.42
+    },
+    {
+      "w": "तो",
+      "start": 0.46,
+      "end": 0.88
+    },
+    {
+      "w": "उन्होंने",
+      "start": 0.94,
+      "end": 1.4
+    },
+    {
+      "w": "जब",
+      "start": 1.46,
+      "end": 1.56
+    },
+    {
+      "w": "आपकी",
+      "start": 1.6,
+      "end": 1.82
+    },
+    {
+      "w": "कार",
+      "start": 1.88,
+      "end": 2.06
+    },
+    {
+      "w": "चला",
+      "start": 2.1,
+      "end": 2.28
+    },
+    {
+      "w": "रहे",
+      "start": 2.32,
+      "end": 2.42
+    },
+    {
+      "w": "थे",
+      "start": 2.52,
+      "end": 2.61
+    },
+    {
+      "w": "तो",
+      "start": 2.71,
+      "end": 2.81
+    },
+    {
+      "w": "शायद",
+      "start": 2.93,
+      "end": 3.17
+    },
+    {
+      "w": "किसी",
+      "start": 3.21,
+      "end": 3.41
+    },
+    {
+      "w": "गड्ढे",
+      "start": 3.49,
+      "end": 3.67
+    },
+    {
+      "w": "ओड्ढे",
+      "start": 3.71,
+      "end": 3.91
+    },
+    {
+      "w": "में",
+      "start": 3.99,
+      "end": 4.07
+    },
+    {
+      "w": "कार",
+      "start": 4.33,
+      "end": 4.51
+    },
+    {
+      "w": "के",
+      "start": 4.55,
+      "end": 5.09
+    },
+    {
+      "w": "अचानक",
+      "start": 5.13,
+      "end": 5.51
+    },
+    {
+      "w": "जाने",
+      "start": 5.53,
+      "end": 5.73
+    },
+    {
+      "w": "की",
+      "start": 5.79,
+      "end": 5.83
+    },
+    {
+      "w": "वजह",
+      "start": 5.87,
+      "end": 6.01
+    },
+    {
+      "w": "से",
+      "start": 6.09,
+      "end": 6.23
+    },
+    {
+      "w": "आपकी",
+      "start": 6.27,
+      "end": 6.47
+    },
+    {
+      "w": "कार",
+      "start": 6.61,
+      "end": 6.93
+    },
+    {
+      "w": "का",
+      "start": 6.95,
+      "end": 7.01
+    },
+    {
+      "w": "फ्रंट",
+      "start": 7.07,
+      "end": 7.45
+    },
+    {
+      "w": "कार",
+      "start": 7.53,
+      "end": 8.14
+    },
+    {
+      "w": "का",
+      "start": 8.18,
+      "end": 8.28
+    },
+    {
+      "w": "राइट",
+      "start": 8.32,
+      "end": 8.52
+    },
+    {
+      "w": "की",
+      "start": 8.54,
+      "end": 8.64
+    },
+    {
+      "w": "ओर",
+      "start": 8.8,
+      "end": 8.86
+    },
+    {
+      "w": "का",
+      "start": 8.92,
+      "end": 9.0
+    },
+    {
+      "w": "शॉकर",
+      "start": 9.1,
+      "end": 9.38
+    },
+    {
+      "w": "खराब",
+      "start": 9.44,
+      "end": 9.66
+    },
+    {
+      "w": "हो",
+      "start": 9.74,
+      "end": 9.8
+    },
+    {
+      "w": "चुका",
+      "start": 9.86,
+      "end": 10.06
+    },
+    {
+      "w": "है",
+      "start": 10.1,
+      "end": 10.26
+    }
+  ],
+  "translation_method": "llm"
+}

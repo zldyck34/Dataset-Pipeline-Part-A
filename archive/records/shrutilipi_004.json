@@ -1,0 +1,192 @@
+{
+  "audio": "outputs/preprocessed/shrutilipi_004.wav",
+  "duration": 10.96,
+  "hi_punctuated": "नई दिल्ली में वस्त्र, क्षेत्र के बारे में, एक दिन के राष्ट्रीय, सम्मेलन का उद्घाटन, करते हुए। उन्होंने, कहा कि सरकार, पटसन के क्षेत्र में किसानों के कल्याण पर, विशेष, ध्यान दे रही है।",
+  "sentences": [
+    {
+      "hi_text": "नई दिल्ली में वस्त्र क्षेत्र के बारे में एक दिन के राष्ट्रीय सम्मेलन का उद्घाटन करते हुए उन्होंने कहा कि सरकार पटसन के क्षेत्र में किसानों के कल्याण पर विशेष ध्यान दे रही है",
+      "hi_text_whisper": "नई दिल्ली में वस्तु क्षेत्र के बारे में एक दिन के राष्ट्रीय सम्मलेन का उद्घाटन करते हुए उन्होंने कहा की सरकार पटसन के क्षेत्र में किसानों के कल्याण पर विशेष ध्यान दे रही है",
+      "hi_punctuated": "नई दिल्ली में वस्त्र, क्षेत्र के बारे में, एक दिन के राष्ट्रीय, सम्मेलन का उद्घाटन, करते हुए। उन्होंने, कहा कि सरकार, पटसन के क्षेत्र में किसानों के कल्याण पर, विशेष, ध्यान दे रही है।",
+      "hi_start": 0.0,
+      "hi_end": 10.96,
+      "en_text": "Inaugurating a one-day national conference on the textile sector in New Delhi, they said that the government is giving special attention to the welfare of farmers in the jute sector.",
+      "en_alt": [
+        "Inaugurating a one-day national conference on the textile sector in New Delhi, he said that special attention is being given by the government to the welfare of farmers in the jute sector.",
+        "At the inauguration of a one-day national conference on the textile sector in New Delhi, he said the government is focusing especially on the welfare of farmers in the jute sector."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "नई",
+      "start": 0.0,
+      "end": 0.12
+    },
+    {
+      "w": "दिल्ली",
+      "start": 0.16,
+      "end": 0.46
+    },
+    {
+      "w": "में",
+      "start": 0.5,
+      "end": 0.6
+    },
+    {
+      "w": "वस्त्र",
+      "start": 0.66,
+      "end": 0.98
+    },
+    {
+      "w": "क्षेत्र",
+      "start": 1.02,
+      "end": 1.32
+    },
+    {
+      "w": "के",
+      "start": 1.38,
+      "end": 1.46
+    },
+    {
+      "w": "बारे",
+      "start": 1.52,
+      "end": 1.76
+    },
+    {
+      "w": "में",
+      "start": 1.82,
+      "end": 1.9
+    },
+    {
+      "w": "एक",
+      "start": 2.06,
+      "end": 2.22
+    },
+    {
+      "w": "दिन",
+      "start": 2.28,
+      "end": 2.48
+    },
+    {
+      "w": "के",
+      "start": 2.52,
+      "end": 2.6
+    },
+    {
+      "w": "राष्ट्रीय",
+      "start": 2.7,
+      "end": 3.11
+    },
+    {
+      "w": "सम्मेलन",
+      "start": 3.15,
+      "end": 3.59
+    },
+    {
+      "w": "का",
+      "start": 3.63,
+      "end": 3.73
+    },
+    {
+      "w": "उद्घाटन",
+      "start": 3.85,
+      "end": 4.35
+    },
+    {
+      "w": "करते",
+      "start": 4.41,
+      "end": 4.65
+    },
+    {
+      "w": "हुए",
+      "start": 4.71,
+      "end": 4.83
+    },
+    {
+      "w": "उन्होंने",
+      "start": 5.31,
+      "end": 5.63
+    },
+    {
+      "w": "कहा",
+      "start": 5.69,
+      "end": 5.85
+    },
+    {
+      "w": "कि",
+      "start": 5.95,
+      "end": 6.01
+    },
+    {
+      "w": "सरकार",
+      "start": 6.13,
+      "end": 6.55
+    },
+    {
+      "w": "पटसन",
+      "start": 6.93,
+      "end": 7.35
+    },
+    {
+      "w": "के",
+      "start": 7.39,
+      "end": 7.47
+    },
+    {
+      "w": "क्षेत्र",
+      "start": 7.55,
+      "end": 7.87
+    },
+    {
+      "w": "में",
+      "start": 7.95,
+      "end": 8.03
+    },
+    {
+      "w": "किसानों",
+      "start": 8.07,
+      "end": 8.5
+    },
+    {
+      "w": "के",
+      "start": 8.56,
+      "end": 8.64
+    },
+    {
+      "w": "कल्याण",
+      "start": 8.74,
+      "end": 9.16
+    },
+    {
+      "w": "पर",
+      "start": 9.22,
+      "end": 9.36
+    },
+    {
+      "w": "विशेष",
+      "start": 9.68,
+      "end": 10.1
+    },
+    {
+      "w": "ध्यान",
+      "start": 10.14,
+      "end": 10.4
+    },
+    {
+      "w": "दे",
+      "start": 10.44,
+      "end": 10.52
+    },
+    {
+      "w": "रही",
+      "start": 10.62,
+      "end": 10.78
+    },
+    {
+      "w": "है",
+      "start": 10.86,
+      "end": 10.96
+    }
+  ],
+  "translation_method": "llm"
+}

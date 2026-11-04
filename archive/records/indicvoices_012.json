@@ -1,0 +1,147 @@
+{
+  "audio": "outputs/preprocessed/indicvoices_012.wav",
+  "duration": 11.97,
+  "hi_punctuated": "इससे, हमारे, जितने भी कार्य हैं। अति, उत्तम होते हैं, इसमें किसी प्रकार की कोई। गड़बड़ी, नहीं होती है, न किसी प्रकार के कोई और।",
+  "sentences": [
+    {
+      "hi_text": "इससे हमारे जितने भी कार्य हैं अति उत्तम होते हैं इसमें किसी प्रकार की कोई गड़बड़ी नहीं होती है न किसी प्रकार के कोई और",
+      "hi_text_whisper": "इसे हमारे जितन भी कार अतम होतम होतम होतम",
+      "hi_punctuated": "इससे, हमारे, जितने भी कार्य हैं। अति, उत्तम होते हैं, इसमें किसी प्रकार की कोई। गड़बड़ी, नहीं होती है, न किसी प्रकार के कोई और।",
+      "hi_start": 0.0,
+      "hi_end": 11.97,
+      "en_text": "With this, all our work turns out excellent, there is no fault of any sort in it, nor anything else of any sort.",
+      "en_alt": [
+        "From this, all our tasks become excellent; no disturbance of any kind occurs in them, nor any other kind.",
+        "As a result, all our work is done very well; there is no disturbance of any kind in it, nor any other kind."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "इससे",
+      "start": 0.0,
+      "end": 0.76
+    },
+    {
+      "w": "हमारे",
+      "start": 0.8,
+      "end": 1.68
+    },
+    {
+      "w": "जितने",
+      "start": 2.04,
+      "end": 2.38
+    },
+    {
+      "w": "भी",
+      "start": 2.46,
+      "end": 2.6
+    },
+    {
+      "w": "कार्य",
+      "start": 2.66,
+      "end": 2.96
+    },
+    {
+      "w": "हैं",
+      "start": 3.02,
+      "end": 3.2
+    },
+    {
+      "w": "अति",
+      "start": 3.82,
+      "end": 4.08
+    },
+    {
+      "w": "उत्तम",
+      "start": 4.3,
+      "end": 4.66
+    },
+    {
+      "w": "होते",
+      "start": 4.7,
+      "end": 4.92
+    },
+    {
+      "w": "हैं",
+      "start": 5.02,
+      "end": 5.22
+    },
+    {
+      "w": "इसमें",
+      "start": 5.38,
+      "end": 5.66
+    },
+    {
+      "w": "किसी",
+      "start": 5.72,
+      "end": 5.96
+    },
+    {
+      "w": "प्रकार",
+      "start": 6.02,
+      "end": 6.36
+    },
+    {
+      "w": "की",
+      "start": 6.42,
+      "end": 6.56
+    },
+    {
+      "w": "कोई",
+      "start": 6.6,
+      "end": 6.94
+    },
+    {
+      "w": "गड़बड़ी",
+      "start": 7.4,
+      "end": 7.8
+    },
+    {
+      "w": "नहीं",
+      "start": 7.84,
+      "end": 8.08
+    },
+    {
+      "w": "होती",
+      "start": 8.14,
+      "end": 8.46
+    },
+    {
+      "w": "है",
+      "start": 8.5,
+      "end": 8.63
+    },
+    {
+      "w": "न",
+      "start": 9.13,
+      "end": 9.31
+    },
+    {
+      "w": "किसी",
+      "start": 9.39,
+      "end": 9.63
+    },
+    {
+      "w": "प्रकार",
+      "start": 9.71,
+      "end": 10.03
+    },
+    {
+      "w": "के",
+      "start": 10.09,
+      "end": 10.17
+    },
+    {
+      "w": "कोई",
+      "start": 10.27,
+      "end": 10.61
+    },
+    {
+      "w": "और",
+      "start": 10.69,
+      "end": 11.97
+    }
+  ],
+  "translation_method": "llm"
+}

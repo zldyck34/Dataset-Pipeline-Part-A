@@ -1,0 +1,137 @@
+{
+  "audio": "outputs/preprocessed/gramvaani_011.wav",
+  "duration": 10.81,
+  "hi_punctuated": "उम्मीदवार, होगी जिसे? आम जन सामाजिक, कार्यकर्ता, कम और, राजनीतिक के रूप में अधिक जानेंगे, इसमें, कोई शक नहीं, चर्च में राधो। राई।",
+  "sentences": [
+    {
+      "hi_text": "उम्मीदवार होगी जिसे आम जन सामाजिक कार्यकर्ता कम और राजनीतिक के रूप में अधिक जानेंगे इसमें कोई शक नहीं चर्च में राधो राई",
+      "hi_text_whisper": "उमीदवार होगी जिसे आम जन सामाजिक कार्यकर्ता कम और और राजनीति के रूप में अधिक जानेंगे इसमें कोई शक नहीं स्टार्थी में राजू राय",
+      "hi_punctuated": "उम्मीदवार, होगी जिसे? आम जन सामाजिक, कार्यकर्ता, कम और, राजनीतिक के रूप में अधिक जानेंगे, इसमें, कोई शक नहीं, चर्च में राधो। राई।",
+      "hi_start": 0.0,
+      "hi_end": 10.81,
+      "en_text": "A candidate there will be whom the common people will recognize less as a social worker and more as a political figure, without any doubt, Radho Rai in the church.",
+      "en_alt": [
+        "No doubt, a candidate will emerge whom the general public will know less as a social worker and more as a political personality, Radho Rai in the church.",
+        "There will be a candidate whom the general public will know less as a social worker and more as a political one, no doubt about it, Radho Rai in the church."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "उम्मीदवार",
+      "start": 0.0,
+      "end": 0.88
+    },
+    {
+      "w": "होगी",
+      "start": 0.96,
+      "end": 1.36
+    },
+    {
+      "w": "जिसे",
+      "start": 1.4,
+      "end": 1.82
+    },
+    {
+      "w": "आम",
+      "start": 2.66,
+      "end": 2.82
+    },
+    {
+      "w": "जन",
+      "start": 2.88,
+      "end": 3.12
+    },
+    {
+      "w": "सामाजिक",
+      "start": 3.16,
+      "end": 3.66
+    },
+    {
+      "w": "कार्यकर्ता",
+      "start": 3.7,
+      "end": 4.54
+    },
+    {
+      "w": "कम",
+      "start": 4.56,
+      "end": 4.92
+    },
+    {
+      "w": "और",
+      "start": 4.98,
+      "end": 5.14
+    },
+    {
+      "w": "राजनीतिक",
+      "start": 5.38,
+      "end": 5.88
+    },
+    {
+      "w": "के",
+      "start": 5.92,
+      "end": 6.04
+    },
+    {
+      "w": "रूप",
+      "start": 6.08,
+      "end": 6.24
+    },
+    {
+      "w": "में",
+      "start": 6.3,
+      "end": 6.42
+    },
+    {
+      "w": "अधिक",
+      "start": 6.48,
+      "end": 6.84
+    },
+    {
+      "w": "जानेंगे",
+      "start": 6.86,
+      "end": 7.3
+    },
+    {
+      "w": "इसमें",
+      "start": 7.4,
+      "end": 8.32
+    },
+    {
+      "w": "कोई",
+      "start": 8.38,
+      "end": 8.56
+    },
+    {
+      "w": "शक",
+      "start": 8.64,
+      "end": 8.84
+    },
+    {
+      "w": "नहीं",
+      "start": 8.86,
+      "end": 8.98
+    },
+    {
+      "w": "चर्च",
+      "start": 9.45,
+      "end": 9.79
+    },
+    {
+      "w": "में",
+      "start": 9.83,
+      "end": 9.93
+    },
+    {
+      "w": "राधो",
+      "start": 9.97,
+      "end": 10.21
+    },
+    {
+      "w": "राई",
+      "start": 10.75,
+      "end": 10.81
+    }
+  ],
+  "translation_method": "llm"
+}

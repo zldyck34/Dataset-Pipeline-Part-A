@@ -1,0 +1,132 @@
+{
+  "audio": "outputs/preprocessed/indicvoices_005.wav",
+  "duration": 13.7,
+  "hi_punctuated": "कोई। गाड़ी हमें। निर्धारित, समय से? बुक कर दिया जाए जिससे हम, उदयपुरा से? दिल्ली। दिल्ली स्टेशन? जा पाएँ इसके लिए हमें।",
+  "sentences": [
+    {
+      "hi_text": "कोई गाड़ी हमें निर्धारित समय से बुक कर दिया जाए जिससे हम उदयपुरा से दिल्ली दिल्ली स्टेशन जा पाएँ इसके लिए हमें",
+      "hi_text_whisper": "कोई गाडी हम्म निर्धारी समे से बूक कर दिया जिसे हम्म जिपुर आसे हम्म दिली दिली स्टेसन जा पाएं इसके लिए हमें",
+      "hi_punctuated": "कोई। गाड़ी हमें। निर्धारित, समय से? बुक कर दिया जाए जिससे हम, उदयपुरा से? दिल्ली। दिल्ली स्टेशन? जा पाएँ इसके लिए हमें।",
+      "hi_start": 0.0,
+      "hi_end": 13.69,
+      "en_text": "A train from the scheduled time should be booked for us so that we can go to Delhi Delhi station from Udaipura.",
+      "en_alt": [
+        "From the scheduled time, a train should be booked for us so that we can go from Udaipura to Delhi Delhi station.",
+        "As per the scheduled time, a train should be booked for us so that we can go to Delhi Delhi station from Udaipura."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "कोई",
+      "start": 0.0,
+      "end": 0.12
+    },
+    {
+      "w": "गाड़ी",
+      "start": 1.3,
+      "end": 1.58
+    },
+    {
+      "w": "हमें",
+      "start": 1.68,
+      "end": 1.9
+    },
+    {
+      "w": "निर्धारित",
+      "start": 2.84,
+      "end": 3.48
+    },
+    {
+      "w": "समय",
+      "start": 3.52,
+      "end": 3.82
+    },
+    {
+      "w": "से",
+      "start": 3.92,
+      "end": 4.1
+    },
+    {
+      "w": "बुक",
+      "start": 4.83,
+      "end": 5.05
+    },
+    {
+      "w": "कर",
+      "start": 5.07,
+      "end": 5.19
+    },
+    {
+      "w": "दिया",
+      "start": 5.31,
+      "end": 5.47
+    },
+    {
+      "w": "जाए",
+      "start": 5.57,
+      "end": 5.77
+    },
+    {
+      "w": "जिससे",
+      "start": 5.81,
+      "end": 6.11
+    },
+    {
+      "w": "हम",
+      "start": 6.23,
+      "end": 7.07
+    },
+    {
+      "w": "उदयपुरा",
+      "start": 7.19,
+      "end": 7.63
+    },
+    {
+      "w": "से",
+      "start": 7.83,
+      "end": 7.93
+    },
+    {
+      "w": "दिल्ली",
+      "start": 9.13,
+      "end": 9.41
+    },
+    {
+      "w": "दिल्ली",
+      "start": 10.41,
+      "end": 10.67
+    },
+    {
+      "w": "स्टेशन",
+      "start": 10.73,
+      "end": 11.29
+    },
+    {
+      "w": "जा",
+      "start": 11.93,
+      "end": 12.11
+    },
+    {
+      "w": "पाएँ",
+      "start": 12.19,
+      "end": 12.45
+    },
+    {
+      "w": "इसके",
+      "start": 12.59,
+      "end": 12.87
+    },
+    {
+      "w": "लिए",
+      "start": 12.97,
+      "end": 13.13
+    },
+    {
+      "w": "हमें",
+      "start": 13.25,
+      "end": 13.69
+    }
+  ],
+  "translation_method": "llm"
+}

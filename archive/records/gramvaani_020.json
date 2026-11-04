@@ -1,0 +1,137 @@
+{
+  "audio": "outputs/preprocessed/gramvaani_020.wav",
+  "duration": 11.31,
+  "hi_punctuated": "इनसे। स्पष्टतः। मैं। बहुत। बेसब्री से इंतजार करता रहता हूँ कि, मैं। मैं कुछ भी कर सकती हूँ एपिसोड, सुनूँगा बिहार मोबाइल वाले।",
+  "sentences": [
+    {
+      "hi_text": "इनसे स्पष्टतः मैं बहुत बेसब्री से इंतजार करता रहता हूँ कि मैं मैं कुछ भी कर सकती हूँ एपिसोड सुनूँगा बिहार मोबाइल वाले",
+      "hi_text_whisper": "इनसे स्पष्ट सा मैं बहुत बेसब्री से इंतेज़ार करता रहता हूँ की मैं मैं कुछ भी कर सकती हूँ ये अपिसोड सुनना बिहार मोबाइल वाणी",
+      "hi_punctuated": "इनसे। स्पष्टतः। मैं। बहुत। बेसब्री से इंतजार करता रहता हूँ कि, मैं। मैं कुछ भी कर सकती हूँ एपिसोड, सुनूँगा बिहार मोबाइल वाले।",
+      "hi_start": 0.0,
+      "hi_end": 11.31,
+      "en_text": "Obviously, I keep waiting very eagerly to listen to any episode of Bihar Mobile Waale.",
+      "en_alt": [
+        "Evidently, I keep waiting with great eagerness that I will listen to an episode of Bihar Mobile Waale.",
+        "Clearly, I wait very impatiently so that I can hear some episode of Bihar Mobile Waale."
+      ]
+    }
+  ],
+  "hi_words": [
+    {
+      "w": "इनसे",
+      "start": 0.0,
+      "end": 0.8
+    },
+    {
+      "w": "स्पष्टतः",
+      "start": 1.42,
+      "end": 2.18
+    },
+    {
+      "w": "मैं",
+      "start": 2.66,
+      "end": 2.84
+    },
+    {
+      "w": "बहुत",
+      "start": 3.74,
+      "end": 4.14
+    },
+    {
+      "w": "बेसब्री",
+      "start": 4.96,
+      "end": 5.41
+    },
+    {
+      "w": "से",
+      "start": 5.45,
+      "end": 5.51
+    },
+    {
+      "w": "इंतजार",
+      "start": 5.55,
+      "end": 5.91
+    },
+    {
+      "w": "करता",
+      "start": 5.93,
+      "end": 6.17
+    },
+    {
+      "w": "रहता",
+      "start": 6.23,
+      "end": 6.47
+    },
+    {
+      "w": "हूँ",
+      "start": 6.49,
+      "end": 6.59
+    },
+    {
+      "w": "कि",
+      "start": 6.67,
+      "end": 7.17
+    },
+    {
+      "w": "मैं",
+      "start": 7.25,
+      "end": 7.39
+    },
+    {
+      "w": "मैं",
+      "start": 8.07,
+      "end": 8.19
+    },
+    {
+      "w": "कुछ",
+      "start": 8.25,
+      "end": 8.41
+    },
+    {
+      "w": "भी",
+      "start": 8.45,
+      "end": 8.53
+    },
+    {
+      "w": "कर",
+      "start": 8.57,
+      "end": 8.67
+    },
+    {
+      "w": "सकती",
+      "start": 8.73,
+      "end": 9.01
+    },
+    {
+      "w": "हूँ",
+      "start": 9.07,
+      "end": 9.15
+    },
+    {
+      "w": "एपिसोड",
+      "start": 9.23,
+      "end": 9.97
+    },
+    {
+      "w": "सुनूँगा",
+      "start": 10.19,
+      "end": 10.55
+    },
+    {
+      "w": "बिहार",
+      "start": 10.63,
+      "end": 10.87
+    },
+    {
+      "w": "मोबाइल",
+      "start": 10.95,
+      "end": 11.13
+    },
+    {
+      "w": "वाले",
+      "start": 11.21,
+      "end": 11.31
+    }
+  ],
+  "translation_method": "llm"
+}
