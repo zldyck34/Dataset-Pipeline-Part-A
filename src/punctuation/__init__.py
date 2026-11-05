@@ -1,6 +1,6 @@
 from __future__ import annotations
 
 from src.punctuation.base import PunctuationModel
-from src.punctuation.prosody import ProsodyPunctuation
+from src.punctuation.cadence import CadencePunctuation
 
-__all__ = ["PunctuationModel", "ProsodyPunctuation"]
+__all__ = ["PunctuationModel", "CadencePunctuation"]

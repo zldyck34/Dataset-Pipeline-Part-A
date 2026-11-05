@@ -78,7 +78,7 @@ def main() -> None:
         asr_params=asr_params,
         aligner_name=aligner_cfg.get("name", "vakyansh"),
         aligner_params=aligner_cfg.get("params", {}),
-        punct_name=punct_cfg.get("name", "prosody_punct"),
+        punct_name=punct_cfg.get("name", "cadence"),
         punct_params=punct_cfg.get("params", {}),
         t2t_name=t2t_name,
         t2t_params=t2t_params,

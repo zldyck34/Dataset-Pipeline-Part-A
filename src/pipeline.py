@@ -48,7 +48,7 @@ def run(
     asr_params: dict,
     aligner_name: str,
     aligner_params: dict,
-    punct_name: str = "prosody_punct",
+    punct_name: str = "cadence",
     punct_params: dict | None = None,
     t2t_name: str | None = None,
     t2t_params: dict | None = None,
