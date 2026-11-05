@@ -126,13 +126,11 @@ def run(
         tmp_path.replace(target_path)
 
     for idx, clip in enumerate(clips, 1):
-        # Periodic memory defragmentation every 50 clips
         if idx % 50 == 0:
             gc.collect()
             if torch.cuda.is_available():
                 torch.cuda.empty_cache()
 
-        # Periodic throughput & ETA status logging
         now = time.monotonic()
         if now - last_log_time >= 30.0 or (idx % 25 == 0 and idx > 1):
             elapsed = now - start_time
@@ -180,7 +178,7 @@ def run(
                 updated = False
 
                 if needs_punct:
-                    log.info("[%d/%d] Adding punctuation to existing %s", idx, total_clips, clip.name)
+                    log.info("[%d/%d] Adding Cadence punctuation to existing %s", idx, total_clips, clip.name)
                     if existing_result.sentences and existing_result.hi_words:
                         words = [WordSpan(word=w.w, start=w.start, end=w.end) for w in existing_result.hi_words]
                         alignment = Alignment(
@@ -190,6 +188,7 @@ def run(
                         )
                         transcript = Transcript(text=existing_result.sentences[0].hi_text)
                         punctuated_text = punct_model.punctuate(wav_path, transcript, alignment)
+
                         existing_result.hi_punctuated = punctuated_text
                         for s in existing_result.sentences:
                             s.hi_punctuated = punctuated_text

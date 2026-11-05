@@ -20,7 +20,7 @@ def _load_config(path: Path) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(
         prog="bill-cipher",
-        description="Hindi audio pipeline: preprocess -> ASR -> align -> punctuate -> T2T translation -> JSON",
+        description="Hindi audio pipeline: preprocess -> ASR -> align -> punctuate (Cadence) -> T2T translation -> JSON",
     )
     parser.add_argument("input_dir", type=Path, help="Directory of audio clips")
     parser.add_argument("output_dir", type=Path, help="Directory for JSON outputs")
@@ -31,6 +31,10 @@ def main() -> None:
     parser.add_argument(
         "--asr", type=str, default=None,
         help="Override ASR model to use ('indic_transcribe' or 'whisper_vaani')",
+    )
+    parser.add_argument(
+        "--cadence-model", type=str, default=None,
+        help="Cadence model variant or weights path ('Cadence' or 'Cadence-Fast')",
     )
     parser.add_argument("--with-t2t", action="store_true", help="Enable T2T English translation stage")
     parser.add_argument("--overwrite", "--force", action="store_true", help="Force re-processing of clips even if output JSON exists")
@@ -62,7 +66,7 @@ def main() -> None:
 
     t2t_name = None
     t2t_params = {}
-    if args.with_t2t or "name" in t2t_cfg:
+    if args.with_t2t or t2t_cfg.get("enabled", False) or "name" in t2t_cfg:
         t2t_name = t2t_cfg.get("name", "indictrans_llm")
         t2t_params = t2t_cfg.get("params", {})
 
@@ -71,6 +75,11 @@ def main() -> None:
     if args.asr == "whisper_vaani" and not asr_params:
         asr_params = {"model_id": "models/whisper-large-v3-vaani-hindi", "lang": "hi", "temperature": 0.0}
 
+    punct_name = punct_cfg.get("name", "cadence")
+    punct_params = punct_cfg.get("params", {})
+    if args.cadence_model:
+        punct_params["model"] = args.cadence_model
+
     run(
         input_dir=args.input_dir,
         output_dir=args.output_dir,
@@ -78,8 +87,8 @@ def main() -> None:
         asr_params=asr_params,
         aligner_name=aligner_cfg.get("name", "vakyansh"),
         aligner_params=aligner_cfg.get("params", {}),
-        punct_name=punct_cfg.get("name", "cadence"),
-        punct_params=punct_cfg.get("params", {}),
+        punct_name=punct_name,
+        punct_params=punct_params,
         t2t_name=t2t_name,
         t2t_params=t2t_params,
         overwrite=args.overwrite,

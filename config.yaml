@@ -17,6 +17,7 @@ punctuation:
     d_type: "bfloat16"
 
 t2t:
+  enabled: false
   name: indictrans_llm
   params:
     model_name: "ai4bharat/indictrans2-indic-en-1B"

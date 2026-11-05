@@ -60,4 +60,7 @@ def test_no_extra_fields() -> None:
         hi_punctuated="परीक्षण।",
     )
     keys = set(json.loads(result.model_dump_json()).keys())
-    assert keys == {"audio", "duration", "sentences", "hi_words", "hi_punctuated", "translation_method"}
+    expected = {
+        "audio", "duration", "sentences", "hi_words", "hi_punctuated", "translation_method",
+    }
+    assert keys == expected
