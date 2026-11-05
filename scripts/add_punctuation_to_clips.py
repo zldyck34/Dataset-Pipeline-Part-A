@@ -9,7 +9,7 @@ from pathlib import Path
 if sys.stdout and hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-from src.punctuation.prosody import ProsodyPunctuation
+from src.punctuation.cadence import CadencePunctuation
 from src.schema import Alignment, Transcript, WordSpan
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -29,9 +29,9 @@ def main() -> None:
         json_files = [outputs_dir / f"{stem}.json" for stem in json_stems if (outputs_dir / f"{stem}.json").exists()]
 
     total = len(json_files)
-    log.info("Applying ProsodyPunctuation to %d clips...", total)
+    log.info("Applying CadencePunctuation to %d clips...", total)
 
-    punct_model = ProsodyPunctuation()
+    punct_model = CadencePunctuation()
     updated_count = 0
 
     for idx, jpath in enumerate(json_files, 1):

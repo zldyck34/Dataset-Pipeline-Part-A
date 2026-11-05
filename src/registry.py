@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Type
+from typing import Callable, Type
 
 from src.aligner.base import AlignerModel
 from src.aligner.vakyansh import VakyanshAligner
@@ -8,7 +8,6 @@ from src.asr.base import ASRModel
 from src.asr.indic_transcribe import IndicTranscribeASR
 from src.punctuation.base import PunctuationModel
 from src.punctuation.cadence import CadencePunctuation
-from src.punctuation.prosody import ProsodyPunctuation
 from src.t2t.base import T2TModel
 from src.t2t.pipeline import T2TPipeline
 
@@ -27,9 +26,9 @@ _ALIGNER_REGISTRY: dict[str, Type[AlignerModel]] = {
     "vakyansh": VakyanshAligner,
 }
 
-_PUNCTUATION_REGISTRY: dict[str, Type[PunctuationModel]] = {
-    "prosody_punct": ProsodyPunctuation,
+_PUNCTUATION_REGISTRY: dict[str, Callable[..., PunctuationModel]] = {
     "cadence": CadencePunctuation,
+    "cadence_fast": lambda **kw: CadencePunctuation(model="Cadence-Fast", **kw),
 }
 
 _T2T_REGISTRY: dict[str, Type[T2TModel]] = {
@@ -52,7 +51,7 @@ def get_aligner(name: str, **kwargs: object) -> AlignerModel:
     return cls(**kwargs)  # type: ignore[arg-type]
 
 
-def get_punctuation(name: str = "prosody_punct", **kwargs: object) -> PunctuationModel:
+def get_punctuation(name: str = "cadence", **kwargs: object) -> PunctuationModel:
     cls = _PUNCTUATION_REGISTRY.get(name)
     if cls is None:
         raise KeyError(f"Unknown punctuation model: {name!r}. Available: {list(_PUNCTUATION_REGISTRY)}")

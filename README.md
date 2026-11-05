@@ -1,8 +1,8 @@
 # Bill Cipher 👁️
 
-Production-grade Hindi audio transcription, forced word alignment, prosody-driven punctuation, and simultaneous Text-to-Text (T2T) translation pipeline.
+Production-grade Hindi audio transcription, forced word alignment, neural punctuation, and simultaneous Text-to-Text (T2T) translation pipeline.
 
-Takes raw audio or video files in any common format (`.wav`, `.mp3`, `.flac`, `.m4a`, `.mp4`, `.mpeg`, etc.), converts them to 24 kHz Mono 16-bit PCM, runs state-of-the-art Hindi Automatic Speech Recognition (ASR), computes CTC forced word alignments on GPU, applies acoustic-prosody-based punctuation restoration, and optionally enriches the output with monotonic English translations via IndicTrans2, word-level cross-lingual alignment, LLM candidate generation, and Tau ranking.
+Takes raw audio or video files in any common format (`.wav`, `.mp3`, `.flac`, `.m4a`, `.mp4`, `.mpeg`, etc.), converts them to 24 kHz Mono 16-bit PCM, runs state-of-the-art Hindi Automatic Speech Recognition (ASR), computes CTC forced word alignments on GPU, restores accurate punctuation via Cadence (`ai4bharat/Cadence`), and optionally enriches the output with monotonic English translations via IndicTrans2, word-level cross-lingual alignment, LLM candidate generation, and Tau ranking.
 
 ---
 
@@ -33,8 +33,8 @@ Raw Audio / Video (WAV, MP3, MP4, MPEG, etc.)
                        │
                        ▼
 ┌──────────────────────────────────────────────┐
-│  Prosody Punctuation (ProsodyPunctuation)     │
-│  Pause / pitch / lengthening analysis        │
+│  Cadence Punctuation (ai4bharat/Cadence)     │
+│  Gemma 3 neural punctuation restoration      │
 │  Outputs hi_punctuated transcript            │
 └──────────────────────┬───────────────────────┘
                        │
@@ -61,7 +61,9 @@ Raw Audio / Video (WAV, MP3, MP4, MPEG, etc.)
 
 ### Core Dependencies
 - `torch` & `torchaudio` (CUDA-enabled)
-- `transformers` & `sentencepiece`
+- `transformers>=4.51.3`
+- `cadence-punctuation` (`ai4bharat/Cadence`)
+- `sentencepiece`
 - `soundfile`
 - `av` (PyAV)
 - `huggingface-hub`
@@ -88,10 +90,11 @@ uv sync
 
 ## Model Weights (Offline Setup)
 
-To avoid downloading model checkpoints repeatedly from Hugging Face during execution, model weights and architectures are stored locally in the `models/` directory:
+To avoid downloading model checkpoints repeatedly from Hugging Face during execution, model weights and architectures can be stored locally in the `models/` directory:
 
 - `models/indic-transcribe-core/` (Hindi ASR model)
 - `models/vakyansh-wav2vec2-hindi-him-4200/` (Hindi CTC Forced Aligner)
+- `models/Cadence/` (Cadence Neural Punctuation model)
 
 To download or populate the weights into `models/`:
 ```bash
@@ -117,8 +120,11 @@ uv run bill-cipher data outputs --with-t2t
 
 Options:
 - `--config <path>`: Path to custom configuration file (default: `config.yaml`).
+- `--cadence-model <name/path>`: Model variant or weights path (`Cadence` or `Cadence-Fast`).
 - `--with-t2t`: Enable Text-to-Text simultaneous translation to English.
 - `--overwrite`, `--force`: Force re-processing of clips from scratch (by default, existing output files are automatically enriched with missing metadata such as `hi_punctuated` without re-running heavy ASR).
+- `--num-shards <N>`: Total number of worker shards across parallel workers/GPUs (default: 1).
+- `--shard-id <K>`: 0-based shard index for this worker (0 to N-1).
 - `--verbose`: Enable debug logging.
 
 #### Reproducibility & Offline Rebuild:
@@ -189,65 +195,57 @@ For each input clip `<stem>.<ext>`, the pipeline writes `<output_dir>/<stem>.jso
 
 ---
 
-## Punctuation Module
+## Cadence Punctuation Module
 
-Bill Cipher includes an offline, acoustic-prosody-based punctuation engine (`ProsodyPunctuation`) that runs **after forced alignment** and requires **no external API calls** or heavy model weights — it operates on word alignment timestamps and raw audio pitch contours.
+Bill Cipher integrates **Cadence** (`cadence-punctuation` / `ai4bharat/Cadence`), a state-of-the-art bidirectional Gemma 3 token-classification neural model specifically fine-tuned for Indic and English punctuation restoration and capitalization.
 
-### How It Works
+### Features
+- **Accurate Sentence & Clause Boundaries:** Accurately restores full stops (`।` in Devanagari, `.` in Latin), commas (`,`), and question marks (`?`).
+- **Single & Batch Processing:** Supports both single-sentence punctuation and high-throughput batched inference (`batch_size=8`).
+- **Zero Audio Dependency:** Operates directly on verbatim ASR text, eliminating acoustic pause/pitch heuristics.
+- **Offline & Local Weights Support:** Automatically detects weights in `models/Cadence` or downloads directly from Hugging Face (`ai4bharat/Cadence` or `ai4bharat/Cadence-Fast`).
 
-| Signal | Detection Method | Output |
-|---|---|---|
-| Inter-word pause ≥ 0.45 s | `WordSpan.end` gap | Full stop / purna viram `।` |
-| Inter-word pause 0.18–0.45 s | `WordSpan.end` gap | Comma `,` |
-| Terminal F0 rise ≥ 6 % | `torchaudio.functional.detect_pitch_frequency` | Question mark `?` |
-| Lexical question word | `क्या`, `कब`, `क्यों`, `कैसे`, … | Question mark `?` |
-| Pre-boundary lengthening + pitch reset | Duration ratio + F0 jump | Vocative comma `राम,` |
-| Coordinate compound guard | `_is_tight_compound` (`माता पिता`, `भाई बहन`) | No spurious comma |
-| Reduplication & echo-word guard | `_is_reduplication` (`धीरे धीरे`, `चाय वाय`) | No comma between repeats |
-| Postposition attachment guard | `_is_postposition` (`ने`, `को`, `से`, `में`, `पर`) | No comma before case marker |
-| Sentence-final tag questions | `_is_tag_question` (`ना`, `हैना`, `right?`) | Comma before tag + terminal `?` |
-| Code-mixed Hinglish | Last-word script detection | Latin → `.` / Devanagari → `।` |
-| Negation scope | Pause position relative to `मत`/`नहीं` | `रुको, मत जाओ` vs `रुको मत, जाओ` |
+### Python Usage
 
-### Key Edge Cases Handled
+```python
+from src.punctuation.cadence import CadencePunctuation
 
-1. **Negation Scope Ambiguity**: `रुको, मत जाओ` ≠ `रुको मत, जाओ` — relative silence gap before vs. after negation particle determines syntactic scope.
-2. **Vocative vs. Coordinate Compound**: `राम, श्याम को बुलाओ` (pause + pre-boundary lengthening) vs `राम श्याम को बुलाओ` (tight compound, no comma).
-3. **Reduplication & Echo-Words**: Protects repeated words (`धीरे धीरे`, `बार बार`, `चलते चलते`) and echo pairs (`चाय वाय`, `पानी वानी`) from spurious split commas.
-4. **Postposition Attachment**: Case markers (`ने`, `को`, `से`, `में`, `पर`, `तक`, `लिए`) never have a comma placed directly before them (`राम ने`, never `राम, ने`).
-5. **Sentence-Final Tag Questions**: Conversational confirmations (`तुम चलोगे ना` → `तुम चलोगे, ना?`).
-6. **In-situ Question Intonation**: Rising F0 glide at sentence terminal produces `?` even in the absence of interrogative WH-words.
-7. **Discourse Markers**: Sentence-initial fillers (`हाँ`, `सुनो`, `देखो`, `अच्छा`) followed by a pause receive a comma delimiter.
-8. **Subordinate / Conjunction Boundaries**: `क्योंकि`, `लेकिन`, `इसलिए` receive commas at clause boundaries.
-9. **Code-Mixed Hinglish**: Sentence terminator automatically adapts to the script of the final word (`.` for Latin, `।` for Devanagari).
-10. **Collision Sanitization**: Post-processing normalizes duplicate or conflicting delimiters (e.g., `,।` → `।`, `,.` → `.`, `,?` → `?`).
+# Initialize model (auto-detects CUDA / CPU and local models/Cadence)
+model = CadencePunctuation(model="Cadence")
 
-### Translation Accuracy Synergy
+# 1. Punctuate single text
+text = "hello world how are you today"
+result = model.punctuate(text=text)
+print(result)  # "Hello world, how are you today?"
 
-The punctuated transcript `hi_punctuated` is directly fed into the Text-to-Text (T2T) translation pipeline (`IndicTrans2` / `LLM`). This guarantees that clause boundaries, vocatives, and negation scopes are preserved during translation:
-
-- `रुको, मत जाओ` → *"Wait, do not go."*
-- `रुको मत, जाओ` → *"Do not wait, go."*
+# 2. Punctuate multiple texts in batch
+texts = [
+    "hello world how are you",
+    "this is another test sentence",
+    "यह एक हिंदी वाक्य है"  # Hindi example
+]
+results = model.punctuate_batch(texts, batch_size=8)
+for orig, punct in zip(texts, results):
+    print(f"{orig} -> {punct}")
+```
 
 ### Configuration (`config.yaml`)
 
 ```yaml
 punctuation:
-  name: prosody_punct          # registry key → ProsodyPunctuation
+  name: cadence               # registry key → CadencePunctuation
   params:
-    pause_comma_threshold: 0.18      # seconds — gap → comma
-    pause_sentence_threshold: 0.45   # seconds — gap → full stop
-    pitch_rise_threshold: 0.06       # relative F0 rise ratio → ?
-    lengthening_ratio_threshold: 1.35  # duration ratio → lengthening signal
+    model: "Cadence"          # "Cadence" or "Cadence-Fast"
+    model_path: null          # Optional path to local weights (or null to auto-detect/download)
+    d_type: "bfloat16"        # "bfloat16" (CUDA) or "float32" (CPU)
 ```
 
 ### Demo Script
 
-Run the standalone punctuation demo on sample audio:
+Run the standalone Cadence demonstration:
 
 ```bash
 uv run python scripts/test_punct_pipeline.py
-# Generates test_audio/test_en.wav and writes result to test_output/test_en.json
 ```
 
 ---
@@ -292,7 +290,7 @@ Every 25 clips (or 30 seconds), the pipeline outputs live progress metrics:
 Run the full test suite with `pytest`:
 
 ```bash
-uv run pytest
+uv run python -m pytest
 ```
 
 ---

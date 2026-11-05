@@ -10,14 +10,11 @@ aligner:
     model_id: "models/vakyansh-wav2vec2-hindi-him-4200"
 
 punctuation:
-  name: prosody_punct
-  with_cadence: true
-  cadence_model: "ai4bharat/Cadence"
+  name: cadence
   params:
-    pause_comma_threshold: 0.40
-    pause_sentence_threshold: 0.65
-    pitch_reset_threshold: 0.15
-    lengthening_ratio_threshold: 1.35
+    model: "Cadence"
+    model_path: null
+    d_type: "bfloat16"
 
 t2t:
   enabled: false

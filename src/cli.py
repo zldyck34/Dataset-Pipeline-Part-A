@@ -20,7 +20,7 @@ def _load_config(path: Path) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(
         prog="bill-cipher",
-        description="Hindi audio pipeline: preprocess -> ASR -> align -> punctuate -> T2T translation -> JSON",
+        description="Hindi audio pipeline: preprocess -> ASR -> align -> punctuate (Cadence) -> T2T translation -> JSON",
     )
     parser.add_argument("input_dir", type=Path, help="Directory of audio clips")
     parser.add_argument("output_dir", type=Path, help="Directory for JSON outputs")
@@ -32,8 +32,10 @@ def main() -> None:
         "--asr", type=str, default=None,
         help="Override ASR model to use ('indic_transcribe' or 'whisper_vaani')",
     )
-    parser.add_argument("--with-cadence", action="store_true", help="Also evaluate and output AI4Bharat Cadence punctuation")
-    parser.add_argument("--cadence-model", type=str, default="ai4bharat/Cadence", help="Cadence HuggingFace model ID (default: ai4bharat/Cadence)")
+    parser.add_argument(
+        "--cadence-model", type=str, default=None,
+        help="Cadence model variant or weights path ('Cadence' or 'Cadence-Fast')",
+    )
     parser.add_argument("--with-t2t", action="store_true", help="Enable T2T English translation stage")
     parser.add_argument("--overwrite", "--force", action="store_true", help="Force re-processing of clips even if output JSON exists")
     parser.add_argument(
@@ -64,7 +66,7 @@ def main() -> None:
 
     t2t_name = None
     t2t_params = {}
-    if args.with_t2t or t2t_cfg.get("enabled", False):
+    if args.with_t2t or t2t_cfg.get("enabled", False) or "name" in t2t_cfg:
         t2t_name = t2t_cfg.get("name", "indictrans_llm")
         t2t_params = t2t_cfg.get("params", {})
 
@@ -73,8 +75,10 @@ def main() -> None:
     if args.asr == "whisper_vaani" and not asr_params:
         asr_params = {"model_id": "models/whisper-large-v3-vaani-hindi", "lang": "hi", "temperature": 0.0}
 
-    with_cadence = args.with_cadence or punct_cfg.get("with_cadence", False)
-    cadence_model_name = args.cadence_model or punct_cfg.get("cadence_model", "ai4bharat/Cadence")
+    punct_name = punct_cfg.get("name", "cadence")
+    punct_params = punct_cfg.get("params", {})
+    if args.cadence_model:
+        punct_params["model"] = args.cadence_model
 
     run(
         input_dir=args.input_dir,
@@ -83,12 +87,10 @@ def main() -> None:
         asr_params=asr_params,
         aligner_name=aligner_cfg.get("name", "vakyansh"),
         aligner_params=aligner_cfg.get("params", {}),
-        punct_name=punct_cfg.get("name", "prosody_punct"),
-        punct_params=punct_cfg.get("params", {}),
+        punct_name=punct_name,
+        punct_params=punct_params,
         t2t_name=t2t_name,
         t2t_params=t2t_params,
-        with_cadence=with_cadence,
-        cadence_model_name=cadence_model_name,
         overwrite=args.overwrite,
         shard_id=args.shard_id,
         num_shards=args.num_shards,
