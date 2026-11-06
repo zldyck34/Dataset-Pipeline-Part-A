@@ -47,6 +47,35 @@ class IndicTranslator:
         if self._model is not None:
             return
 
+        # Ensure compatibility with transformers on custom IndicTrans dynamic modules
+        import sys
+        import types
+
+        if "transformers.onnx" not in sys.modules:
+            dummy_onnx = types.ModuleType("transformers.onnx")
+            dummy_onnx.__path__ = []
+            dummy_onnx.OnnxConfig = object
+            dummy_onnx.OnnxSeq2SeqConfigWithPast = object
+            sys.modules["transformers.onnx"] = dummy_onnx
+            dummy_utils = types.ModuleType("transformers.onnx.utils")
+            dummy_utils.compute_effective_axis_dimension = lambda *a, **k: None
+            sys.modules["transformers.onnx.utils"] = dummy_utils
+            dummy_onnx.utils = dummy_utils
+
+        try:
+            import transformers.tokenization_utils_base as tub
+
+            old_setattr = tub.PreTrainedTokenizerBase.__setattr__
+
+            def safe_setattr(self_tok: Any, key: str, value: Any) -> Any:
+                if not hasattr(self_tok, "_special_tokens_map"):
+                    object.__setattr__(self_tok, "_special_tokens_map", {})
+                return old_setattr(self_tok, key, value)
+
+            tub.PreTrainedTokenizerBase.__setattr__ = safe_setattr
+        except Exception:
+            pass
+
         log.info("Loading IndicTrans2 (%s) on %s...", self.model_name, self.device)
         hf_token = os.getenv("HF_TOKEN")
 
@@ -61,6 +90,13 @@ class IndicTranslator:
             token=hf_token,
         ).to(self.device)
         self._model.eval()
+
+        # Fix transformers 5+ zeroed sinusoidal buffers
+        for submod in [self._model.model.encoder, self._model.model.decoder]:
+            if hasattr(submod, "embed_positions") and hasattr(submod.embed_positions, "make_weights"):
+                ep = submod.embed_positions
+                ep.make_weights(ep.weights.shape[0], ep.embedding_dim, ep.padding_idx)
+                ep.weights = ep.weights.to(dtype=dtype, device=self.device)
 
         self._processor = IndicProcessor(inference=True)
         log.info("IndicTrans2 loaded successfully.")
@@ -81,6 +117,9 @@ class IndicTranslator:
             sentences, src_lang=self.src_lang, tgt_lang=self.tgt_lang
         )
 
+        if hasattr(self._tokenizer, "_switch_to_input_mode"):
+            self._tokenizer._switch_to_input_mode()
+
         inputs = self._tokenizer(
             batch,
             truncation=True,
@@ -92,7 +131,7 @@ class IndicTranslator:
         with torch.no_grad():
             generated_tokens = self._model.generate(
                 **inputs,
-                use_cache=True,
+                use_cache=False,
                 min_length=0,
                 max_length=256,
                 num_beams=5,
@@ -102,10 +141,17 @@ class IndicTranslator:
         if inputs["input_ids"].shape[1] >= 256 or generated_tokens.shape[1] >= 256:
             log.warning("Possible truncation in: %s...", hi_text[:60])
 
+        if hasattr(self._tokenizer, "_switch_to_target_mode"):
+            self._tokenizer._switch_to_target_mode()
+
         decoded = self._tokenizer.batch_decode(
             generated_tokens,
             skip_special_tokens=True,
             clean_up_tokenization_spaces=True,
         )
+
+        if hasattr(self._tokenizer, "_switch_to_input_mode"):
+            self._tokenizer._switch_to_input_mode()
+
         translations = self._processor.postprocess_batch(decoded, lang=self.tgt_lang)
         return " ".join(translations).strip()
