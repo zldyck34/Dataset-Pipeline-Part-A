@@ -48,7 +48,6 @@ class WordOut(BaseModel):
 class ClipResult(BaseModel):
     audio: str
     duration: float
-    hi_punctuated: str | None = None
     sentences: list[SentenceOut]
     hi_words: list[WordOut]
     translation_method: Optional[str] = "llm"

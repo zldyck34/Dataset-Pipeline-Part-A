@@ -193,7 +193,7 @@ def run_staged(
         if json_out.exists():
             try:
                 res = ClipResult.model_validate_json(json_out.read_text(encoding="utf-8"))
-                if res.hi_punctuated is None or any(s.hi_punctuated is None for s in res.sentences) or overwrite:
+                if any(s.hi_punctuated is None for s in res.sentences) or overwrite:
                     phase2_queue.append((json_out, res))
             except Exception as e:
                 log.warning("Could not read %s for Phase 2: %s", json_out.name, e)
@@ -224,7 +224,6 @@ def run_staged(
                     transcript = Transcript(text=res.sentences[0].hi_text)
                     punctuated_text = punct_model.punctuate(None, transcript, alignment)
 
-                    res.hi_punctuated = punctuated_text
                     for s in res.sentences:
                         s.hi_punctuated = punctuated_text
 
@@ -441,10 +440,7 @@ def run(
                     existing_result = None
 
             if existing_result is not None and not overwrite:
-                needs_punct = (
-                    existing_result.hi_punctuated is None
-                    or any(s.hi_punctuated is None for s in existing_result.sentences)
-                )
+                needs_punct = any(s.hi_punctuated is None for s in existing_result.sentences)
                 already_translated = (
                     bool(existing_result.sentences)
                     and all(s.en_text is not None for s in existing_result.sentences)
@@ -475,7 +471,6 @@ def run(
                         transcript = Transcript(text=existing_result.sentences[0].hi_text)
                         punctuated_text = punct_model.punctuate(None, transcript, alignment)
 
-                        existing_result.hi_punctuated = punctuated_text
                         for s in existing_result.sentences:
                             s.hi_punctuated = punctuated_text
                         updated = True
@@ -534,7 +529,6 @@ def run(
             result = ClipResult(
                 audio=relative_audio,
                 duration=duration,
-                hi_punctuated=punctuated_text,
                 sentences=[
                     SentenceOut(
                         hi_text=transcript.text,

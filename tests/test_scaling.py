@@ -150,7 +150,6 @@ def test_skip_logic_avoids_audio_preprocessing_on_enrichment(tmp_path: Path):
     existing_data = ClipResult(
         audio="clip_exist.wav",
         duration=2.0,
-        hi_punctuated=None,
         sentences=[
             SentenceOut(
                 hi_text="परीक्षण वाक्य",
@@ -184,7 +183,7 @@ def test_skip_logic_avoids_audio_preprocessing_on_enrichment(tmp_path: Path):
     # preprocess must NOT be called on enrichment
     assert preprocess_mock.call_count == 0
     updated_res = ClipResult.model_validate_json((out_dir / "clip_exist.json").read_text(encoding="utf-8"))
-    assert updated_res.hi_punctuated == "परीक्षण वाक्य।"
+    assert updated_res.sentences[0].hi_punctuated == "परीक्षण वाक्य।"
 
 
 def test_empty_speech_silent_clip_handled_and_skipped(tmp_path: Path):
@@ -326,7 +325,7 @@ def test_staged_execution_phases(tmp_path: Path):
     assert out_file.exists()
     clip_res = ClipResult.model_validate_json(out_file.read_text(encoding="utf-8"))
     assert clip_res.sentences[0].hi_text == "यह एक परीक्षण है"
-    assert clip_res.hi_punctuated == "यह एक परीक्षण है।"
+    assert clip_res.sentences[0].hi_punctuated == "यह एक परीक्षण है।"
     assert len(clip_res.sentences) == 1
     assert clip_res.sentences[0].en_text == "This is a test."
     assert clip_res.sentences[0].en_alt == ["It is a test."]
