@@ -121,12 +121,27 @@ def run(
 
     def atomic_write_json(target_path: Path, model_obj: ClipResult) -> None:
         target_path.parent.mkdir(parents=True, exist_ok=True)
-        tmp_path = target_path.with_name(f"{target_path.name}.tmp_{os.getpid()}")
-        tmp_path.write_text(model_obj.model_dump_json(indent=2), encoding="utf-8")
-        tmp_path.replace(target_path)
+        tmp_path = target_path.with_name(f"{target_path.name}.tmp_{os.getpid()}_{time.time_ns()}")
+        try:
+            tmp_path.write_text(model_obj.model_dump_json(indent=2), encoding="utf-8")
+            max_retries = 3
+            for attempt in range(max_retries):
+                try:
+                    tmp_path.replace(target_path)
+                    break
+                except PermissionError:
+                    if attempt == max_retries - 1:
+                        raise
+                    time.sleep(0.05 * (2 ** attempt))
+        finally:
+            if tmp_path.exists():
+                try:
+                    tmp_path.unlink()
+                except OSError:
+                    pass
 
     for idx, clip in enumerate(clips, 1):
-        if idx % 50 == 0:
+        if idx % 15 == 0:
             gc.collect()
             if torch.cuda.is_available():
                 torch.cuda.empty_cache()
@@ -138,7 +153,7 @@ def run(
             eta = (total_clips - idx) / rate if rate > 0 else 0.0
             log.info(
                 "[Shard %d/%d] Progress: %d/%d (%.1f%%) | Rate: %.2f clips/s | Elapsed: %s | ETA: %s | Skipped: %d | Failed: %d",
-                shard_id, num_shards, idx, total_clips, (idx / total_clips) * 100,
+                shard_id, num_shards, idx, total_clips, (idx / total_clips * 100) if total_clips > 0 else 100.0,
                 rate, _format_duration(elapsed), _format_duration(eta),
                 skipped_count, failed_count,
             )
@@ -174,33 +189,33 @@ def run(
                         log.info("[%d/%d] Skipping %s (output exists and up-to-date)", idx, total_clips, clip.name)
                     continue
 
-                wav_path = preprocess(clip, preproc_dir / f"{clip.stem}.wav")
                 updated = False
 
                 if needs_punct:
                     log.info("[%d/%d] Adding Cadence punctuation to existing %s", idx, total_clips, clip.name)
-                    if existing_result.sentences and existing_result.hi_words:
-                        words = [WordSpan(word=w.w, start=w.start, end=w.end) for w in existing_result.hi_words]
-                        alignment = Alignment(
-                            start=existing_result.sentences[0].hi_start,
-                            end=existing_result.sentences[0].hi_end,
-                            words=words,
-                        )
+                    if existing_result.sentences:
+                        if existing_result.hi_words:
+                            words = [WordSpan(word=w.w, start=w.start, end=w.end) for w in existing_result.hi_words]
+                            alignment = Alignment(
+                                start=existing_result.sentences[0].hi_start,
+                                end=existing_result.sentences[0].hi_end,
+                                words=words,
+                            )
+                        else:
+                            alignment = Alignment(start=0.0, end=existing_result.duration, words=[])
                         transcript = Transcript(text=existing_result.sentences[0].hi_text)
-                        punctuated_text = punct_model.punctuate(wav_path, transcript, alignment)
+                        punctuated_text = punct_model.punctuate(None, transcript, alignment)
 
                         existing_result.hi_punctuated = punctuated_text
                         for s in existing_result.sentences:
                             s.hi_punctuated = punctuated_text
                         updated = True
-                    else:
-                        existing_result = None
 
                 if existing_result is not None and needs_t2t:
                     log.info("[%d/%d] Enriching existing transcript with T2T for %s", idx, total_clips, clip.name)
                     trans_method = "llm"
                     for s in existing_result.sentences:
-                        source_text = s.hi_text
+                        source_text = s.hi_punctuated or s.hi_text
                         t2t_res = t2t_model.translate(source_text)
                         s.en_text = t2t_res.en_text
                         s.en_alt = t2t_res.en_alt
@@ -232,7 +247,7 @@ def run(
 
             if t2t_model is not None:
                 log.info("Translating transcript with T2T pipeline...")
-                text_to_translate = transcript.text
+                text_to_translate = punctuated_text or transcript.text
                 t2t_res = t2t_model.translate(text_to_translate)
                 en_text = t2t_res.en_text
                 en_alt = t2t_res.en_alt
@@ -266,7 +281,7 @@ def run(
 
             atomic_write_json(json_out, result)
             processed_count += 1
-            log.info("Wrote %s with punctuated transcript: %s", json_out.name, punctuated_text)
+            log.debug("Wrote %s with punctuated transcript: %s", json_out.name, punctuated_text)
 
         except Exception as err:
             failed_count += 1

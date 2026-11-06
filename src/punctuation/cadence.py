@@ -70,31 +70,42 @@ class _DirectCadenceModel:
 
     def punctuate(self, texts: list[str], batch_size: int = 8) -> list[str]:
         results: list[str] = []
-        for text in texts:
-            if not text or not text.strip():
-                results.append("")
-                continue
+        if not texts:
+            return results
 
-            inputs = self.tokenizer(text, return_tensors="pt").to(self.device)
-            with torch.no_grad():
-                outputs = self.model(**inputs)
-                preds = torch.argmax(outputs.logits, dim=-1)[0]
+        bs = max(1, batch_size)
+        for i in range(0, len(texts), bs):
+            chunk = texts[i : i + bs]
+            non_empty_indices = [idx for idx, t in enumerate(chunk) if t and t.strip()]
+            chunk_results = ["" for _ in chunk]
 
-            input_ids = inputs["input_ids"][0]
-            res_tokens: list[str] = []
-            all_tokens = self.tokenizer.convert_ids_to_tokens(input_ids.tolist())
+            if non_empty_indices:
+                sub_texts = [chunk[idx] for idx in non_empty_indices]
+                inputs = self.tokenizer(
+                    sub_texts, padding=True, truncation=True, return_tensors="pt"
+                ).to(self.device)
+                with torch.no_grad():
+                    outputs = self.model(**inputs)
+                    preds = torch.argmax(outputs.logits, dim=-1)
 
-            for i, tok_id in enumerate(input_ids.tolist()):
-                is_special = tok_id in self.tokenizer.all_special_ids
-                if not is_special:
-                    res_tokens.append(all_tokens[i])
-                p_id = preds[i].item()
-                p_char = self.id2label.get(p_id, "O")
-                if p_char != "O" and not is_special:
-                    res_tokens.append(p_char)
+                for sub_idx, orig_idx in enumerate(non_empty_indices):
+                    input_ids = inputs["input_ids"][sub_idx]
+                    pred_ids = preds[sub_idx]
+                    res_tokens: list[str] = []
+                    all_tokens = self.tokenizer.convert_ids_to_tokens(input_ids.tolist())
 
-            punctuated = self.tokenizer.convert_tokens_to_string(res_tokens)
-            results.append(punctuated)
+                    for k, tok_id in enumerate(input_ids.tolist()):
+                        is_special = tok_id in self.tokenizer.all_special_ids
+                        if not is_special:
+                            res_tokens.append(all_tokens[k])
+                        p_id = pred_ids[k].item()
+                        p_char = self.id2label.get(p_id, "O")
+                        if p_char != "O" and not is_special:
+                            res_tokens.append(p_char)
+
+                    chunk_results[orig_idx] = self.tokenizer.convert_tokens_to_string(res_tokens)
+
+            results.extend(chunk_results)
 
         return results
 

@@ -5,6 +5,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
+import numpy as np
 import soundfile as sf
 import torch
 import torchaudio.functional as AF
@@ -14,6 +15,46 @@ log = logging.getLogger(__name__)
 TARGET_SR = 24_000
 TARGET_CHANNELS = 1
 TARGET_SUBTYPE = "PCM_16"
+
+
+def downmix_to_mono(data: np.ndarray) -> np.ndarray:
+    """Downmix multi-channel audio to mono with phase-cancellation and unbalanced-channel protection."""
+    if data.ndim == 1:
+        return data
+    if data.shape[1] == 1:
+        return data[:, 0]
+
+    L = data[:, 0]
+    R = data[:, 1]
+    rms_l = float(np.sqrt(np.mean(L ** 2)))
+    rms_r = float(np.sqrt(np.mean(R ** 2)))
+
+    # If one channel is virtually silent, use the active channel directly
+    if rms_l > 1e-6 and rms_r < 0.1 * rms_l:
+        return L
+    if rms_r > 1e-6 and rms_l < 0.1 * rms_r:
+        return R
+
+    # Detect anti-phase stereo (correlation < -0.5) to avoid cancellation
+    norm = np.linalg.norm(L) * np.linalg.norm(R)
+    corr = float(np.dot(L, R) / norm) if norm > 1e-9 else 1.0
+    if corr < -0.5:
+        return (L - R) * 0.5
+    return (L + R) * 0.5
+
+
+def is_silence_or_empty(
+    wav: torch.Tensor,
+    min_rms_db: float = -45.0,
+    min_dur_s: float = 0.2,
+    sr: int = 16000,
+) -> bool:
+    """Return True if the audio is digital silence, below noise floor, or too short to contain speech."""
+    if wav.numel() < int(min_dur_s * sr):
+        return True
+    rms = wav.pow(2).mean().sqrt()
+    db = 20 * torch.log10(rms.clamp_min(1e-9))
+    return bool(db < min_rms_db)
 
 VIDEO_CONTAINER_EXTS = {
     ".mp4", ".mpeg", ".mpg", ".m4v", ".mov", ".mkv", ".webm", ".avi", ".ts",
@@ -86,11 +127,8 @@ def preprocess(src: Path, dst: Path) -> Path:
     if data.size == 0:
         raise ValueError(f"Empty audio: {src}")
 
-    # Mono: average channels → (samples,)
-    if data.shape[1] > 1:
-        data = data.mean(axis=1)
-    else:
-        data = data[:, 0]
+    # Downmix to mono with phase & balance safety
+    data = downmix_to_mono(data)
 
     # Resample
     if sr != TARGET_SR:
@@ -111,10 +149,7 @@ def get_duration(wav_path: Path) -> float:
 def load_audio(wav_path: Path, target_sr: int) -> torch.Tensor:
     """Load WAV and resample to target_sr, returning a 1-D float tensor."""
     data, sr = sf.read(wav_path, dtype="float32", always_2d=True)
-    if data.shape[1] > 1:
-        data = data.mean(axis=1)
-    else:
-        data = data[:, 0]
+    data = downmix_to_mono(data)
 
     tensor = torch.from_numpy(data)
     if sr != target_sr:

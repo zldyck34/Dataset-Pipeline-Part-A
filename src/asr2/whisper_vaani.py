@@ -9,7 +9,9 @@ import torch
 import torchaudio
 
 from src.asr.base import ASRModel
+from src.asr.indic_transcribe import split_on_silence
 from src.asr2.normalizer import normalize_indic_verbatim
+from src.preprocessing import is_silence_or_empty, load_audio
 from src.schema import Transcript
 
 log = logging.getLogger(__name__)
@@ -46,11 +48,14 @@ class WhisperVaaniASR(ASRModel):
 
     def load(self, device: str) -> None:
         self._device = device
+        repo_root = Path(__file__).resolve().parent.parent.parent
         local_candidate = Path(self._model_id)
         if local_candidate.is_dir():
             model_dir = str(local_candidate.resolve())
-        elif Path("models/whisper-large-v3-vaani-hindi").is_dir():
-            model_dir = str(Path("models/whisper-large-v3-vaani-hindi").resolve())
+        elif (repo_root / self._model_id).is_dir():
+            model_dir = str((repo_root / self._model_id).resolve())
+        elif (repo_root / "models/whisper-large-v3-vaani-hindi").is_dir():
+            model_dir = str((repo_root / "models/whisper-large-v3-vaani-hindi").resolve())
         else:
             model_dir = "ARTPARK-IISc/whisper-large-v3-vaani-hindi"
 
@@ -83,6 +88,10 @@ class WhisperVaaniASR(ASRModel):
         if sr != TARGET_SR:
             wav = torchaudio.functional.resample(wav.unsqueeze(0), sr, TARGET_SR).squeeze(0)
 
+        if is_silence_or_empty(wav, sr=TARGET_SR):
+            log.info("Audio in %s is digital silence or below energy threshold; returning empty transcript", wav_path.name)
+            return Transcript(text="")
+
         if duration <= CHUNK_HARD_MAX:
             text = self._decode_tensor(wav)
         else:
@@ -104,50 +113,27 @@ class WhisperVaaniASR(ASRModel):
         if self._device.startswith("cuda"):
             input_features = input_features.half()
 
-        # Prompt with Devanagari numerals and fillers to guide verbatim generation
-        prompt_tensor = None
-        try:
-            raw_prompt = self._processor.get_prompt_ids("हाँ, अह, उम, मतलब, जैसे १, २, ३...")
-            if raw_prompt is not None:
-                prompt_tensor = torch.as_tensor(raw_prompt, device=self._device)
-        except Exception:
-            pass
-
         with torch.inference_mode():
             gen_kwargs = {
                 "language": "hindi",
                 "task": "transcribe",
-                "forced_decoder_ids": None,
                 "temperature": self._temperature,
                 "do_sample": False,
-                "repetition_penalty": 1.0,         # Allow repetition
-                "no_repeat_ngram_size": None,       # Allow repetition
-                "suppress_tokens": [],              # Preserve fillers
                 "return_timestamps": False,
             }
-            if prompt_tensor is not None:
-                gen_kwargs["prompt_ids"] = prompt_tensor
-
             predicted_ids = self._model.generate(input_features, **gen_kwargs)
             transcription = self._processor.batch_decode(predicted_ids, skip_special_tokens=True)[0]
 
         return transcription.strip()
 
     def _transcribe_long_form(self, wav: torch.Tensor, sr: int) -> str:
-        """Sequential chunking for audio clips longer than 30 seconds."""
-        chunk_size = int(CHUNK_HARD_MAX * sr)
-        step_size = chunk_size
-        chunks_text = []
-
-        total_samples = wav.shape[0]
-        start = 0
-        while start < total_samples:
-            end = min(start + step_size, total_samples)
-            segment = wav[start:end]
+        """Pause-aware chunking for audio clips longer than 30 seconds."""
+        chunks = split_on_silence(wav, sr=sr, target=25.0, hard_max=CHUNK_HARD_MAX)
+        chunks_text: list[str] = []
+        for start_sample, end_sample in chunks:
+            segment = wav[start_sample:end_sample]
             if segment.numel() > 1600:
                 seg_text = self._decode_tensor(segment)
                 if seg_text.strip():
                     chunks_text.append(seg_text.strip())
-            start += step_size
-
         return " ".join(chunks_text)

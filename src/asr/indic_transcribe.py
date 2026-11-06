@@ -9,6 +9,7 @@ import torch
 import torchaudio
 
 from src.asr.base import ASRModel
+from src.preprocessing import is_silence_or_empty, load_audio
 from src.schema import Transcript
 
 log = logging.getLogger(__name__)
@@ -143,6 +144,11 @@ class IndicTranscribeASR(ASRModel):
 
         info = sf.info(str(wav_path))
         duration = info.duration
+
+        audio_tensor = load_audio(wav_path, 16000)
+        if is_silence_or_empty(audio_tensor, sr=16000):
+            log.info("Audio in %s is digital silence or below energy threshold; returning empty transcript", wav_path.name)
+            return Transcript(text="")
 
         with torch.inference_mode():
             if duration <= CHUNK_HARD_MAX:

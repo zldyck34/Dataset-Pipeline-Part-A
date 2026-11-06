@@ -68,8 +68,8 @@ class VakyanshAligner(AlignerModel):
             words = self._align_words(
                 emission, words_text, inv_vocab, blank_id, ratio,
             )
-            if not words and words_text:
-                log.warning("Forced alignment returned empty words list; falling back to uniform timeline")
+            if (not words or len(words) != len(words_text)) and words_text:
+                log.warning("Forced alignment word count (%d) mismatch text words (%d); falling back to uniform timeline", len(words), len(words_text))
                 words = self._fallback_align(words_text, audio_duration)
         except Exception as exc:
             log.warning("Forced alignment encountered error: %s; falling back to uniform timeline", exc)

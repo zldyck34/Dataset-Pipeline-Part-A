@@ -7,7 +7,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 from src.pipeline import _format_duration, run
-from src.schema import Alignment, ClipResult, SentenceOut, Transcript, WordSpan
+from src.schema import Alignment, ClipResult, SentenceOut, Transcript, WordSpan, WordOut
 
 
 def test_format_duration():
@@ -135,3 +135,134 @@ def test_fault_tolerance_continues_on_corrupt_clip(tmp_path: Path):
     log_content = failed_log.read_text(encoding="utf-8")
     assert "clip_1.wav" in log_content
     assert "Corrupt audio header in clip_1" in log_content
+
+
+def test_skip_logic_avoids_audio_preprocessing_on_enrichment(tmp_path: Path):
+    in_dir = tmp_path / "in"
+    out_dir = tmp_path / "out"
+    in_dir.mkdir()
+    out_dir.mkdir()
+
+    clip = in_dir / "clip_exist.wav"
+    clip.write_bytes(b"dummy")
+
+    # Create existing JSON that only needs punctuation
+    existing_data = ClipResult(
+        audio="clip_exist.wav",
+        duration=2.0,
+        hi_punctuated=None,
+        sentences=[
+            SentenceOut(
+                hi_text="परीक्षण वाक्य",
+                hi_start=0.0,
+                hi_end=2.0,
+                hi_punctuated=None,
+            )
+        ],
+        hi_words=[WordOut(w="परीक्षण", start=0.0, end=1.0), WordOut(w="वाक्य", start=1.0, end=2.0)],
+    )
+    (out_dir / "clip_exist.json").write_text(existing_data.model_dump_json(indent=2), encoding="utf-8")
+
+    preprocess_mock = MagicMock()
+    mock_punct = MagicMock()
+    mock_punct.punctuate.return_value = "परीक्षण वाक्य।"
+
+    with patch("src.pipeline.preprocess", preprocess_mock), \
+         patch("src.pipeline.get_punctuation", return_value=mock_punct):
+
+        run(
+            input_dir=in_dir,
+            output_dir=out_dir,
+            asr_name="dummy_asr",
+            asr_params={},
+            aligner_name="dummy_aligner",
+            aligner_params={},
+            punct_name="dummy_punct",
+            punct_params={},
+        )
+
+    # preprocess must NOT be called on enrichment
+    assert preprocess_mock.call_count == 0
+    updated_res = ClipResult.model_validate_json((out_dir / "clip_exist.json").read_text(encoding="utf-8"))
+    assert updated_res.hi_punctuated == "परीक्षण वाक्य।"
+
+
+def test_empty_speech_silent_clip_handled_and_skipped(tmp_path: Path):
+    in_dir = tmp_path / "in"
+    out_dir = tmp_path / "out"
+    in_dir.mkdir()
+    out_dir.mkdir()
+
+    clip = in_dir / "silent.wav"
+    clip.write_bytes(b"dummy")
+
+    mock_asr = MagicMock()
+    mock_asr.transcribe.return_value = Transcript(text="")
+
+    mock_aligner = MagicMock()
+    mock_aligner.align.return_value = Alignment(start=0.0, end=1.0, words=[])
+
+    mock_punct = MagicMock()
+    mock_punct.punctuate.return_value = ""
+
+    with patch("src.pipeline.preprocess", return_value=clip), \
+         patch("src.pipeline.get_duration", return_value=1.0), \
+         patch("src.pipeline.get_asr", return_value=mock_asr), \
+         patch("src.pipeline.get_aligner", return_value=mock_aligner), \
+         patch("src.pipeline.get_punctuation", return_value=mock_punct):
+
+        # First run: process silent clip
+        run(
+            input_dir=in_dir,
+            output_dir=out_dir,
+            asr_name="dummy_asr",
+            asr_params={},
+            aligner_name="dummy_aligner",
+            aligner_params={},
+            punct_name="dummy_punct",
+            punct_params={},
+        )
+
+        res_path = out_dir / "silent.json"
+        assert res_path.exists()
+        res1 = ClipResult.model_validate_json(res_path.read_text(encoding="utf-8"))
+        assert res1.hi_words == []
+        assert res1.sentences[0].hi_text == ""
+
+        # Second run: must skip silent clip and NOT invoke ASR again
+        mock_asr.transcribe.reset_mock()
+        run(
+            input_dir=in_dir,
+            output_dir=out_dir,
+            asr_name="dummy_asr",
+            asr_params={},
+            aligner_name="dummy_aligner",
+            aligner_params={},
+            punct_name="dummy_punct",
+            punct_params={},
+        )
+        assert mock_asr.transcribe.call_count == 0
+
+
+def test_empty_shard_zero_clips_handled_cleanly(tmp_path: Path):
+    in_dir = tmp_path / "in"
+    out_dir = tmp_path / "out"
+    in_dir.mkdir()
+    out_dir.mkdir()
+
+    (in_dir / "clip_0.wav").write_bytes(b"dummy")
+
+    with patch("src.pipeline.get_punctuation"):
+        # Shard 1 of 2 with only 1 clip total: shard 1 has 0 clips assigned
+        run(
+            input_dir=in_dir,
+            output_dir=out_dir,
+            asr_name="dummy_asr",
+            asr_params={},
+            aligner_name="dummy_aligner",
+            aligner_params={},
+            punct_name="dummy_punct",
+            punct_params={},
+            shard_id=1,
+            num_shards=2,
+        )

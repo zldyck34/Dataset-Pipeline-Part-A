@@ -18,9 +18,26 @@ TGT_LANG = "eng_Latn"
 
 
 def split_sentences(text: str) -> list[str]:
-    """Split after '।', '|', '?', '!' and keep the delimiter attached to its sentence."""
-    parts = re.split(r"(?<=[।|?!])\s*", text.strip())
-    return [p.strip() for p in parts if p.strip()]
+    """Split after sentence terminators (।, ॥, |, ?, !) while preserving repeated runs and abbreviations."""
+    text = text.strip()
+    if not text:
+        return []
+    parts = re.split(r'([।॥|?!]+(?:\s+|$))', text)
+    sentences = []
+    current = ''
+    for p in parts:
+        if not p:
+            continue
+        if re.fullmatch(r'[।॥|?!]+(?:\s+|$)', p):
+            current += p.strip()
+            if current.strip() and not all(c in '।॥|?! ' for c in current):
+                sentences.append(current.strip())
+            current = ''
+        else:
+            current += p
+    if current.strip() and not all(c in '।॥|?! ' for c in current):
+        sentences.append(current.strip())
+    return [s for s in sentences if s] if sentences else [text]
 
 
 class IndicTranslator:

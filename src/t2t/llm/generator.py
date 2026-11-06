@@ -98,9 +98,10 @@ class LLMCandidateGenerator:
             seen: set[str] = set()
             out: list[str] = []
             for c in cands:
-                if isinstance(c, str) and c.strip() and c.strip() not in seen:
-                    seen.add(c.strip())
-                    out.append(c.strip())
+                cand_str = c.strip() if isinstance(c, str) else ""
+                if cand_str and cand_str not in seen and passes_basic_checks(hi_txt, cand_str, en_txt):
+                    seen.add(cand_str)
+                    out.append(cand_str)
             if out:
                 return out
 
