@@ -21,3 +21,7 @@ t2t:
   name: indictrans_llm
   params:
     model_name: "ai4bharat/indictrans2-indic-en-1B"
+    # Sentences per IndicTrans2 call (staged mode). 16 peaks ~4.4 GB; 32 exceeds the 5.1 GB ceiling.
+    mt_batch_size: 16
+    # LLM API calls in flight at once. The 38 requests/minute cap still applies.
+    llm_workers: 8

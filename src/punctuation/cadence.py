@@ -105,21 +105,26 @@ class _DirectCadenceModel:
                 inputs = self.tokenizer(
                     sub_texts, padding=True, truncation=True, return_tensors="pt"
                 ).to(self.device)
-                with torch.no_grad():
+                with torch.inference_mode():
                     outputs = self.model(**inputs)
                     preds = torch.argmax(outputs.logits, dim=-1)
 
-                for sub_idx, orig_idx in enumerate(non_empty_indices):
-                    input_ids = inputs["input_ids"][sub_idx]
-                    pred_ids = preds[sub_idx]
-                    res_tokens: list[str] = []
-                    all_tokens = self.tokenizer.convert_ids_to_tokens(input_ids.tolist())
+                # One device->host copy per batch instead of one .item() sync per token.
+                all_input_ids = inputs["input_ids"].tolist()
+                all_pred_ids = preds.tolist()
+                special_ids = set(self.tokenizer.all_special_ids)
 
-                    for k, tok_id in enumerate(input_ids.tolist()):
-                        is_special = tok_id in self.tokenizer.all_special_ids
+                for sub_idx, orig_idx in enumerate(non_empty_indices):
+                    input_ids = all_input_ids[sub_idx]
+                    pred_ids = all_pred_ids[sub_idx]
+                    res_tokens: list[str] = []
+                    all_tokens = self.tokenizer.convert_ids_to_tokens(input_ids)
+
+                    for k, tok_id in enumerate(input_ids):
+                        is_special = tok_id in special_ids
                         if not is_special:
                             res_tokens.append(all_tokens[k])
-                        p_id = pred_ids[k].item()
+                        p_id = pred_ids[k]
                         p_char = self.id2label.get(p_id, "O")
                         if p_char != "O" and not is_special:
                             res_tokens.append(p_char)

@@ -24,6 +24,10 @@ AUDIO_EXTENSIONS = {
     ".ogg", ".opus", ".aac", ".webm", ".mov", ".mkv", ".avi",
 }
 
+# Clips translated together in staged Phase 3. Bigger chunks keep the GPU and
+# LLM workers busier; smaller ones write results to disk more often.
+PHASE3_CHUNK_CLIPS = 64
+
 
 def _format_duration(seconds: float) -> str:
     s = int(seconds)
@@ -273,29 +277,53 @@ def run_staged(
             t2t_model = get_t2t(t2t_name, **(t2t_params or {}))
             t2t_model.load(device)
 
-            for idx, (json_out, res) in enumerate(phase3_queue, 1):
-                if idx % 15 == 0:
-                    gc.collect()
-                    if torch.cuda.is_available():
-                        torch.cuda.empty_cache()
+            def apply_translations(res: ClipResult, t2t_results: list) -> None:
+                trans_method = "llm"
+                for s, t2t_res in zip(res.sentences, t2t_results):
+                    s.en_text = t2t_res.en_text
+                    s.en_alt = t2t_res.en_alt
+                    trans_method = t2t_res.translation_method
+                res.translation_method = trans_method
 
+            def log_phase3_failure(json_out: Path, e: Exception) -> None:
+                log.error("[Phase 3] Failed on %s: %s", json_out.name, e)
+                with open(failed_log_path, "a", encoding="utf-8") as f:
+                    f.write(f"[{datetime.now(timezone.utc).isoformat()}] Phase3 failed on {json_out}: {type(e).__name__}: {e}\n")
+
+            # Translate clips in chunks so the GPU batches sentences across clips and
+            # LLM calls overlap, while results still land on disk chunk by chunk.
+            done = 0
+            for c0 in range(0, len(phase3_queue), PHASE3_CHUNK_CLIPS):
+                chunk = phase3_queue[c0 : c0 + PHASE3_CHUNK_CLIPS]
+                src_texts = [s.hi_punctuated or s.hi_text for _, res in chunk for s in res.sentences]
                 try:
-                    trans_method = "llm"
-                    for s in res.sentences:
-                        src_text = s.hi_punctuated or s.hi_text
-                        t2t_res = t2t_model.translate(src_text)
-                        s.en_text = t2t_res.en_text
-                        s.en_alt = t2t_res.en_alt
-                        trans_method = t2t_res.translation_method
-                    res.translation_method = trans_method
-                    atomic_write_json(json_out, res)
-
-                    if idx % 25 == 0 or idx == len(phase3_queue):
-                        log.info("[Phase 3] Progress: %d/%d (%.1f%%)", idx, len(phase3_queue), (idx / len(phase3_queue)) * 100)
+                    if isinstance(t2t_model, T2TModel):
+                        flat = t2t_model.translate_many(src_texts)
+                    else:
+                        flat = [t2t_model.translate(t) for t in src_texts]
                 except Exception as e:
-                    log.error("[Phase 3] Failed on %s: %s", json_out.name, e)
-                    with open(failed_log_path, "a", encoding="utf-8") as f:
-                        f.write(f"[{datetime.now(timezone.utc).isoformat()}] Phase3 failed on {json_out}: {type(e).__name__}: {e}\n")
+                    log.warning("[Phase 3] Batch of %d clips failed (%s); retrying one clip at a time", len(chunk), e)
+                    flat = None
+
+                pos = 0
+                for json_out, res in chunk:
+                    n = len(res.sentences)
+                    try:
+                        if flat is not None:
+                            clip_results = flat[pos : pos + n]
+                        else:
+                            clip_results = [t2t_model.translate(s.hi_punctuated or s.hi_text) for s in res.sentences]
+                        apply_translations(res, clip_results)
+                        atomic_write_json(json_out, res)
+                    except Exception as e:
+                        log_phase3_failure(json_out, e)
+                    pos += n
+
+                done += len(chunk)
+                log.info("[Phase 3] Progress: %d/%d (%.1f%%)", done, len(phase3_queue), (done / len(phase3_queue)) * 100)
+                gc.collect()
+                if torch.cuda.is_available():
+                    torch.cuda.empty_cache()
 
             del t2t_model
             gc.collect()
