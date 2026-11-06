@@ -266,3 +266,69 @@ def test_empty_shard_zero_clips_handled_cleanly(tmp_path: Path):
             shard_id=1,
             num_shards=2,
         )
+
+
+def test_staged_execution_phases(tmp_path: Path):
+    in_dir = tmp_path / "in"
+    out_dir = tmp_path / "out"
+    in_dir.mkdir()
+    out_dir.mkdir()
+
+    (in_dir / "sample_0.wav").write_bytes(b"dummy_audio_bytes")
+
+    mock_asr = MagicMock()
+    mock_asr.transcribe.return_value = Transcript(text="यह एक परीक्षण है")
+
+    mock_aligner = MagicMock()
+    mock_aligner.align.return_value = Alignment(
+        start=0.0,
+        end=2.0,
+        words=[
+            WordSpan(word="यह", start=0.0, end=0.4),
+            WordSpan(word="एक", start=0.4, end=0.8),
+            WordSpan(word="परीक्षण", start=0.8, end=1.5),
+            WordSpan(word="है", start=1.5, end=2.0),
+        ],
+    )
+
+    mock_punct = MagicMock()
+    mock_punct.punctuate.return_value = "यह एक परीक्षण है।"
+
+    mock_t2t = MagicMock()
+    mock_t2t_res = MagicMock()
+    mock_t2t_res.en_text = "This is a test."
+    mock_t2t_res.en_alt = ["It is a test."]
+    mock_t2t_res.translation_method = "indictrans2"
+    mock_t2t.translate.return_value = mock_t2t_res
+
+    with patch("src.pipeline.preprocess", return_value=in_dir / "sample_0.wav"), \
+         patch("src.pipeline.get_duration", return_value=2.0), \
+         patch("src.pipeline.get_asr", return_value=mock_asr), \
+         patch("src.pipeline.get_aligner", return_value=mock_aligner), \
+         patch("src.pipeline.get_punctuation", return_value=mock_punct), \
+         patch("src.pipeline.get_t2t", return_value=mock_t2t):
+
+        run(
+            input_dir=in_dir,
+            output_dir=out_dir,
+            asr_name="dummy_asr",
+            asr_params={},
+            aligner_name="dummy_aligner",
+            aligner_params={},
+            punct_name="dummy_punct",
+            punct_params={},
+            t2t_name="dummy_t2t",
+            t2t_params={},
+            staged=True,
+        )
+
+    out_file = out_dir / "sample_0.json"
+    assert out_file.exists()
+    clip_res = ClipResult.model_validate_json(out_file.read_text(encoding="utf-8"))
+    assert clip_res.sentences[0].hi_text == "यह एक परीक्षण है"
+    assert clip_res.hi_punctuated == "यह एक परीक्षण है।"
+    assert len(clip_res.sentences) == 1
+    assert clip_res.sentences[0].en_text == "This is a test."
+    assert clip_res.sentences[0].en_alt == ["It is a test."]
+    assert clip_res.translation_method == "indictrans2"
+

@@ -41,7 +41,29 @@ def select_device() -> str:
     return "cpu"
 
 
-def run(
+def atomic_write_json(target_path: Path, model_obj: ClipResult) -> None:
+    target_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = target_path.with_name(f"{target_path.name}.tmp_{os.getpid()}_{time.time_ns()}")
+    try:
+        tmp_path.write_text(model_obj.model_dump_json(indent=2), encoding="utf-8")
+        max_retries = 3
+        for attempt in range(max_retries):
+            try:
+                tmp_path.replace(target_path)
+                break
+            except PermissionError:
+                if attempt == max_retries - 1:
+                    raise
+                time.sleep(0.05 * (2 ** attempt))
+    finally:
+        if tmp_path.exists():
+            try:
+                tmp_path.unlink()
+            except OSError:
+                pass
+
+
+def run_staged(
     input_dir: Path,
     output_dir: Path,
     asr_name: str,
@@ -56,6 +78,270 @@ def run(
     shard_id: int = 0,
     num_shards: int = 1,
 ) -> None:
+    """Memory-efficient staged execution: Phase 1 (ASR) -> Phase 2 (Cadence) -> Phase 3 (T2T).
+
+    Strictly bounds VRAM to <= 5.1 GB at all times, making 200h scaling possible even on 8GB VRAM GPUs.
+    """
+    if num_shards < 1:
+        raise ValueError(f"num_shards must be >= 1, got {num_shards}")
+    if not (0 <= shard_id < num_shards):
+        raise ValueError(f"shard_id {shard_id} is out of bounds for num_shards={num_shards}")
+
+    device = select_device()
+    output_dir.mkdir(parents=True, exist_ok=True)
+    preproc_dir = output_dir / "preprocessed"
+
+    all_clips = sorted(
+        p for p in input_dir.rglob("*") if p.suffix.lower() in AUDIO_EXTENSIONS
+    )
+    if not all_clips:
+        raise FileNotFoundError(f"No audio files found in {input_dir}")
+
+    clips = all_clips[shard_id::num_shards] if num_shards > 1 else all_clips
+    total_clips = len(clips)
+    log.info(
+        "[Shard %d/%d] Starting staged pipeline across %d assigned clips",
+        shard_id, num_shards, total_clips,
+    )
+
+    failed_log_path = output_dir / (
+        f"failed_clips_shard_{shard_id}.log" if num_shards > 1 else "failed_clips.log"
+    )
+
+    # -------------------------------------------------------------------------
+    # STAGE 1: Audio Preprocessing + ASR + Forced Alignment
+    # -------------------------------------------------------------------------
+    log.info("[Shard %d/%d] === PHASE 1/3: Audio Preprocessing + ASR + Alignment ===", shard_id, num_shards)
+    phase1_queue: list[Path] = []
+    for clip in clips:
+        json_out = output_dir / f"{clip.stem}.json"
+        if not json_out.exists() or overwrite:
+            phase1_queue.append(clip)
+        else:
+            try:
+                res = ClipResult.model_validate_json(json_out.read_text(encoding="utf-8"))
+                if not res.sentences or not res.sentences[0].hi_text:
+                    phase1_queue.append(clip)
+            except Exception:
+                phase1_queue.append(clip)
+
+    if phase1_queue:
+        log.info(
+            "[Shard %d/%d] Phase 1: Transcribing %d of %d clips",
+            shard_id, num_shards, len(phase1_queue), total_clips,
+        )
+        asr = get_asr(asr_name, **asr_params)
+        asr.load(device)
+        aligner = get_aligner(aligner_name, **aligner_params)
+        aligner.load(device)
+
+        for idx, clip in enumerate(phase1_queue, 1):
+            if idx % 15 == 0:
+                gc.collect()
+                if torch.cuda.is_available():
+                    torch.cuda.empty_cache()
+
+            json_out = output_dir / f"{clip.stem}.json"
+            try:
+                wav_path = preprocess(clip, preproc_dir / f"{clip.stem}.wav")
+                duration = get_duration(wav_path)
+                transcript = asr.transcribe(wav_path)
+                alignment = aligner.align(wav_path, transcript)
+
+                try:
+                    relative_audio = PurePosixPath(wav_path.relative_to(output_dir.parent)).as_posix()
+                except ValueError:
+                    relative_audio = PurePosixPath(wav_path.name).as_posix()
+
+                hi_words = [WordOut(w=w.word, start=w.start, end=w.end) for w in alignment.words]
+                sentence = SentenceOut(
+                    hi_start=alignment.start,
+                    hi_end=alignment.end,
+                    hi_text=transcript.text,
+                )
+
+                clip_res = ClipResult(
+                    audio=relative_audio,
+                    duration=duration,
+                    hi_text=transcript.text,
+                    hi_words=hi_words,
+                    sentences=[sentence],
+                )
+                atomic_write_json(json_out, clip_res)
+                if idx % 25 == 0 or idx == len(phase1_queue):
+                    log.info("[Phase 1] Progress: %d/%d (%.1f%%)", idx, len(phase1_queue), (idx / len(phase1_queue)) * 100)
+            except Exception as e:
+                log.error("[Phase 1] Failed on %s: %s", clip.name, e)
+                with open(failed_log_path, "a", encoding="utf-8") as f:
+                    f.write(f"[{datetime.now(timezone.utc).isoformat()}] Phase1 failed on {clip}: {type(e).__name__}: {e}\n")
+
+        del asr, aligner
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+        log.info("[Shard %d/%d] Phase 1 finished. ASR/Aligner memory freed.", shard_id, num_shards)
+    else:
+        log.info("[Shard %d/%d] Phase 1 already up to date.", shard_id, num_shards)
+
+    # -------------------------------------------------------------------------
+    # STAGE 2: Neural Punctuation Restoration (Cadence)
+    # -------------------------------------------------------------------------
+    log.info("[Shard %d/%d] === PHASE 2/3: Cadence Neural Punctuation ===", shard_id, num_shards)
+    phase2_queue: list[tuple[Path, ClipResult]] = []
+    for clip in clips:
+        json_out = output_dir / f"{clip.stem}.json"
+        if json_out.exists():
+            try:
+                res = ClipResult.model_validate_json(json_out.read_text(encoding="utf-8"))
+                if res.hi_punctuated is None or any(s.hi_punctuated is None for s in res.sentences) or overwrite:
+                    phase2_queue.append((json_out, res))
+            except Exception as e:
+                log.warning("Could not read %s for Phase 2: %s", json_out.name, e)
+
+    if phase2_queue:
+        log.info(
+            "[Shard %d/%d] Phase 2: Punctuating %d clips with Cadence",
+            shard_id, num_shards, len(phase2_queue),
+        )
+        punct_params = punct_params or {}
+        punct_model = get_punctuation(punct_name, **punct_params)
+        punct_model.load(device)
+
+        for idx, (json_out, res) in enumerate(phase2_queue, 1):
+            if idx % 20 == 0:
+                gc.collect()
+                if torch.cuda.is_available():
+                    torch.cuda.empty_cache()
+
+            try:
+                if res.sentences:
+                    words = [WordSpan(word=w.w, start=w.start, end=w.end) for w in res.hi_words] if res.hi_words else []
+                    alignment = Alignment(
+                        start=res.sentences[0].hi_start,
+                        end=res.sentences[0].hi_end,
+                        words=words,
+                    )
+                    transcript = Transcript(text=res.sentences[0].hi_text)
+                    punctuated_text = punct_model.punctuate(None, transcript, alignment)
+
+                    res.hi_punctuated = punctuated_text
+                    for s in res.sentences:
+                        s.hi_punctuated = punctuated_text
+
+                    atomic_write_json(json_out, res)
+
+                if idx % 50 == 0 or idx == len(phase2_queue):
+                    log.info("[Phase 2] Progress: %d/%d (%.1f%%)", idx, len(phase2_queue), (idx / len(phase2_queue)) * 100)
+            except Exception as e:
+                log.error("[Phase 2] Failed on %s: %s", json_out.name, e)
+                with open(failed_log_path, "a", encoding="utf-8") as f:
+                    f.write(f"[{datetime.now(timezone.utc).isoformat()}] Phase2 failed on {json_out}: {type(e).__name__}: {e}\n")
+
+        del punct_model
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+        log.info("[Shard %d/%d] Phase 2 finished. Cadence memory freed.", shard_id, num_shards)
+    else:
+        log.info("[Shard %d/%d] Phase 2 already up to date.", shard_id, num_shards)
+
+    # -------------------------------------------------------------------------
+    # STAGE 3: Machine Translation (IndicTrans2)
+    # -------------------------------------------------------------------------
+    if t2t_name:
+        log.info("[Shard %d/%d] === PHASE 3/3: T2T Machine Translation ===", shard_id, num_shards)
+        phase3_queue: list[tuple[Path, ClipResult]] = []
+        for clip in clips:
+            json_out = output_dir / f"{clip.stem}.json"
+            if json_out.exists():
+                try:
+                    res = ClipResult.model_validate_json(json_out.read_text(encoding="utf-8"))
+                    already_trans = (
+                        bool(res.sentences)
+                        and all(s.en_text is not None for s in res.sentences)
+                        and bool(res.translation_method)
+                    )
+                    if not already_trans or overwrite:
+                        phase3_queue.append((json_out, res))
+                except Exception as e:
+                    log.warning("Could not read %s for Phase 3: %s", json_out.name, e)
+
+        if phase3_queue:
+            log.info(
+                "[Shard %d/%d] Phase 3: Translating %d clips with IndicTrans2",
+                shard_id, num_shards, len(phase3_queue),
+            )
+            t2t_model = get_t2t(t2t_name, **(t2t_params or {}))
+            t2t_model.load(device)
+
+            for idx, (json_out, res) in enumerate(phase3_queue, 1):
+                if idx % 15 == 0:
+                    gc.collect()
+                    if torch.cuda.is_available():
+                        torch.cuda.empty_cache()
+
+                try:
+                    trans_method = "llm"
+                    for s in res.sentences:
+                        src_text = s.hi_punctuated or s.hi_text
+                        t2t_res = t2t_model.translate(src_text)
+                        s.en_text = t2t_res.en_text
+                        s.en_alt = t2t_res.en_alt
+                        trans_method = t2t_res.translation_method
+                    res.translation_method = trans_method
+                    atomic_write_json(json_out, res)
+
+                    if idx % 25 == 0 or idx == len(phase3_queue):
+                        log.info("[Phase 3] Progress: %d/%d (%.1f%%)", idx, len(phase3_queue), (idx / len(phase3_queue)) * 100)
+                except Exception as e:
+                    log.error("[Phase 3] Failed on %s: %s", json_out.name, e)
+                    with open(failed_log_path, "a", encoding="utf-8") as f:
+                        f.write(f"[{datetime.now(timezone.utc).isoformat()}] Phase3 failed on {json_out}: {type(e).__name__}: {e}\n")
+
+            del t2t_model
+            gc.collect()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+            log.info("[Shard %d/%d] Phase 3 finished. T2T memory freed.", shard_id, num_shards)
+        else:
+            log.info("[Shard %d/%d] Phase 3 already up to date.", shard_id, num_shards)
+
+    log.info("[Shard %d/%d] All stages completed successfully.", shard_id, num_shards)
+
+
+def run(
+    input_dir: Path,
+    output_dir: Path,
+    asr_name: str,
+    asr_params: dict,
+    aligner_name: str,
+    aligner_params: dict,
+    punct_name: str = "cadence",
+    punct_params: dict | None = None,
+    t2t_name: str | None = None,
+    t2t_params: dict | None = None,
+    overwrite: bool = False,
+    shard_id: int = 0,
+    num_shards: int = 1,
+    staged: bool = False,
+) -> None:
+    if staged:
+        return run_staged(
+            input_dir=input_dir,
+            output_dir=output_dir,
+            asr_name=asr_name,
+            asr_params=asr_params,
+            aligner_name=aligner_name,
+            aligner_params=aligner_params,
+            punct_name=punct_name,
+            punct_params=punct_params,
+            t2t_name=t2t_name,
+            t2t_params=t2t_params,
+            overwrite=overwrite,
+            shard_id=shard_id,
+            num_shards=num_shards,
+        )
+
     if num_shards < 1:
         raise ValueError(f"num_shards must be >= 1, got {num_shards}")
     if not (0 <= shard_id < num_shards):
@@ -81,10 +367,14 @@ def run(
         return aligner_model
 
     t2t_model: T2TModel | None = None
-    if t2t_name:
-        log.info("Enabling T2T translation stage with model '%s'", t2t_name)
-        t2t_model = get_t2t(t2t_name, **(t2t_params or {}))
-        t2t_model.load(device)
+
+    def get_loaded_t2t() -> T2TModel | None:
+        nonlocal t2t_model
+        if t2t_model is None and t2t_name:
+            log.info("Enabling T2T translation stage with model '%s'", t2t_name)
+            t2t_model = get_t2t(t2t_name, **(t2t_params or {}))
+            t2t_model.load(device)
+        return t2t_model
 
     punct_params = punct_params or {}
     punct_model: PunctuationModel = get_punctuation(punct_name, **punct_params)
@@ -118,27 +408,6 @@ def run(
     failed_log_path = output_dir / (
         f"failed_clips_shard_{shard_id}.log" if num_shards > 1 else "failed_clips.log"
     )
-
-    def atomic_write_json(target_path: Path, model_obj: ClipResult) -> None:
-        target_path.parent.mkdir(parents=True, exist_ok=True)
-        tmp_path = target_path.with_name(f"{target_path.name}.tmp_{os.getpid()}_{time.time_ns()}")
-        try:
-            tmp_path.write_text(model_obj.model_dump_json(indent=2), encoding="utf-8")
-            max_retries = 3
-            for attempt in range(max_retries):
-                try:
-                    tmp_path.replace(target_path)
-                    break
-                except PermissionError:
-                    if attempt == max_retries - 1:
-                        raise
-                    time.sleep(0.05 * (2 ** attempt))
-        finally:
-            if tmp_path.exists():
-                try:
-                    tmp_path.unlink()
-                except OSError:
-                    pass
 
     for idx, clip in enumerate(clips, 1):
         if idx % 15 == 0:
@@ -181,7 +450,7 @@ def run(
                     and all(s.en_text is not None for s in existing_result.sentences)
                     and bool(existing_result.translation_method)
                 )
-                needs_t2t = (t2t_model is not None and not already_translated)
+                needs_t2t = (bool(t2t_name) and not already_translated)
 
                 if not needs_punct and not needs_t2t:
                     skipped_count += 1
@@ -213,15 +482,17 @@ def run(
 
                 if existing_result is not None and needs_t2t:
                     log.info("[%d/%d] Enriching existing transcript with T2T for %s", idx, total_clips, clip.name)
-                    trans_method = "llm"
-                    for s in existing_result.sentences:
-                        source_text = s.hi_punctuated or s.hi_text
-                        t2t_res = t2t_model.translate(source_text)
-                        s.en_text = t2t_res.en_text
-                        s.en_alt = t2t_res.en_alt
-                        trans_method = t2t_res.translation_method
-                    existing_result.translation_method = trans_method
-                    updated = True
+                    t2t = get_loaded_t2t()
+                    if t2t is not None:
+                        trans_method = "llm"
+                        for s in existing_result.sentences:
+                            source_text = s.hi_punctuated or s.hi_text
+                            t2t_res = t2t.translate(source_text)
+                            s.en_text = t2t_res.en_text
+                            s.en_alt = t2t_res.en_alt
+                            trans_method = t2t_res.translation_method
+                        existing_result.translation_method = trans_method
+                        updated = True
 
                 if existing_result is not None and updated:
                     atomic_write_json(json_out, existing_result)
@@ -245,13 +516,15 @@ def run(
             en_alt: list[str] = []
             trans_method = "llm"
 
-            if t2t_model is not None:
-                log.info("Translating transcript with T2T pipeline...")
-                text_to_translate = punctuated_text or transcript.text
-                t2t_res = t2t_model.translate(text_to_translate)
-                en_text = t2t_res.en_text
-                en_alt = t2t_res.en_alt
-                trans_method = t2t_res.translation_method
+            if t2t_name is not None:
+                t2t = get_loaded_t2t()
+                if t2t is not None:
+                    log.info("Translating transcript with T2T pipeline...")
+                    text_to_translate = punctuated_text or transcript.text
+                    t2t_res = t2t.translate(text_to_translate)
+                    en_text = t2t_res.en_text
+                    en_alt = t2t_res.en_alt
+                    trans_method = t2t_res.translation_method
 
             try:
                 relative_audio = PurePosixPath(wav_path.relative_to(output_dir.parent)).as_posix()

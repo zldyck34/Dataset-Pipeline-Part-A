@@ -37,6 +37,11 @@ def main() -> None:
         help="Cadence model variant or weights path ('Cadence' or 'Cadence-Fast')",
     )
     parser.add_argument("--with-t2t", action="store_true", help="Enable T2T English translation stage")
+    parser.add_argument(
+        "--staged",
+        action="store_true",
+        help="Run pipeline in memory-efficient staged phases (ASR -> Cadence -> IndicTrans2) to fit in <=8GB VRAM",
+    )
     parser.add_argument("--overwrite", "--force", action="store_true", help="Force re-processing of clips even if output JSON exists")
     parser.add_argument(
         "--num-shards", type=int, default=1,
@@ -99,6 +104,7 @@ def main() -> None:
         overwrite=args.overwrite,
         shard_id=args.shard_id,
         num_shards=args.num_shards,
+        staged=args.staged,
     )
 
 

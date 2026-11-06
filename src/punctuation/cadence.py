@@ -49,22 +49,43 @@ class _DirectCadenceModel:
         self,
         model_name_or_path: str,
         device: torch.device | str,
-        attn_implementation: str = "eager",
+        attn_implementation: str = "sdpa",
+        torch_dtype: torch.dtype | None = None,
         token: str | None = None,
     ) -> None:
         _patch_transformers_tied_weights()
         self.device = torch.device(device) if isinstance(device, str) else device
+        if torch_dtype is None and self.device.type == "cuda":
+            torch_dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+
         self.tokenizer = AutoTokenizer.from_pretrained(
             model_name_or_path,
             trust_remote_code=True,
             token=token,
         )
-        self.model = AutoModel.from_pretrained(
-            model_name_or_path,
-            trust_remote_code=True,
-            attn_implementation=attn_implementation,
-            token=token,
-        ).to(self.device)
+        load_kwargs: dict[str, Any] = {
+            "trust_remote_code": True,
+            "token": token,
+        }
+        if attn_implementation:
+            load_kwargs["attn_implementation"] = attn_implementation
+        if torch_dtype is not None:
+            load_kwargs["torch_dtype"] = torch_dtype
+
+        try:
+            self.model = AutoModel.from_pretrained(
+                model_name_or_path,
+                **load_kwargs,
+            ).to(self.device)
+        except Exception as e:
+            # Fallback if SDPA or custom dtype unsupported on older architecture
+            load_kwargs.pop("attn_implementation", None)
+            load_kwargs.pop("torch_dtype", None)
+            self.model = AutoModel.from_pretrained(
+                model_name_or_path,
+                **load_kwargs,
+            ).to(self.device)
+
         self.model.eval()
         self.id2label = getattr(self.model.config, "id2label", {})
 
