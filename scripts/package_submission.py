@@ -81,14 +81,14 @@ def package_submission(iit_code: str, password: str | None = None, output_zip: P
         shutil.copyfile(manifest_file, stg_dataset / "manifest.jsonl")
         shutil.copyfile(hf_link_file, stg_dataset / "hf_link.txt")
 
-        # Copy codebase into code/ (excluding large artifacts, virtualenvs, and audio caches)
+        # Copy codebase into code/ (excluding large artifacts, virtualenvs, local secrets, and audio caches)
         ignore_patterns = shutil.ignore_patterns(
             ".git", ".venv", "__pycache__", ".pytest_cache", ".ruff_cache",
             "models", "outputs", "dataset", "test_audio", "*.tmp*", "*.log",
-            "*.zip", "*.tar", ".claude",
+            "*.zip", "*.tar", ".claude", ".env", ".env.*", "!.env.example",
         )
         for item in root_dir.iterdir():
-            if item.name in (".git", ".venv", "outputs", "dataset", "models", "report", "data", "rebuilt_outputs", "test_audio", "test_output") or item.suffix in (".zip", ".tar", ".gz"):
+            if item.name in (".git", ".venv", "outputs", "dataset", "models", "report", "data", "rebuilt_outputs", "test_audio", "test_output", ".env", ".env.local") or item.suffix in (".zip", ".tar", ".gz", ".log"):
                 continue
             dst = stg_code / item.name
             if item.is_dir():
