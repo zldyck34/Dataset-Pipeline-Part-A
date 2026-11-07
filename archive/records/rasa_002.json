@@ -1,12 +1,20 @@
 {
+  "id": "rasa_002",
   "audio": "outputs/preprocessed/rasa_002.wav",
   "duration": 13.48,
-  "hi_punctuated": "मुझे, बहुत, निराशा, हुई। क्योंकि बसंत, नगर के, उस रेस्तरां की भोजन की क्वालिटी। पिछले कुछ वर्षों से, धीरे धीरे, बिगड़ती, जा रही थी? जहाँ मैं पहले, अक्सर जाया करता था?",
+  "speaker_id": "spk-rasa",
+  "source": {
+    "corpus": "rasa",
+    "source_file": "rasa_002.wav",
+    "start": 0.0,
+    "end": 13.48,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "मुझे बहुत निराशा हुई क्योंकि बसंत नगर के उस रेस्तरां की भोजन की क्वालिटी पिछले कुछ वर्षों से धीरे धीरे बिगड़ती जा रही थी जहाँ मैं पहले अक्सर जाया करता था",
-      "hi_text_whisper": "मुझे बहौत निराशा हुई क्योंकी बसंत नगर के उस रेस्तान की भोजन क्वालिटी पिछले कुछ वर्षों से धीरे धीरे बिगड़ती जा रही थी जहाँ मैं पहले अक्सर जाया करता था",
-      "hi_punctuated": "मुझे, बहुत, निराशा, हुई। क्योंकि बसंत, नगर के, उस रेस्तरां की भोजन की क्वालिटी। पिछले कुछ वर्षों से, धीरे धीरे, बिगड़ती, जा रही थी? जहाँ मैं पहले, अक्सर जाया करता था?",
+      "hi_text": "मुझे बहुत निराशा हुई, क्योंकि बसंत नगर के उस रेस्तरां की भोजन की क्वालिटी पिछले कुछ वर्षों से धीरे धीरे बिगड़ती जा रही थी, जहाँ मैं पहले अक्सर जाया करता था।",
       "hi_start": 0.0,
       "hi_end": 13.48,
       "en_text": "I felt great disappointment because the quality of food at that Besant Nagar restaurant, which I previously visited frequently, has been slowly worsening over the last several years.",

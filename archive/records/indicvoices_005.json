@@ -1,12 +1,20 @@
 {
+  "id": "indicvoices_005",
   "audio": "outputs/preprocessed/indicvoices_005.wav",
   "duration": 13.7,
-  "hi_punctuated": "कोई। गाड़ी हमें। निर्धारित, समय से? बुक कर दिया जाए जिससे हम, उदयपुरा से? दिल्ली। दिल्ली स्टेशन? जा पाएँ इसके लिए हमें।",
+  "speaker_id": "spk-indicvoices",
+  "source": {
+    "corpus": "indicvoices",
+    "source_file": "indicvoices_005.wav",
+    "start": 0.0,
+    "end": 13.7,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "कोई गाड़ी हमें निर्धारित समय से बुक कर दिया जाए जिससे हम उदयपुरा से दिल्ली दिल्ली स्टेशन जा पाएँ इसके लिए हमें",
-      "hi_text_whisper": "कोई गाडी हम्म निर्धारी समे से बूक कर दिया जिसे हम्म जिपुर आसे हम्म दिली दिली स्टेसन जा पाएं इसके लिए हमें",
-      "hi_punctuated": "कोई। गाड़ी हमें। निर्धारित, समय से? बुक कर दिया जाए जिससे हम, उदयपुरा से? दिल्ली। दिल्ली स्टेशन? जा पाएँ इसके लिए हमें।",
+      "hi_text": "कोई गाड़ी हमें निर्धारित समय से बुक कर दिया जाए, जिससे हम उदयपुरा से दिल्ली दिल्ली स्टेशन जा पाएँ। इसके लिए हमें।",
       "hi_start": 0.0,
       "hi_end": 13.69,
       "en_text": "A train from the scheduled time should be booked for us so that we can go to Delhi Delhi station from Udaipura.",

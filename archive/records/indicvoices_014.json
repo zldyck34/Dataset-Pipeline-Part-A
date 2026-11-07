@@ -1,12 +1,20 @@
 {
+  "id": "indicvoices_014",
   "audio": "outputs/preprocessed/indicvoices_014.wav",
   "duration": 12.16,
-  "hi_punctuated": "चाहिए। ध्यान रखना चाहिए और समय समय पर भी। उन लोगों को, भी भोजन करना चाहिए। क्योंकि उनके, शरीर में कोई भी लक, कोई भी हानिकारक।",
+  "speaker_id": "spk-indicvoices",
+  "source": {
+    "corpus": "indicvoices",
+    "source_file": "indicvoices_014.wav",
+    "start": 0.0,
+    "end": 12.16,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "चाहिए ध्यान रखना चाहिए और समय समय पर भी उन लोगों को भी भोजन करना चाहिए क्योंकि उनके शरीर में कोई भी लक कोई भी हानिकारक",
-      "hi_text_whisper": "चाहिए और ध्यान रखना चाहिए और समय समय पर भी उन लोगों को भी भोजन करना चाहिए क्योंकि उनके शरीर में कोई भी लक कोई भी हानिकार",
-      "hi_punctuated": "चाहिए। ध्यान रखना चाहिए और समय समय पर भी। उन लोगों को, भी भोजन करना चाहिए। क्योंकि उनके, शरीर में कोई भी लक, कोई भी हानिकारक।",
+      "hi_text": "चाहिए ध्यान रखना चाहिए और समय समय पर भी उन लोगों को भी भोजन करना चाहिए क्योंकि उनके शरीर में कोई भी लक कोई भी हानिकारक।",
       "hi_start": 0.0,
       "hi_end": 12.16,
       "en_text": "Care should be taken and from time to time those people should also eat food because any lump in their body is harmful.",

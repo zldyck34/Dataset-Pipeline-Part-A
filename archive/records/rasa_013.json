@@ -1,12 +1,20 @@
 {
+  "id": "rasa_013",
   "audio": "outputs/preprocessed/rasa_013.wav",
   "duration": 10.59,
-  "hi_punctuated": "जब हम कोलंबस के अनजान, समुद्री, जल में प्रवेश, कर रहे थे। तब कड़ाके की ठंड के कारण, बिजली के तार टूट गए। और हम अंधेरे में, डर से काँपने, लगे।",
+  "speaker_id": "spk-rasa",
+  "source": {
+    "corpus": "rasa",
+    "source_file": "rasa_013.wav",
+    "start": 0.0,
+    "end": 10.59,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "जब हम कोलंबस के अनजान समुद्री जल में प्रवेश कर रहे थे तब कड़ाके की ठंड के कारण बिजली के तार टूट गए और हम अंधेरे में डर से काँपने लगे",
-      "hi_text_whisper": "जब हम कोलंबस के अंजान समुदरी जल में प्रवेश करए थे तब कडाकी ठंड कारण बिजली के तार टूट गए और हम अंधेरे में डर से कांपने लगे",
-      "hi_punctuated": "जब हम कोलंबस के अनजान, समुद्री, जल में प्रवेश, कर रहे थे। तब कड़ाके की ठंड के कारण, बिजली के तार टूट गए। और हम अंधेरे में, डर से काँपने, लगे।",
+      "hi_text": "जब हम कोलंबस के अनजान समुद्री जल में प्रवेश कर रहे थे, तब कड़ाके की ठंड के कारण बिजली के तार टूट गए और हम अंधेरे में डर से काँपने लगे।",
       "hi_start": 0.0,
       "hi_end": 10.59,
       "en_text": "When we were entering Columbus's uncharted waters, due to severe cold the electric wires snapped, and we in the dark began shivering with fear.",

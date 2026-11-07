@@ -1,12 +1,20 @@
 {
+  "id": "gramvaani_009",
   "audio": "outputs/preprocessed/gramvaani_009.wav",
   "duration": 11.54,
-  "hi_punctuated": "की, कौन से बच्चा हमारे, देश का कर्णधार, होगा, ये तो जन्म की बात है की, छह वर्ष के बाद बच्चों को कार्य, करने के लिए। भेज कर लोगो के रसोई, घर से? लेकर।",
+  "speaker_id": "spk-gramvaani",
+  "source": {
+    "corpus": "gramvaani",
+    "source_file": "gramvaani_009.wav",
+    "start": 0.0,
+    "end": 11.54,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "की कौन से बच्चा हमारे देश का कर्णधार होगा ये तो जन्म की बात है की छह वर्ष के बाद बच्चों को कार्य करने के लिए भेज कर लोगो के रसोई घर से लेकर",
-      "hi_text_whisper": "की कौन से बच्चा हमारे देश कर्णदार होगा ये तो जन की बात हैं की छः वर्ष के बाद बच्चों को कार्य करने के लिए भेज कर लोगों के रसोईघर से लेकर",
-      "hi_punctuated": "की, कौन से बच्चा हमारे, देश का कर्णधार, होगा, ये तो जन्म की बात है की, छह वर्ष के बाद बच्चों को कार्य, करने के लिए। भेज कर लोगो के रसोई, घर से? लेकर।",
+      "hi_text": "की कौन से बच्चा हमारे देश का कर्णधार होगा? ये तो जन्म की बात है की छह वर्ष के बाद बच्चों को कार्य करने के लिए भेज कर लोगो के रसोई घर से लेकर।",
       "hi_start": 0.0,
       "hi_end": 11.54,
       "en_text": "Which child of ours will become the country's captain is a matter of birth, and after six years, sending children off to work, from people's kitchens.",

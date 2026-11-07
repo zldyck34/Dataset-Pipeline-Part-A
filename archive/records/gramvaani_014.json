@@ -1,12 +1,20 @@
 {
+  "id": "gramvaani_014",
   "audio": "outputs/preprocessed/gramvaani_014.wav",
   "duration": 10.21,
-  "hi_punctuated": "समस्या को सुना जाएगा। और महिलाओं की समस्या, महिलाओं, समझ सकती है। इस। इस विचार को रखते हुए सरकार ने महिलाओं के प्रति।",
+  "speaker_id": "spk-gramvaani",
+  "source": {
+    "corpus": "gramvaani",
+    "source_file": "gramvaani_014.wav",
+    "start": 0.0,
+    "end": 10.21,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "समस्या को सुना जाएगा और महिलाओं की समस्या महिलाओं समझ सकती है इस इस विचार को रखते हुए सरकार ने महिलाओं के प्रति",
-      "hi_text_whisper": "समस्या को सुना जायेगा और महिलाओं की समस्या महिलाओं उ कहती हैं इस विचार को रखते हुए सरकार ने महिलाओं के प्रति",
-      "hi_punctuated": "समस्या को सुना जाएगा। और महिलाओं की समस्या, महिलाओं, समझ सकती है। इस। इस विचार को रखते हुए सरकार ने महिलाओं के प्रति।",
+      "hi_text": "समस्या को सुना जाएगा और महिलाओं की समस्या महिलाओं समझ सकती है। इस इस विचार को रखते हुए सरकार ने महिलाओं के प्रति।",
       "hi_start": 0.0,
       "hi_end": 10.21,
       "en_text": "The problem will be heard, and keeping in mind this thought that women's problems can be understood by women, the government has taken a stand towards women.",

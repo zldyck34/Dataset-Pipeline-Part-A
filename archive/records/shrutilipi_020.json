@@ -1,12 +1,20 @@
 {
+  "id": "shrutilipi_020",
   "audio": "outputs/preprocessed/shrutilipi_020.wav",
   "duration": 11.16,
-  "hi_punctuated": "चिकित्सा, मंत्री ने कंपनी का आभार, जताते, हुए कहा कि महामारी के इस दौर में हर, व्यक्ति, और संस्था, यदि सामाजिक, दायित्व का निर्वहन, करेंगे, तो बीमारी से, जल्द निजात, मिल सकेगी।",
+  "speaker_id": "spk-shrutilipi",
+  "source": {
+    "corpus": "shrutilipi",
+    "source_file": "shrutilipi_020.wav",
+    "start": 0.0,
+    "end": 11.16,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "चिकित्सा मंत्री ने कंपनी का आभार जताते हुए कहा कि महामारी के इस दौर में हर व्यक्ति और संस्था यदि सामाजिक दायित्व का निर्वहन करेंगे तो बीमारी से जल्द निजात मिल सकेगी",
-      "hi_text_whisper": "चिकित्सा मंत्री ने कंपनी का आभार जताते हुए कहा की महामारी के इस दौर में हर व्यक्ति और संस्था यदि सामाजिक दायित्व का निर्वहन करेंगे तो बीमारी से जल्द निजात मिल सकेगी",
-      "hi_punctuated": "चिकित्सा, मंत्री ने कंपनी का आभार, जताते, हुए कहा कि महामारी के इस दौर में हर, व्यक्ति, और संस्था, यदि सामाजिक, दायित्व का निर्वहन, करेंगे, तो बीमारी से, जल्द निजात, मिल सकेगी।",
+      "hi_text": "चिकित्सा मंत्री ने कंपनी का आभार जताते हुए कहा कि महामारी के इस दौर में हर व्यक्ति और संस्था यदि सामाजिक दायित्व का निर्वहन करेंगे तो बीमारी से जल्द निजात मिल सकेगी।",
       "hi_start": 0.0,
       "hi_end": 11.16,
       "en_text": "The Medical Minister thanked the company, saying that in this pandemic period, if every individual and institution discharges social responsibility, then the disease can be overcome soon.",

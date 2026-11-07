@@ -1,12 +1,20 @@
 {
+  "id": "indicvoices_029",
   "audio": "outputs/preprocessed/indicvoices_029.wav",
   "duration": 18.94,
-  "hi_punctuated": "फ़ोन नंबर, छः नौ, आठ पाँच सात सात दो, चार, एक छः, पाँच पर एक, ओ टी पी, भेजा, गया है कृपया, इसे लाभार्थी, नाम, पायस्विनी, दीक्षित के लिए, टीका प्रमाणपत्र, डाउनलोड, करने के लिए, दर्ज, करें।",
+  "speaker_id": "spk-indicvoices",
+  "source": {
+    "corpus": "indicvoices",
+    "source_file": "indicvoices_029.wav",
+    "start": 0.0,
+    "end": 18.94,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "फ़ोन नंबर छः नौ आठ पाँच सात सात दो चार एक छः पाँच पर एक ओ टी पी भेजा गया है कृपया इसे लाभार्थी नाम पायस्विनी दीक्षित के लिए टीका प्रमाणपत्र डाउनलोड करने के लिए दर्ज करें",
-      "hi_text_whisper": "फ़ोन नंबर छे नौ आठ पाँच सात दो चार एक छे पाँच पर एक ओटीपी भेजा गया है कृपया इसे लाभार्थी नाम पायस्विनी दीक्षित के लिए टीका प्रमाणपत्र डाउनलोड करने के लिए दर्ज करें",
-      "hi_punctuated": "फ़ोन नंबर, छः नौ, आठ पाँच सात सात दो, चार, एक छः, पाँच पर एक, ओ टी पी, भेजा, गया है कृपया, इसे लाभार्थी, नाम, पायस्विनी, दीक्षित के लिए, टीका प्रमाणपत्र, डाउनलोड, करने के लिए, दर्ज, करें।",
+      "hi_text": "फ़ोन नंबर छः नौ आठ पाँच सात सात दो चार एक छः पाँच पर एक ओ टी पी भेजा गया है, कृपया इसे लाभार्थी नाम पायस्विनी दीक्षित के लिए टीका प्रमाणपत्र डाउनलोड करने के लिए दर्ज करें।",
       "hi_start": 0.0,
       "hi_end": 18.94,
       "en_text": "On phone number six nine eight five seven seven two four one six five, an OTP has been sent, please enter it for the vaccine certificate download for beneficiary name Payaswini Dixit.",

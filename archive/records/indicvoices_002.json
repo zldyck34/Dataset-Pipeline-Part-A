@@ -1,12 +1,20 @@
 {
+  "id": "indicvoices_002",
   "audio": "outputs/preprocessed/indicvoices_002.wav",
   "duration": 12.35,
-  "hi_punctuated": "पर अगर मैं वही, बात, अगर मैं अपनी बात करूँ, तो मैं इतनी बात, नहीं कर पाती, लोगों के बीच में मैं, इतनी जल्दी, खुल, नहीं पाती, तो एक वो। चीज़, है जो मेरी बहन में, है और मुझ में नहीं, है। दूसरी, चीज़?",
+  "speaker_id": "spk-indicvoices",
+  "source": {
+    "corpus": "indicvoices",
+    "source_file": "indicvoices_002.wav",
+    "start": 0.0,
+    "end": 12.35,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "पर अगर मैं वही बात अगर मैं अपनी बात करूँ तो मैं इतनी बात नहीं कर पाती लोगों के बीच में मैं इतनी जल्दी खुल नहीं पाती तो एक वो चीज़ है जो मेरी बहन में है और मुझ में नहीं है दूसरी चीज़",
-      "hi_text_whisper": "पर अगर मैं वही बात अगरर मैं अपनी बात करूँ तो मैं इतनी बात नहीं कर पाती लोगों के बीच मैं इतनी जल्दी खुल नहीं पाती तो एक वो चीज है जो मेरी बहन में है और मुझ में नही हैं दूसरी चीज़",
-      "hi_punctuated": "पर अगर मैं वही, बात, अगर मैं अपनी बात करूँ, तो मैं इतनी बात, नहीं कर पाती, लोगों के बीच में मैं, इतनी जल्दी, खुल, नहीं पाती, तो एक वो। चीज़, है जो मेरी बहन में, है और मुझ में नहीं, है। दूसरी, चीज़?",
+      "hi_text": "पर अगर मैं वही बात, अगर मैं अपनी बात करूँ, तो मैं इतनी बात नहीं कर पाती। लोगों के बीच में मैं इतनी जल्दी खुल नहीं पाती, तो एक वो चीज़ है जो मेरी बहन में है और मुझ में नहीं है, दूसरी चीज़।",
       "hi_start": 0.0,
       "hi_end": 12.35,
       "en_text": "But if I were to do the same thing, if I talk about myself, then I cannot talk that much among people, I cannot open up that quickly, so that is one thing that is in my sister and not in me, another thing.",

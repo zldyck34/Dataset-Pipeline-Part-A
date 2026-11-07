@@ -1,12 +1,20 @@
 {
+  "id": "indicvoices_035",
   "audio": "outputs/preprocessed/indicvoices_035.wav",
   "duration": 11.89,
-  "hi_punctuated": "जी, सर तो आपकी कार के, फ्रंट वाले टायर से आवाज़ आती है कि दोनों टायर से आवाज़, आती है एवं, लेफ्ट से, या फिर, ऐसे ही। जी, सर, यह प्रॉब्लम, आपकी कार में कब से हो रही है?",
+  "speaker_id": "spk-indicvoices",
+  "source": {
+    "corpus": "indicvoices",
+    "source_file": "indicvoices_035.wav",
+    "start": 0.0,
+    "end": 11.89,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "जी सर तो आपकी कार के फ्रंट वाले टायर से आवाज़ आती है कि दोनों टायर से आवाज़ आती है एवं लेफ्ट से या फिर ऐसे ही जी सर यह प्रॉब्लम आपकी कार में कब से हो रही है",
-      "hi_text_whisper": "जैसे तो आपके पास ये फ्रंट वाले टायर सब आ जाती हैं तो दोनों टायर सब आ जाती हैं ये वो या फिर ऐसे हैं जैसे यह प्रॉब्लम आपके पास में कब से हो रही हैं",
-      "hi_punctuated": "जी, सर तो आपकी कार के, फ्रंट वाले टायर से आवाज़ आती है कि दोनों टायर से आवाज़, आती है एवं, लेफ्ट से, या फिर, ऐसे ही। जी, सर, यह प्रॉब्लम, आपकी कार में कब से हो रही है?",
+      "hi_text": "जी सर, तो आपकी कार के फ्रंट वाले टायर से आवाज़ आती है कि दोनों टायर से आवाज़ आती है एवं लेफ्ट से या फिर ऐसे ही जी सर, यह प्रॉब्लम आपकी कार में कब से हो रही है?",
       "hi_start": 0.0,
       "hi_end": 11.89,
       "en_text": "Yes sir, so does the sound come from your car's front tyre, or from both tyres, and from the left or just like that, yes sir, since when has this problem been happening in your car?",

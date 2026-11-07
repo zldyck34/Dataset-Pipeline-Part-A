@@ -1,12 +1,20 @@
 {
+  "id": "shrutilipi_010",
   "audio": "outputs/preprocessed/shrutilipi_010.wav",
   "duration": 10.24,
-  "hi_punctuated": "श्री जेटली ने कहा कि निर्णायक, प्रधानमंत्री, नरेन्द्र, मोदी ने, इसे संभव, बनाया, और एनडीए, सरकार ने यूपीए, कानून की नये सिरे से जांच की, और इसे पूरी तरह बदल दिया।",
+  "speaker_id": "spk-shrutilipi",
+  "source": {
+    "corpus": "shrutilipi",
+    "source_file": "shrutilipi_010.wav",
+    "start": 0.0,
+    "end": 10.24,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "श्री जेटली ने कहा कि निर्णायक प्रधानमंत्री नरेन्द्र मोदी ने इसे संभव बनाया और एनडीए सरकार ने यूपीए कानून की नये सिरे से जांच की और इसे पूरी तरह बदल दिया",
-      "hi_text_whisper": "श्री जेटली ने कहा की निर्णायक प्रधान मंत्री नरेंद्र मोदी ने इसे संभव बनाया और एन डी ए सरकार ने यू पी ए कानून की नए सिरे से जाँच की और इसे पूरी तरह बदल दी",
-      "hi_punctuated": "श्री जेटली ने कहा कि निर्णायक, प्रधानमंत्री, नरेन्द्र, मोदी ने, इसे संभव, बनाया, और एनडीए, सरकार ने यूपीए, कानून की नये सिरे से जांच की, और इसे पूरी तरह बदल दिया।",
+      "hi_text": "श्री जेटली ने कहा कि निर्णायक प्रधानमंत्री नरेन्द्र मोदी ने इसे संभव बनाया और एनडीए सरकार ने यूपीए कानून की नये सिरे से जांच की और इसे पूरी तरह बदल दिया।",
       "hi_start": 0.0,
       "hi_end": 10.24,
       "en_text": "Shri Jaitley said that Prime Minister Narendra Modi, being decisive, made it possible, and the NDA government reviewed the UPA law afresh and transformed it entirely.",

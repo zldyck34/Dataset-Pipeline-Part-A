@@ -1,12 +1,20 @@
 {
+  "id": "indicvoices_019",
   "audio": "outputs/preprocessed/indicvoices_019.wav",
   "duration": 10.72,
-  "hi_punctuated": "उठने, बैठने, बोलने रहने सहने। और, चलने फिरने। आदि की। अनेक सुविधा होती है, हिंदी जो है एक एक अति, आवश्यक।",
+  "speaker_id": "spk-indicvoices",
+  "source": {
+    "corpus": "indicvoices",
+    "source_file": "indicvoices_019.wav",
+    "start": 0.0,
+    "end": 10.72,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "उठने बैठने बोलने रहने सहने और चलने फिरने आदि की अनेक सुविधा होती है हिंदी जो है एक एक अति आवश्यक",
-      "hi_text_whisper": "उठे बैठने बोलने रहने सहने और चले फिरने आद की अनेक सुवधा होती है हिंदी जो है एक एक अति आवशक",
-      "hi_punctuated": "उठने, बैठने, बोलने रहने सहने। और, चलने फिरने। आदि की। अनेक सुविधा होती है, हिंदी जो है एक एक अति, आवश्यक।",
+      "hi_text": "उठने, बैठने, बोलने, रहने, सहने और चलने, फिरने आदि की अनेक सुविधा होती है। हिंदी जो है एक एक अति आवश्यक।",
       "hi_start": 0.0,
       "hi_end": 10.72,
       "en_text": "Numerous facilities are there for getting up and sitting, speaking, living and bearing, and walking and moving, etc.; Hindi is one that is highly essential.",

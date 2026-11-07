@@ -1,12 +1,20 @@
 {
+  "id": "gramvaani_018",
   "audio": "outputs/preprocessed/gramvaani_018.wav",
   "duration": 11.57,
-  "hi_punctuated": "इस, सुनने में बहुत प्रसन्नता है, मेरी जीवन में। बदलाव की, क्षण। आती रहती है, इसी के साथ। मैं ये? सन्देश, देना चाहता हूँ, बिहार मोबाइल वाणी के साथ।",
+  "speaker_id": "spk-gramvaani",
+  "source": {
+    "corpus": "gramvaani",
+    "source_file": "gramvaani_018.wav",
+    "start": 0.0,
+    "end": 11.57,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "इस सुनने में बहुत प्रसन्नता है मेरी जीवन में बदलाव की क्षण आती रहती है इसी के साथ मैं ये सन्देश देना चाहता हूँ बिहार मोबाइल वाणी के साथ",
-      "hi_text_whisper": "ये सुना मैं बहुत पसंद करता हूँ मेरी जीवन में बदलाव विचार आती रहती हैं इसी के साथ मैं ये सन्देश देना चाहता हूँ बिहार मोबाइल वाणी के साथ",
-      "hi_punctuated": "इस, सुनने में बहुत प्रसन्नता है, मेरी जीवन में। बदलाव की, क्षण। आती रहती है, इसी के साथ। मैं ये? सन्देश, देना चाहता हूँ, बिहार मोबाइल वाणी के साथ।",
+      "hi_text": "इस सुनने में बहुत प्रसन्नता है। मेरी जीवन में बदलाव की क्षण आती रहती है। इसी के साथ मैं ये सन्देश देना चाहता हूँ। बिहार मोबाइल वाणी के साथ।",
       "hi_start": 0.0,
       "hi_end": 11.57,
       "en_text": "I feel very happy hearing this; turning points keep arriving in my life, and along with this I wish to deliver this message with Bihar Mobile Vani.",

@@ -1,12 +1,20 @@
 {
+  "id": "indicvoices_036",
   "audio": "outputs/preprocessed/indicvoices_036.wav",
   "duration": 10.11,
-  "hi_punctuated": "सरयू, नदी में, डूबकर, उन। डूबने से, उनकी मौत हो गई थी। और जिसके बाद उनके चारों, पुत्रों को जेल में डाल दिया गया था।",
+  "speaker_id": "spk-indicvoices",
+  "source": {
+    "corpus": "indicvoices",
+    "source_file": "indicvoices_036.wav",
+    "start": 0.0,
+    "end": 10.11,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "सरयू नदी में डूबकर उन डूबने से उनकी मौत हो गई थी और जिसके बाद उनके चारों पुत्रों को जेल में डाल दिया गया था",
-      "hi_text_whisper": "सरयू नदी में डूब कर उन डूब डूबने से उनकी मौत हो गई थी और जिसके बाद उनके चारों पुत्रों को जेल में डाल दिया गया था",
-      "hi_punctuated": "सरयू, नदी में, डूबकर, उन। डूबने से, उनकी मौत हो गई थी। और जिसके बाद उनके चारों, पुत्रों को जेल में डाल दिया गया था।",
+      "hi_text": "सरयू नदी में डूबकर उन डूबने से उनकी मौत हो गई थी और जिसके बाद उनके चारों पुत्रों को जेल में डाल दिया गया था।",
       "hi_start": 0.0,
       "hi_end": 10.11,
       "en_text": "In the Saryu river, drowning, he died, and following that, their four sons were imprisoned.",

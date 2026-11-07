@@ -1,12 +1,20 @@
 {
+  "id": "gramvaani_007",
   "audio": "outputs/preprocessed/gramvaani_007.wav",
   "duration": 11.96,
-  "hi_punctuated": "जब? कुछ नहीं कर सकती? तो इससे अच्छा तो सरकार, बीपीएलधारी, गरीबों के लिए। वार्ड, पंचायत, गाँव। प्रखंड, एवं, जिला स्तर पर, मरने वाली।",
+  "speaker_id": "spk-gramvaani",
+  "source": {
+    "corpus": "gramvaani",
+    "source_file": "gramvaani_007.wav",
+    "start": 0.0,
+    "end": 11.96,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "जब कुछ नहीं कर सकती तो इससे अच्छा तो सरकार बीपीएलधारी गरीबों के लिए वार्ड पंचायत गाँव प्रखंड एवं जिला स्तर पर मरने वाली",
-      "hi_text_whisper": "जब कुछ नहीं कर सकती तो इससे अच्छा तो सरकार बीपीएल धारी गरीबों के लिए वार्ड पंचायत गाँव प्रखंड एवं जिला स्तर आरोप मरने वाली",
-      "hi_punctuated": "जब? कुछ नहीं कर सकती? तो इससे अच्छा तो सरकार, बीपीएलधारी, गरीबों के लिए। वार्ड, पंचायत, गाँव। प्रखंड, एवं, जिला स्तर पर, मरने वाली।",
+      "hi_text": "जब कुछ नहीं कर सकती तो इससे अच्छा तो सरकार बीपीएलधारी गरीबों के लिए वार्ड, पंचायत, गाँव, प्रखंड एवं जिला स्तर पर मरने वाली।",
       "hi_start": 0.0,
       "hi_end": 11.96,
       "en_text": "When nothing can be done, then it is better than this that the government dies for BPL poor people at the ward panchayat, village, block, and district level.",

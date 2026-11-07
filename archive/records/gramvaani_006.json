@@ -1,12 +1,20 @@
 {
+  "id": "gramvaani_006",
   "audio": "outputs/preprocessed/gramvaani_006.wav",
   "duration": 11.86,
-  "hi_punctuated": "तो जो भी है पहले का पंचायत, भवन पुराना, टोटल टोटल उसमें हम लोग बाइटिंग, चलाते, हैं तो उसमें बरसात का सीजन में पानी घुस जाता है और दसने का वाला भी है। कहीं बैठे समय, दस, जाएगा तो फिर लोगों की।",
+  "speaker_id": "spk-gramvaani",
+  "source": {
+    "corpus": "gramvaani",
+    "source_file": "gramvaani_006.wav",
+    "start": 0.0,
+    "end": 11.86,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "तो जो भी है पहले का पंचायत भवन पुराना टोटल टोटल उसमें हम लोग बाइटिंग चलाते हैं तो उसमें बरसात का सीजन में पानी घुस जाता है और दसने का वाला भी है कहीं बैठे समय दस जाएगा तो फिर लोगों की",
-      "hi_text_whisper": "जो भी है पहले कब पंचायत भवन पुराना टूटल फुटाल उसमे हम लोग बैठक चलाते है तो उसमे वर्षा का सीजन में पानी घुस जाता है और दसमे का वाला भी है कहीं बैठक समय दस जाएगा तो फिर लोगों की",
-      "hi_punctuated": "तो जो भी है पहले का पंचायत, भवन पुराना, टोटल टोटल उसमें हम लोग बाइटिंग, चलाते, हैं तो उसमें बरसात का सीजन में पानी घुस जाता है और दसने का वाला भी है। कहीं बैठे समय, दस, जाएगा तो फिर लोगों की।",
+      "hi_text": "तो जो भी है, पहले का पंचायत भवन पुराना टोटल टोटल उसमें हम लोग बाइटिंग चलाते हैं, तो उसमें बरसात का सीजन में पानी घुस जाता है, और दसने का वाला भी है। कहीं बैठे समय दस जाएगा, तो फिर लोगों की।",
       "hi_start": 0.0,
       "hi_end": 11.86,
       "en_text": "So whatever it is, the previous panchayat building old total total in that we run biting so in it in rainy season water enters and there is also a tenning one if sitting time it bites then people's",

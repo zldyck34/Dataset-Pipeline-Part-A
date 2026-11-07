@@ -1,12 +1,20 @@
 {
+  "id": "gramvaani_015",
   "audio": "outputs/preprocessed/gramvaani_015.wav",
   "duration": 10.69,
-  "hi_punctuated": "लेकिन वहाँ पर नीचे उतरने का अभी तक कोई रास्ता नहीं, गया है वहाँ पर बहुत, झाड़ जरूर रहता, है, इसीलिए, मैं ग्राम वाणी के द्वारा सरकार से अनुरोध करना चाहता हूँ।",
+  "speaker_id": "spk-gramvaani",
+  "source": {
+    "corpus": "gramvaani",
+    "source_file": "gramvaani_015.wav",
+    "start": 0.0,
+    "end": 10.69,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "लेकिन वहाँ पर नीचे उतरने का अभी तक कोई रास्ता नहीं गया है वहाँ पर बहुत झाड़ जरूर रहता है इसीलिए मैं ग्राम वाणी के द्वारा सरकार से अनुरोध करना चाहता हूँ",
-      "hi_text_whisper": "लेकिन उसे महाकवा निचे उतर तकोई रास्ता निया गया है इसे मई गराम वाहन के द्वारा सरकार ऐसी अनुभ करना चाहता हूँ",
-      "hi_punctuated": "लेकिन वहाँ पर नीचे उतरने का अभी तक कोई रास्ता नहीं, गया है वहाँ पर बहुत, झाड़ जरूर रहता, है, इसीलिए, मैं ग्राम वाणी के द्वारा सरकार से अनुरोध करना चाहता हूँ।",
+      "hi_text": "लेकिन वहाँ पर नीचे उतरने का अभी तक कोई रास्ता नहीं गया है। वहाँ पर बहुत झाड़ जरूर रहता है। इसीलिए मैं ग्राम वाणी के द्वारा सरकार से अनुरोध करना चाहता हूँ।",
       "hi_start": 0.0,
       "hi_end": 10.69,
       "en_text": "But down there a way to descend has not yet been made, there are many bushes over there for sure, so I wish to appeal to the government via Gram Vani.",

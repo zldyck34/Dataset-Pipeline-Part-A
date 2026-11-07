@@ -1,12 +1,20 @@
 {
+  "id": "gramvaani_004",
   "audio": "outputs/preprocessed/gramvaani_004.wav",
   "duration": 13.63,
-  "hi_punctuated": "सचेतना के जरिए अधिकारियो को, कर्मचारी के दायित्व को सौंपने, और गाँव गाँव में बारिश व, रोकने का सन्देश, पहुँचाने पर भी जोर देना चाहिए, और हम, सभी रिपोर्टर, एवम, वॉलेंटियर, बिहार मोबाइल वाणी के माध्यम से।",
+  "speaker_id": "spk-gramvaani",
+  "source": {
+    "corpus": "gramvaani",
+    "source_file": "gramvaani_004.wav",
+    "start": 0.0,
+    "end": 13.63,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "सचेतना के जरिए अधिकारियो को कर्मचारी के दायित्व को सौंपने और गाँव गाँव में बारिश व रोकने का सन्देश पहुँचाने पर भी जोर देना चाहिए और हम सभी रिपोर्टर एवम वॉलेंटियर बिहार मोबाइल वाणी के माध्यम से",
-      "hi_text_whisper": "सचेतना के ज़रिए अधिकारियो को कर्मचारी के दायित्व को साँपने और गाँव गाँव में बाल विवाह रोकने का सन्देश पहुँचाने आरोप भी जोर देना चाहिए और हम सभी रिपोर्टर एवम वालंटियर बिहार मोबाइल वाणी के माध्यम ऐसी",
-      "hi_punctuated": "सचेतना के जरिए अधिकारियो को, कर्मचारी के दायित्व को सौंपने, और गाँव गाँव में बारिश व, रोकने का सन्देश, पहुँचाने पर भी जोर देना चाहिए, और हम, सभी रिपोर्टर, एवम, वॉलेंटियर, बिहार मोबाइल वाणी के माध्यम से।",
+      "hi_text": "सचेतना के जरिए अधिकारियो को कर्मचारी के दायित्व को सौंपने और गाँव गाँव में बारिश व रोकने का सन्देश पहुँचाने पर भी जोर देना चाहिए और हम सभी रिपोर्टर एवम वॉलेंटियर बिहार मोबाइल वाणी के माध्यम से।",
       "hi_start": 0.0,
       "hi_end": 13.63,
       "en_text": "Through awareness, handing over the employee's responsibility to officers, and in every village spreading the message of rain and its prevention, emphasis should be given, and all of us reporters and volunteers through Bihar Mobile Vani.",

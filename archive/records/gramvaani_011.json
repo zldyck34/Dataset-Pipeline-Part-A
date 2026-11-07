@@ -1,12 +1,20 @@
 {
+  "id": "gramvaani_011",
   "audio": "outputs/preprocessed/gramvaani_011.wav",
   "duration": 10.81,
-  "hi_punctuated": "उम्मीदवार, होगी जिसे? आम जन सामाजिक, कार्यकर्ता, कम और, राजनीतिक के रूप में अधिक जानेंगे, इसमें, कोई शक नहीं, चर्च में राधो। राई।",
+  "speaker_id": "spk-gramvaani",
+  "source": {
+    "corpus": "gramvaani",
+    "source_file": "gramvaani_011.wav",
+    "start": 0.0,
+    "end": 10.81,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "उम्मीदवार होगी जिसे आम जन सामाजिक कार्यकर्ता कम और राजनीतिक के रूप में अधिक जानेंगे इसमें कोई शक नहीं चर्च में राधो राई",
-      "hi_text_whisper": "उमीदवार होगी जिसे आम जन सामाजिक कार्यकर्ता कम और और राजनीति के रूप में अधिक जानेंगे इसमें कोई शक नहीं स्टार्थी में राजू राय",
-      "hi_punctuated": "उम्मीदवार, होगी जिसे? आम जन सामाजिक, कार्यकर्ता, कम और, राजनीतिक के रूप में अधिक जानेंगे, इसमें, कोई शक नहीं, चर्च में राधो। राई।",
+      "hi_text": "उम्मीदवार होगी जिसे आम जन, सामाजिक कार्यकर्ता, कम और राजनीतिक के रूप में अधिक जानेंगे, इसमें कोई शक नहीं। चर्च में राधो राई।",
       "hi_start": 0.0,
       "hi_end": 10.81,
       "en_text": "A candidate there will be whom the common people will recognize less as a social worker and more as a political figure, without any doubt, Radho Rai in the church.",

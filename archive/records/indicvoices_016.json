@@ -1,12 +1,20 @@
 {
+  "id": "indicvoices_016",
   "audio": "outputs/preprocessed/indicvoices_016.wav",
   "duration": 12.22,
-  "hi_punctuated": "तो बोला कि नहीं, हमारा ज़मीन है तब हम सरपंच को बुलाए सरपंच को बुलाए, तो फिर? जो है सरपंच। निराकरण, कर दिया सरपंच, आया मुखिया, आया। गाँव का वार्ड, सदस्य आया।",
+  "speaker_id": "spk-indicvoices",
+  "source": {
+    "corpus": "indicvoices",
+    "source_file": "indicvoices_016.wav",
+    "start": 0.0,
+    "end": 12.22,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "तो बोला कि नहीं हमारा ज़मीन है तब हम सरपंच को बुलाए सरपंच को बुलाए तो फिर जो है सरपंच निराकरण कर दिया सरपंच आया मुखिया आया गाँव का वार्ड सदस्य आया",
-      "hi_text_whisper": "तो बोला कि नहीं हमरा जमीन है तब हम सरपंच को बुलाए सरपंच को बुलाएए तो फिर जो है सरपंच उ निराक्षण कर दिया सरपंच आया मुखिया आया गौं का वार्षदस आया",
-      "hi_punctuated": "तो बोला कि नहीं, हमारा ज़मीन है तब हम सरपंच को बुलाए सरपंच को बुलाए, तो फिर? जो है सरपंच। निराकरण, कर दिया सरपंच, आया मुखिया, आया। गाँव का वार्ड, सदस्य आया।",
+      "hi_text": "तो बोला कि नहीं हमारा ज़मीन है, तब हम सरपंच को बुलाए, सरपंच को बुलाए तो फिर जो है सरपंच निराकरण कर दिया। सरपंच आया, मुखिया आया, गाँव का वार्ड सदस्य आया।",
       "hi_start": 0.0,
       "hi_end": 12.22,
       "en_text": "So he said no, this is our land, then we called the sarpanch, called the sarpanch, then the sarpanch resolved it, the sarpanch came, the mukhiya came, the village ward member came.",

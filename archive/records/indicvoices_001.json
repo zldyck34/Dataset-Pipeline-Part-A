@@ -1,12 +1,20 @@
 {
+  "id": "indicvoices_001",
   "audio": "outputs/preprocessed/indicvoices_001.wav",
   "duration": 11.52,
-  "hi_punctuated": "बे? प्रोस्वेरा, प्लस में। केलोना। ब्रिटिश। कोलंबिया में। अपने, घरेलू, खेल खेलते, हैं।",
+  "speaker_id": "spk-indicvoices",
+  "source": {
+    "corpus": "indicvoices",
+    "source_file": "indicvoices_001.wav",
+    "start": 0.0,
+    "end": 11.52,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "बे प्रोस्वेरा प्लस में केलोना ब्रिटिश कोलंबिया में अपने घरेलू खेल खेलते हैं",
-      "hi_text_whisper": "बे प्रोस्वेरा प्लस में केलोना ब्रिटिस कोलंबिया में अपने घरेलू खेल खेलते हैं",
-      "hi_punctuated": "बे? प्रोस्वेरा, प्लस में। केलोना। ब्रिटिश। कोलंबिया में। अपने, घरेलू, खेल खेलते, हैं।",
+      "hi_text": "बे प्रोस्वेरा प्लस में केलोना ब्रिटिश कोलंबिया में अपने घरेलू खेल खेलते हैं।",
       "hi_start": 0.0,
       "hi_end": 11.52,
       "en_text": "The Bay Prosvera Plus, in Kelowna, British Columbia, play their home games.",

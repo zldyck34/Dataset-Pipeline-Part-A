@@ -1,12 +1,20 @@
 {
+  "id": "gramvaani_008",
   "audio": "outputs/preprocessed/gramvaani_008.wav",
   "duration": 11.83,
-  "hi_punctuated": "और, गुप्त, रूप से छापामारी, कर, कार्रवाई, करने का मापदंड, अपनाने, चाहिए। मैं चेयरमैन, रमन सिंह, शांति क्लब की ओर से बिहार मोबाइल वाणी के लिए मधुबनी से, धन्यवाद।",
+  "speaker_id": "spk-gramvaani",
+  "source": {
+    "corpus": "gramvaani",
+    "source_file": "gramvaani_008.wav",
+    "start": 0.0,
+    "end": 11.83,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "और गुप्त रूप से छापामारी कर कार्रवाई करने का मापदंड अपनाने चाहिए मैं चेयरमैन रमन सिंह शांति क्लब की ओर से बिहार मोबाइल वाणी के लिए मधुबनी से धन्यवाद",
-      "hi_text_whisper": "और गुपुरूप साथामारी करते का मापदंड अपने चाहिए मैं शेर नरेंद्र मसीह शांति की ओर से बिहार मोबाइल वाणी के लिए मधुबनी से धन्यवाद",
-      "hi_punctuated": "और, गुप्त, रूप से छापामारी, कर, कार्रवाई, करने का मापदंड, अपनाने, चाहिए। मैं चेयरमैन, रमन सिंह, शांति क्लब की ओर से बिहार मोबाइल वाणी के लिए मधुबनी से, धन्यवाद।",
+      "hi_text": "और गुप्त रूप से छापामारी कर कार्रवाई करने का मापदंड अपनाने चाहिए। मैं चेयरमैन रमन सिंह शांति क्लब की ओर से बिहार मोबाइल वाणी के लिए मधुबनी से धन्यवाद।",
       "hi_start": 0.0,
       "hi_end": 11.83,
       "en_text": "And covert raid-based action criteria should be adopted. I, Chairman Raman Singh, on behalf of the Peace Club, from Madhubani, for Bihar Mobile Vani, thank you.",

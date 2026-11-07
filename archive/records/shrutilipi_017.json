@@ -1,12 +1,20 @@
 {
+  "id": "shrutilipi_017",
   "audio": "outputs/preprocessed/shrutilipi_017.wav",
   "duration": 10.0,
-  "hi_punctuated": "मुख्यमंत्री ने कहा कि संस्थागत, क्वारंटीन, सुविधाएं, इस तरह से बनाई जाए, ताकि भुगतान, करने के इच्छुक लोग इनमें, भुगतान के आधार पर बेहतर, सुविधाएं, प्राप्त कर सकें।",
+  "speaker_id": "spk-shrutilipi",
+  "source": {
+    "corpus": "shrutilipi",
+    "source_file": "shrutilipi_017.wav",
+    "start": 0.0,
+    "end": 10.0,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "मुख्यमंत्री ने कहा कि संस्थागत क्वारंटीन सुविधाएं इस तरह से बनाई जाए ताकि भुगतान करने के इच्छुक लोग इनमें भुगतान के आधार पर बेहतर सुविधाएं प्राप्त कर सकें",
-      "hi_text_whisper": "मुख्यमंत्री ने कहा कि संस्थागत क्वारंटीन सुविधाएं इस तरह से बनाई जाए ताकि भुगतान करने के इच्छुक लोग इनमें भुगतान के आधार पर बेहतर सुविधाएं प्राप्त कर सकें",
-      "hi_punctuated": "मुख्यमंत्री ने कहा कि संस्थागत, क्वारंटीन, सुविधाएं, इस तरह से बनाई जाए, ताकि भुगतान, करने के इच्छुक लोग इनमें, भुगतान के आधार पर बेहतर, सुविधाएं, प्राप्त कर सकें।",
+      "hi_text": "मुख्यमंत्री ने कहा कि संस्थागत क्वारंटीन सुविधाएं इस तरह से बनाई जाए ताकि भुगतान करने के इच्छुक लोग इनमें भुगतान के आधार पर बेहतर सुविधाएं प्राप्त कर सकें।",
       "hi_start": 0.0,
       "hi_end": 10.0,
       "en_text": "The Chief Minister said that institutional quarantine facilities must be set up in such a manner that people willing to pay can obtain better facilities on a payment basis.",

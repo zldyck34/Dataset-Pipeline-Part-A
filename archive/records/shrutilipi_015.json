@@ -1,12 +1,20 @@
 {
+  "id": "shrutilipi_015",
   "audio": "outputs/preprocessed/shrutilipi_015.wav",
   "duration": 13.32,
-  "hi_punctuated": "उपभोक्ता, कार्य मंत्रालय ने बताया है कि आत्मनिर्भर, भारत, पैकेज के अंतर्गत, केन्द्र ने यह फैसला किया है कि, आठ करोड़ प्रवासी, श्रमिकों, फंसे हुए लोगों और जरूरतमंद, लोगों को, आठ लाख टन अनाज दिया जाएगा।",
+  "speaker_id": "spk-shrutilipi",
+  "source": {
+    "corpus": "shrutilipi",
+    "source_file": "shrutilipi_015.wav",
+    "start": 0.0,
+    "end": 13.32,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "उपभोक्ता कार्य मंत्रालय ने बताया है कि आत्मनिर्भर भारत पैकेज के अंतर्गत केन्द्र ने यह फैसला किया है कि आठ करोड़ प्रवासी श्रमिकों फंसे हुए लोगों और जरूरतमंद लोगों को आठ लाख टन अनाज दिया जाएगा",
-      "hi_text_whisper": "उपभोक्ता कार्य मंत्रालय ने बताया है की आत्मनिर्भर भारत पैकेज के अंतर्गत केंद्र ने ये फैसला किया है की आठ करोड़ प्रवासी श्रमिको फँसे हुए लोगो और जरुरतमंद लोगो को आठ लाख टन अनाज दिया जाएगा",
-      "hi_punctuated": "उपभोक्ता, कार्य मंत्रालय ने बताया है कि आत्मनिर्भर, भारत, पैकेज के अंतर्गत, केन्द्र ने यह फैसला किया है कि, आठ करोड़ प्रवासी, श्रमिकों, फंसे हुए लोगों और जरूरतमंद, लोगों को, आठ लाख टन अनाज दिया जाएगा।",
+      "hi_text": "उपभोक्ता कार्य मंत्रालय ने बताया है कि आत्मनिर्भर भारत पैकेज के अंतर्गत केन्द्र ने यह फैसला किया है कि आठ करोड़ प्रवासी श्रमिकों, फंसे हुए लोगों और जरूरतमंद लोगों को आठ लाख टन अनाज दिया जाएगा।",
       "hi_start": 0.0,
       "hi_end": 13.32,
       "en_text": "The Ministry of Consumer Affairs has informed that under the Atmanirbhar Bharat package, the Centre has decided that eight crore migrant workers, stranded people and needy people will be given eight lakh tonnes of food grains.",

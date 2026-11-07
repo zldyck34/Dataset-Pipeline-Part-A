@@ -1,12 +1,20 @@
 {
+  "id": "indicvoices_003",
   "audio": "outputs/preprocessed/indicvoices_003.wav",
   "duration": 16.77,
-  "hi_punctuated": "के, अंग। भोजन, न करने से। शरीर सुस्ती, कम महसूस होती है। और हमें भोजन, अत्यधिक, समय समय पर कर लेना चाहिए। और अन्य अन्य अन्य। अन्य लोगों को भी समय समय पर। भोजन करना जरूरी। है।",
+  "speaker_id": "spk-indicvoices",
+  "source": {
+    "corpus": "indicvoices",
+    "source_file": "indicvoices_003.wav",
+    "start": 0.0,
+    "end": 16.77,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "के अंग भोजन न करने से शरीर सुस्ती कम महसूस होती है और हमें भोजन अत्यधिक समय समय पर कर लेना चाहिए और अन्य अन्य अन्य अन्य लोगों को भी समय समय पर भोजन करना जरूरी है",
-      "hi_text_whisper": "कि अंग भोजना करने सड़क सुस्ती का महसूस होती है और हमें भोजन अत्यधिक समय समय पर कर लेना चाहिए और अन्य अन्य अन्य अन्य लोगों को भी समय समय पर भोजन करना जरूरी है",
-      "hi_punctuated": "के, अंग। भोजन, न करने से। शरीर सुस्ती, कम महसूस होती है। और हमें भोजन, अत्यधिक, समय समय पर कर लेना चाहिए। और अन्य अन्य अन्य। अन्य लोगों को भी समय समय पर। भोजन करना जरूरी। है।",
+      "hi_text": "के अंग भोजन न करने से शरीर सुस्ती कम महसूस होती है, और हमें भोजन अत्यधिक समय समय पर कर लेना चाहिए, और अन्य अन्य अन्य अन्य लोगों को भी समय समय पर भोजन करना जरूरी है।",
       "hi_start": 0.0,
       "hi_end": 16.77,
       "en_text": "Not consuming parts of the meal causes the body to feel less sluggish, and we must eat food again and again at short intervals, and other, other, other individuals also must eat at regular times.",

@@ -1,12 +1,20 @@
 {
+  "id": "indicvoices_028",
   "audio": "outputs/preprocessed/indicvoices_028.wav",
   "duration": 11.2,
-  "hi_punctuated": "उसमें, हमको? थूकने जाकर और मतलब एक, आवाज़ से, उसको हम बजाते, हैं शंख को। और शंख, जो है, क्षीरसागर से निकला था, और लक्ष्मी, जी का प्रतीक, है शंख।",
+  "speaker_id": "spk-indicvoices",
+  "source": {
+    "corpus": "indicvoices",
+    "source_file": "indicvoices_028.wav",
+    "start": 0.0,
+    "end": 11.2,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "उसमें हमको थूकने जाकर और मतलब एक आवाज़ से उसको हम बजाते हैं शंख को और शंख जो है क्षीरसागर से निकला था और लक्ष्मी जी का प्रतीक है शंख",
-      "hi_text_whisper": "उसमें हमको थूकने जाकर मतलब एक आवाज़ से उसको हम बजाते है शंक को और शंक जो है छिर सागर से निकला था और लक्ष्मी जी का प्रतीक है शंक",
-      "hi_punctuated": "उसमें, हमको? थूकने जाकर और मतलब एक, आवाज़ से, उसको हम बजाते, हैं शंख को। और शंख, जो है, क्षीरसागर से निकला था, और लक्ष्मी, जी का प्रतीक, है शंख।",
+      "hi_text": "उसमें हमको थूकने जाकर और मतलब एक आवाज़ से उसको हम बजाते हैं शंख को, और शंख जो है क्षीरसागर से निकला था, और लक्ष्मी जी का प्रतीक है शंख।",
       "hi_start": 0.0,
       "hi_end": 11.2,
       "en_text": "In it, we go to spit and, I mean, we sound the conch with one sound, and the conch that came from Kshirsagar and is Lakshmi ji's symbol.",

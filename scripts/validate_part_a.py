@@ -86,6 +86,10 @@ def validate_manifest(dataset_dir: Path = Path("dataset")) -> int:
                 issues.append(f"{rid}: Empty hi_text")
             if not t.endswith(SENTENCE_FINAL):
                 issues.append(f"{rid}: hi_text does not end with sentence-final punctuation: {t[-10:]}")
+            if _DIGIT.search(t):
+                issues.append(f"{rid}: hi_text contains digits (must be spoken words in IndicVoices Level 1): '{t[:40]}...'")
+            if _LATIN.search(t):
+                issues.append(f"{rid}: hi_text contains Latin characters (English words must be in Devanagari): '{t[:40]}...'")
             if s.get("hi_start") is None or s.get("hi_end") is None:
                 issues.append(f"{rid}: Sentence start/end timestamps missing")
             if not s.get("en_text", "").strip():
@@ -105,6 +109,12 @@ def validate_manifest(dataset_dir: Path = Path("dataset")) -> int:
         last_start, last_end = -1.0, 0.0
         for w in hi_words:
             w_str = w.get("w", "")
+            if _DIGIT.search(w_str):
+                issues.append(f"{rid}: Word '{w_str}' contains digits (must be spoken words)")
+                break
+            if _LATIN.search(w_str):
+                issues.append(f"{rid}: Word '{w_str}' contains Latin characters (English words must be Devanagari)")
+                break
             st = w.get("start", 0.0)
             en = w.get("end", 0.0)
             if st < 0 or en < st or st < last_start - 1e-6:

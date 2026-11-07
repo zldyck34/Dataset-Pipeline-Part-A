@@ -1,12 +1,20 @@
 {
+  "id": "gramvaani_003",
   "audio": "outputs/preprocessed/gramvaani_003.wav",
   "duration": 11.63,
-  "hi_punctuated": "धनबाद के जिला कोर्डिनेटर, सफाजुल, आजाद, रविन्द्र महतो फर्तेश्वर, महतो, मदन लाल चौहान, राधू, राय बीरबल महतो कंचन, कुमारी रानी कुमारी। गुलाम।",
+  "speaker_id": "spk-gramvaani",
+  "source": {
+    "corpus": "gramvaani",
+    "source_file": "gramvaani_003.wav",
+    "start": 0.0,
+    "end": 11.63,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "धनबाद के जिला कोर्डिनेटर सफाजुल आजाद रविन्द्र महतो फर्तेश्वर महतो मदन लाल चौहान राधू राय बीरबल महतो कंचन कुमारी रानी कुमारी गुलाम",
-      "hi_text_whisper": "धनबाद कोडिनेट रविंदर मतो मदनलाल चौहान राजे बीरबल मतो कंचन कुमारी रानी कुमारी उलाम",
-      "hi_punctuated": "धनबाद के जिला कोर्डिनेटर, सफाजुल, आजाद, रविन्द्र महतो फर्तेश्वर, महतो, मदन लाल चौहान, राधू, राय बीरबल महतो कंचन, कुमारी रानी कुमारी। गुलाम।",
+      "hi_text": "धनबाद के जिला कोर्डिनेटर सफाजुल आजाद, रविन्द्र महतो, फर्तेश्वर महतो, मदन लाल चौहान, राधू राय, बीरबल महतो, कंचन कुमारी, रानी कुमारी गुलाम।",
       "hi_start": 0.0,
       "hi_end": 11.63,
       "en_text": "Dhanbad's district coordinator Safajul Azad, Ravindra Mahato, Farteshwar Mahato, Madan Lal Chauhan, Radhu Rai, Birbal Mahato, Kanchan Kumari, Rani Kumari, Ghulam.",

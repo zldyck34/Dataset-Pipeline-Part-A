@@ -1,12 +1,20 @@
 {
+  "id": "indicvoices_026",
   "audio": "outputs/preprocessed/indicvoices_026.wav",
   "duration": 12.13,
-  "hi_punctuated": "हमें। गाड़ी की ज़रूरत, है, और, हम, अपने समय, निर्धारित पर उस। टाइम पर वहाँ पहुँच। सकूँ? इसके लिए मुझे।",
+  "speaker_id": "spk-indicvoices",
+  "source": {
+    "corpus": "indicvoices",
+    "source_file": "indicvoices_026.wav",
+    "start": 0.0,
+    "end": 12.13,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "हमें गाड़ी की ज़रूरत है और हम अपने समय निर्धारित पर उस टाइम पर वहाँ पहुँच सकूँ इसके लिए मुझे",
-      "hi_text_whisper": "गारी कि जरुअत हम अपने समय निर्धारी उस टाइम पे वहाँ पहुच सकूँ इसके लिए मुझे",
-      "hi_punctuated": "हमें। गाड़ी की ज़रूरत, है, और, हम, अपने समय, निर्धारित पर उस। टाइम पर वहाँ पहुँच। सकूँ? इसके लिए मुझे।",
+      "hi_text": "हमें गाड़ी की ज़रूरत है, और हम अपने समय निर्धारित पर उस टाइम पर वहाँ पहुँच सकूँ, इसके लिए मुझे।",
       "hi_start": 0.0,
       "hi_end": 12.13,
       "en_text": "We require a car and so that I can reach there on time as per my schedule, I need.",

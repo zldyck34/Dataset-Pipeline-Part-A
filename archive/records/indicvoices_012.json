@@ -1,12 +1,20 @@
 {
+  "id": "indicvoices_012",
   "audio": "outputs/preprocessed/indicvoices_012.wav",
   "duration": 11.97,
-  "hi_punctuated": "इससे, हमारे, जितने भी कार्य हैं। अति, उत्तम होते हैं, इसमें किसी प्रकार की कोई। गड़बड़ी, नहीं होती है, न किसी प्रकार के कोई और।",
+  "speaker_id": "spk-indicvoices",
+  "source": {
+    "corpus": "indicvoices",
+    "source_file": "indicvoices_012.wav",
+    "start": 0.0,
+    "end": 11.97,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "इससे हमारे जितने भी कार्य हैं अति उत्तम होते हैं इसमें किसी प्रकार की कोई गड़बड़ी नहीं होती है न किसी प्रकार के कोई और",
-      "hi_text_whisper": "इसे हमारे जितन भी कार अतम होतम होतम होतम",
-      "hi_punctuated": "इससे, हमारे, जितने भी कार्य हैं। अति, उत्तम होते हैं, इसमें किसी प्रकार की कोई। गड़बड़ी, नहीं होती है, न किसी प्रकार के कोई और।",
+      "hi_text": "इससे हमारे जितने भी कार्य हैं, अति उत्तम होते हैं। इसमें किसी प्रकार की कोई गड़बड़ी नहीं होती है, न किसी प्रकार के कोई और।",
       "hi_start": 0.0,
       "hi_end": 11.97,
       "en_text": "With this, all our work turns out excellent, there is no fault of any sort in it, nor anything else of any sort.",

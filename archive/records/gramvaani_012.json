@@ -1,12 +1,20 @@
 {
+  "id": "gramvaani_012",
   "audio": "outputs/preprocessed/gramvaani_012.wav",
   "duration": 10.72,
-  "hi_punctuated": "कि, बच्चे, लेने वालों की संख्या। अब समय आ गया है। कि इन बच्चों का। जिम्मा, सरकार, ले, और गर्भपात पर रोक लगा दे। कौन जानता। है।",
+  "speaker_id": "spk-gramvaani",
+  "source": {
+    "corpus": "gramvaani",
+    "source_file": "gramvaani_012.wav",
+    "start": 0.0,
+    "end": 10.72,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "कि बच्चे लेने वालों की संख्या अब समय आ गया है कि इन बच्चों का जिम्मा सरकार ले और गर्भपात पर रोक लगा दे कौन जानता है",
-      "hi_text_whisper": "की बच्चे लेने वालों की संख्या में अब समय आ गया हैं की इन बच्चों का जिम्मा सरकार ने और गर्भपात पर रोक लगा देते हैं कौन जनता हैं",
-      "hi_punctuated": "कि, बच्चे, लेने वालों की संख्या। अब समय आ गया है। कि इन बच्चों का। जिम्मा, सरकार, ले, और गर्भपात पर रोक लगा दे। कौन जानता। है।",
+      "hi_text": "कि बच्चे लेने वालों की संख्या अब समय आ गया है कि इन बच्चों का जिम्मा सरकार ले और गर्भपात पर रोक लगा दे। कौन जानता है।",
       "hi_start": 0.0,
       "hi_end": 10.72,
       "en_text": "Who knows, the number of baby-takers, now the time has come that the government takes charge of these children and bans abortion.",

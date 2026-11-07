@@ -1,12 +1,20 @@
 {
+  "id": "indicvoices_027",
   "audio": "outputs/preprocessed/indicvoices_027.wav",
   "duration": 10.43,
-  "hi_punctuated": "अनेक, प्रकार की बातें, अपने यहाँ से वहाँ, कर सकते, हैं। हिंदी जो है, जो, इस देश की। सबसे बड़ी। महत्वपूर्ण।",
+  "speaker_id": "spk-indicvoices",
+  "source": {
+    "corpus": "indicvoices",
+    "source_file": "indicvoices_027.wav",
+    "start": 0.0,
+    "end": 10.43,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "अनेक प्रकार की बातें अपने यहाँ से वहाँ कर सकते हैं हिंदी जो है जो इस देश की सबसे बड़ी महत्वपूर्ण",
-      "hi_text_whisper": "अनेक प्रकार की बातें अपनी यहाँ से वहाँ कर सकते हैं हिंदी जो है जो इस देश की सबसे बड़ी महत्वपूर्ण",
-      "hi_punctuated": "अनेक, प्रकार की बातें, अपने यहाँ से वहाँ, कर सकते, हैं। हिंदी जो है, जो, इस देश की। सबसे बड़ी। महत्वपूर्ण।",
+      "hi_text": "अनेक प्रकार की बातें अपने यहाँ से वहाँ कर सकते हैं। हिंदी जो है जो इस देश की सबसे बड़ी महत्वपूर्ण।",
       "hi_start": 0.0,
       "hi_end": 10.43,
       "en_text": "Various kinds of things can be done from here to there using Hindi, which is this country's most important language.",

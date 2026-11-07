@@ -1,12 +1,20 @@
 {
+  "id": "gramvaani_019",
   "audio": "outputs/preprocessed/gramvaani_019.wav",
   "duration": 10.68,
-  "hi_punctuated": "इसी का स्तर गिरने का मुख्य कारण भारतीय संस्कृति, और परम्पराओं का सबक सबक, बच्चों को न, पढ़ाना, है, दुर्भाग्य की बात है की भारत में आज लोग शिक्षा को मात्र डिग्री पाना समझ कर।",
+  "speaker_id": "spk-gramvaani",
+  "source": {
+    "corpus": "gramvaani",
+    "source_file": "gramvaani_019.wav",
+    "start": 0.0,
+    "end": 10.68,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "इसी का स्तर गिरने का मुख्य कारण भारतीय संस्कृति और परम्पराओं का सबक सबक बच्चों को न पढ़ाना है दुर्भाग्य की बात है की भारत में आज लोग शिक्षा को मात्र डिग्री पाना समझ कर",
-      "hi_text_whisper": "किसी का स्तर गिरने का मुख्य कारण इसी संस्कृति और परम्पराओ का सबक सबक बच्चों को न पढ़ाना है दुर्भाग्य की बात है की भारत में आज लोग श्रुखा को मात्र गिरनी पाना समझ कर",
-      "hi_punctuated": "इसी का स्तर गिरने का मुख्य कारण भारतीय संस्कृति, और परम्पराओं का सबक सबक, बच्चों को न, पढ़ाना, है, दुर्भाग्य की बात है की भारत में आज लोग शिक्षा को मात्र डिग्री पाना समझ कर।",
+      "hi_text": "इसी का स्तर गिरने का मुख्य कारण भारतीय संस्कृति और परम्पराओं का सबक सबक बच्चों को न पढ़ाना है। दुर्भाग्य की बात है की भारत में आज लोग शिक्षा को मात्र डिग्री पाना समझ कर।",
       "hi_start": 0.0,
       "hi_end": 10.68,
       "en_text": "The main reason for this level dropping is that the lesson, lesson of Indian culture and traditions is not taught to children. It is unfortunate that in India today, people regard education merely as acquiring a degree.",

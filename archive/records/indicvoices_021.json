@@ -1,12 +1,20 @@
 {
+  "id": "indicvoices_021",
   "audio": "outputs/preprocessed/indicvoices_021.wav",
   "duration": 10.36,
-  "hi_punctuated": "हैं, यहाँ? यह यह, यहाँ के, सराय मीर के, आजमगढ़ के सराय मीर ज़िले के रहने वाले हैं, जिनका नाम मुंबई में, बम बम विस्फोट?",
+  "speaker_id": "spk-indicvoices",
+  "source": {
+    "corpus": "indicvoices",
+    "source_file": "indicvoices_021.wav",
+    "start": 0.0,
+    "end": 10.36,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "हैं यहाँ यह यह यहाँ के सराय मीर के आजमगढ़ के सराय मीर ज़िले के रहने वाले हैं जिनका नाम मुंबई में बम बम विस्फोट",
-      "hi_text_whisper": "हैं यहां यह यह यहां के सरायमेर के अअ आजमगढ़ के सरायमेर जिले के रहने वाले हैं जिनका नाम मुंबई में बम बम",
-      "hi_punctuated": "हैं, यहाँ? यह यह, यहाँ के, सराय मीर के, आजमगढ़ के सराय मीर ज़िले के रहने वाले हैं, जिनका नाम मुंबई में, बम बम विस्फोट?",
+      "hi_text": "हैं यहाँ यह यह यहाँ के सराय मीर के आजमगढ़ के सराय मीर ज़िले के रहने वाले हैं, जिनका नाम मुंबई में बम बम विस्फोट।",
       "hi_start": 0.0,
       "hi_end": 10.36,
       "en_text": "They live here, in Sarai Mir, Azamgarh's Sarai Mir district, whose name is Bomb Bomb Blast in Mumbai.",

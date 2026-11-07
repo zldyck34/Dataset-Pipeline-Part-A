@@ -1,12 +1,20 @@
 {
+  "id": "indicvoices_038",
   "audio": "outputs/preprocessed/indicvoices_038.wav",
   "duration": 13.58,
-  "hi_punctuated": "इसके लिए मैं। आपका। सदा आभारी बना रहूँगा। और, मैं। मेरी यात्रा। मंगलमय। हो, इसके लिए, इसके? लिए मैं भी?",
+  "speaker_id": "spk-indicvoices",
+  "source": {
+    "corpus": "indicvoices",
+    "source_file": "indicvoices_038.wav",
+    "start": 0.0,
+    "end": 13.58,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "इसके लिए मैं आपका सदा आभारी बना रहूँगा और मैं मेरी यात्रा मंगलमय हो इसके लिए इसके लिए मैं भी",
-      "hi_text_whisper": "इसक लिए मैं आपका सजा हम्मारी बना रहांगा और तो मेरी यात्रा मंगलमय हो इसके लिएए इसके लिएए मैं भी",
-      "hi_punctuated": "इसके लिए मैं। आपका। सदा आभारी बना रहूँगा। और, मैं। मेरी यात्रा। मंगलमय। हो, इसके लिए, इसके? लिए मैं भी?",
+      "hi_text": "इसके लिए मैं आपका सदा आभारी बना रहूँगा और मैं मेरी यात्रा मंगलमय हो इसके लिए इसके लिए मैं भी।",
       "hi_start": 0.0,
       "hi_end": 13.58,
       "en_text": "For this I will forever remain grateful to you and for my journey to be auspicious for this I also",

@@ -1,12 +1,20 @@
 {
+  "id": "rasa_009",
   "audio": "outputs/preprocessed/rasa_009.wav",
   "duration": 10.8,
-  "hi_punctuated": "मानव, संसाधन, विकास, मंत्री, प्रकाश, जावडेकर ने कहा है, कि पिछले पाँच वर्षों में सरकार ने, ज़्यादा रोज़गार, पैदा करने के लगातार, प्रयास किए हैं।",
+  "speaker_id": "spk-rasa",
+  "source": {
+    "corpus": "rasa",
+    "source_file": "rasa_009.wav",
+    "start": 0.0,
+    "end": 10.8,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "मानव संसाधन विकास मंत्री प्रकाश जावडेकर ने कहा है कि पिछले पाँच वर्षों में सरकार ने ज़्यादा रोज़गार पैदा करने के लगातार प्रयास किए हैं",
-      "hi_text_whisper": "मान्व साधन विकास मंत्री प्रकाश जावडेकर ने कहा है की पिछले पांच वर्षों में सरकार ने ज्यादा रोजगार पैदा करने के लगातार प्रयास किए हैं",
-      "hi_punctuated": "मानव, संसाधन, विकास, मंत्री, प्रकाश, जावडेकर ने कहा है, कि पिछले पाँच वर्षों में सरकार ने, ज़्यादा रोज़गार, पैदा करने के लगातार, प्रयास किए हैं।",
+      "hi_text": "मानव संसाधन विकास मंत्री प्रकाश जावडेकर ने कहा है कि पिछले पाँच वर्षों में सरकार ने ज़्यादा रोज़गार पैदा करने के लगातार प्रयास किए हैं।",
       "hi_start": 0.0,
       "hi_end": 10.8,
       "en_text": "Human Resource Development Minister Prakash Javadekar has said that in the last five years, the government has made continuous efforts to create more jobs.",

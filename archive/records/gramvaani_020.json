@@ -1,12 +1,20 @@
 {
+  "id": "gramvaani_020",
   "audio": "outputs/preprocessed/gramvaani_020.wav",
   "duration": 11.31,
-  "hi_punctuated": "इनसे। स्पष्टतः। मैं। बहुत। बेसब्री से इंतजार करता रहता हूँ कि, मैं। मैं कुछ भी कर सकती हूँ एपिसोड, सुनूँगा बिहार मोबाइल वाले।",
+  "speaker_id": "spk-gramvaani",
+  "source": {
+    "corpus": "gramvaani",
+    "source_file": "gramvaani_020.wav",
+    "start": 0.0,
+    "end": 11.31,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "इनसे स्पष्टतः मैं बहुत बेसब्री से इंतजार करता रहता हूँ कि मैं मैं कुछ भी कर सकती हूँ एपिसोड सुनूँगा बिहार मोबाइल वाले",
-      "hi_text_whisper": "इनसे स्पष्ट सा मैं बहुत बेसब्री से इंतेज़ार करता रहता हूँ की मैं मैं कुछ भी कर सकती हूँ ये अपिसोड सुनना बिहार मोबाइल वाणी",
-      "hi_punctuated": "इनसे। स्पष्टतः। मैं। बहुत। बेसब्री से इंतजार करता रहता हूँ कि, मैं। मैं कुछ भी कर सकती हूँ एपिसोड, सुनूँगा बिहार मोबाइल वाले।",
+      "hi_text": "इनसे स्पष्टतः मैं बहुत बेसब्री से इंतजार करता रहता हूँ कि मैं मैं कुछ भी कर सकती हूँ। एपिसोड सुनूँगा बिहार मोबाइल वाले।",
       "hi_start": 0.0,
       "hi_end": 11.31,
       "en_text": "Obviously, I keep waiting very eagerly to listen to any episode of Bihar Mobile Waale.",

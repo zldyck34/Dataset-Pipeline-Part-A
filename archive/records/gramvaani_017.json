@@ -1,12 +1,20 @@
 {
+  "id": "gramvaani_017",
   "audio": "outputs/preprocessed/gramvaani_017.wav",
   "duration": 11.2,
-  "hi_punctuated": "अब, प्रकृति। आत्मा, मानव जीवन में चार। दोषी, चार होना, पड़ता है और प्रकृति, संतुलन, बनाए रखने के लिए, जीवन में, अधिक से? अधिक।",
+  "speaker_id": "spk-gramvaani",
+  "source": {
+    "corpus": "gramvaani",
+    "source_file": "gramvaani_017.wav",
+    "start": 0.0,
+    "end": 11.2,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "अब प्रकृति आत्मा मानव जीवन में चार दोषी चार होना पड़ता है और प्रकृति संतुलन बनाए रखने के लिए जीवन में अधिक से अधिक",
-      "hi_text_whisper": "अब प्रकृति आजता की मानस जीवन में चार दो ऐसी चार होना पड़ता है और प्रकृति संतुलन बनाये रखने के लिए जीवन में अधिक ऐसी अधिक",
-      "hi_punctuated": "अब, प्रकृति। आत्मा, मानव जीवन में चार। दोषी, चार होना, पड़ता है और प्रकृति, संतुलन, बनाए रखने के लिए, जीवन में, अधिक से? अधिक।",
+      "hi_text": "अब प्रकृति आत्मा मानव जीवन में चार दोषी चार होना पड़ता है और प्रकृति संतुलन बनाए रखने के लिए जीवन में अधिक से अधिक।",
       "hi_start": 0.0,
       "hi_end": 11.2,
       "en_text": "Now nature spirit, in human life, four guilty four it becomes, and to maintain nature balance, more and more in life.",

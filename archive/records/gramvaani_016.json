@@ -1,12 +1,20 @@
 {
+  "id": "gramvaani_016",
   "audio": "outputs/preprocessed/gramvaani_016.wav",
   "duration": 11.12,
-  "hi_punctuated": "उस, मोबाइल को मोबाइल से दूर रहना, चाहते नहीं, यदि उस मोबाइल से दूर किया जाता है तो, अरे बाप, मैं कहाँ, आ गया? मम्मी, पापा, मेरे, बगल में ही खड़ा है, और यदि वही, मोबाइल से भी जाए, तो वो कहते, हैं।",
+  "speaker_id": "spk-gramvaani",
+  "source": {
+    "corpus": "gramvaani",
+    "source_file": "gramvaani_016.wav",
+    "start": 0.0,
+    "end": 11.12,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "उस मोबाइल को मोबाइल से दूर रहना चाहते नहीं यदि उस मोबाइल से दूर किया जाता है तो अरे बाप मैं कहाँ आ गया मम्मी पापा मेरे बगल में ही खड़ा है और यदि वही मोबाइल से भी जाए तो वो कहते हैं",
-      "hi_text_whisper": "मोबाइल ऐसी दूर रहना चाहते नहीं यदि मोबाइल ऐसी दूर किया तो अरे बाप में कहा आ गया मम्मी बाप मेरे बदले पे ख़राब हैं और यदि वहीं मोबाइल दे दी जाए तो वो कहते हैं",
-      "hi_punctuated": "उस, मोबाइल को मोबाइल से दूर रहना, चाहते नहीं, यदि उस मोबाइल से दूर किया जाता है तो, अरे बाप, मैं कहाँ, आ गया? मम्मी, पापा, मेरे, बगल में ही खड़ा है, और यदि वही, मोबाइल से भी जाए, तो वो कहते, हैं।",
+      "hi_text": "उस मोबाइल को मोबाइल से दूर रहना चाहते नहीं। यदि उस मोबाइल से दूर किया जाता है तो अरे बाप मैं कहाँ आ गया? मम्मी पापा मेरे बगल में ही खड़ा है और यदि वही मोबाइल से भी जाए तो वो कहते हैं।",
       "hi_start": 0.0,
       "hi_end": 11.12,
       "en_text": "That mobile, don't want to stay away from it; if it is taken away from that mobile, then oh my, where have I reached, mom dad are standing right next to me, and if it goes from the same mobile as well, then they say.",

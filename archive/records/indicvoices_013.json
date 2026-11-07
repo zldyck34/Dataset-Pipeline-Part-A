@@ -1,12 +1,20 @@
 {
+  "id": "indicvoices_013",
   "audio": "outputs/preprocessed/indicvoices_013.wav",
   "duration": 16.67,
-  "hi_punctuated": "जो चलते हैं रोडवेज, और यात्रा की जो, और, हिंदी इसमें सबसे बड़ी कारगर। विषय होती, है, इस तरह से, हिंदी जो है हमारे, राज्य के लिए। शिक्षा व्यवस्था के लिए। जो अति, आवश्यक, चीज़ निभाती, है, शिक्षा में।",
+  "speaker_id": "spk-indicvoices",
+  "source": {
+    "corpus": "indicvoices",
+    "source_file": "indicvoices_013.wav",
+    "start": 0.0,
+    "end": 16.67,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "जो चलते हैं रोडवेज और यात्रा की जो और हिंदी इसमें सबसे बड़ी कारगर विषय होती है इस तरह से हिंदी जो है हमारे राज्य के लिए शिक्षा व्यवस्था के लिए जो अति आवश्यक चीज़ निभाती है शिक्षा में",
-      "hi_text_whisper": "जो चलते हैं रोडवेजोर यात्रा की जो हिंदी इसमे सबसे बडी कार्ग बिसै होती है इस तरह से हिंदी जो है हमारे राज्य के लिए शिक्षा व्यवस्था के लिए जो अति आवश्यक चीज निभाती है शिक्षा मे",
-      "hi_punctuated": "जो चलते हैं रोडवेज, और यात्रा की जो, और, हिंदी इसमें सबसे बड़ी कारगर। विषय होती, है, इस तरह से, हिंदी जो है हमारे, राज्य के लिए। शिक्षा व्यवस्था के लिए। जो अति, आवश्यक, चीज़ निभाती, है, शिक्षा में।",
+      "hi_text": "जो चलते हैं रोडवेज और यात्रा की जो और हिंदी इसमें सबसे बड़ी कारगर विषय होती है। इस तरह से हिंदी जो है हमारे राज्य के लिए, शिक्षा व्यवस्था के लिए जो अति आवश्यक चीज़ निभाती है, शिक्षा में।",
       "hi_start": 0.0,
       "hi_end": 16.67,
       "en_text": "Those who go by roadways and the journey, and Hindi is the most effective subject in this, in this manner, Hindi which is the most essential thing for our state's education system, plays a role in education.",

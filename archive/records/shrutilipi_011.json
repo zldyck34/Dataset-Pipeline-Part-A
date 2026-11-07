@@ -1,12 +1,20 @@
 {
+  "id": "shrutilipi_011",
   "audio": "outputs/preprocessed/shrutilipi_011.wav",
   "duration": 10.4,
-  "hi_punctuated": "अंग्रेजी, दैनिक हिंदुस्तान, टाइम्स ने गृह मंत्री अमित शाह की कोरोना संकट को लेकर, उत्तर प्रदेश हरियाणा, और दिल्ली के मुख्यमंत्रियों के साथ हुई बैठक को। प्रमुखता से प्रकाशित, किया है।",
+  "speaker_id": "spk-shrutilipi",
+  "source": {
+    "corpus": "shrutilipi",
+    "source_file": "shrutilipi_011.wav",
+    "start": 0.0,
+    "end": 10.4,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "अंग्रेजी दैनिक हिंदुस्तान टाइम्स ने गृह मंत्री अमित शाह की कोरोना संकट को लेकर उत्तर प्रदेश हरियाणा और दिल्ली के मुख्यमंत्रियों के साथ हुई बैठक को प्रमुखता से प्रकाशित किया है",
-      "hi_text_whisper": "अंग्रेजी दैनिक हिंदोस्तान टाइम्स ने गृह मंत्री अमित शाह की कोरोना संकट को लेकर उत्तर प्रदेश हरियाणा और दिल्ली के मुख्यमंत्रियों के साथ हुई बैठक को प्रमुखता से प्रकाशित किया है",
-      "hi_punctuated": "अंग्रेजी, दैनिक हिंदुस्तान, टाइम्स ने गृह मंत्री अमित शाह की कोरोना संकट को लेकर, उत्तर प्रदेश हरियाणा, और दिल्ली के मुख्यमंत्रियों के साथ हुई बैठक को। प्रमुखता से प्रकाशित, किया है।",
+      "hi_text": "अंग्रेजी दैनिक हिंदुस्तान टाइम्स ने गृह मंत्री अमित शाह की कोरोना संकट को लेकर उत्तर प्रदेश, हरियाणा और दिल्ली के मुख्यमंत्रियों के साथ हुई बैठक को प्रमुखता से प्रकाशित किया है।",
       "hi_start": 0.0,
       "hi_end": 10.4,
       "en_text": "The English daily Hindustan Times has given prominence to publishing Home Minister Amit Shah's meeting with the Chief Ministers of Uttar Pradesh, Haryana and Delhi concerning the Corona crisis.",

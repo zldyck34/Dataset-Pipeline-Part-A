@@ -1,12 +1,20 @@
 {
+  "id": "indicvoices_025",
   "audio": "outputs/preprocessed/indicvoices_025.wav",
   "duration": 12.01,
-  "hi_punctuated": "और। यहाँ पे कई तरह के कई, तरह के ये यज्ञ भी किए जाते हैं, चंद्रमा, ऋषि आश्रम, जनपद, मुख्यालय के, पाँच किलोमीटर, च के, दूर दूर तमसा, नदी के किनारे, मौजूद, है?",
+  "speaker_id": "spk-indicvoices",
+  "source": {
+    "corpus": "indicvoices",
+    "source_file": "indicvoices_025.wav",
+    "start": 0.0,
+    "end": 12.01,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "और यहाँ पे कई तरह के कई तरह के ये यज्ञ भी किए जाते हैं चंद्रमा ऋषि आश्रम जनपद मुख्यालय के पाँच किलोमीटर च के दूर दूर तमसा नदी के किनारे मौजूद है",
-      "hi_text_whisper": "और यहाँ पे कई तरह कई तरह के यज्ञ भी किए जाते हैं चंद्रमा ऋषि आश्रम जनपथ मुख्यालय के पाँच किलोमीटर च के दूर दूर तमसा नदी के किनारे मौजूद हैं",
-      "hi_punctuated": "और। यहाँ पे कई तरह के कई, तरह के ये यज्ञ भी किए जाते हैं, चंद्रमा, ऋषि आश्रम, जनपद, मुख्यालय के, पाँच किलोमीटर, च के, दूर दूर तमसा, नदी के किनारे, मौजूद, है?",
+      "hi_text": "और यहाँ पे कई तरह के कई तरह के ये यज्ञ भी किए जाते हैं। चंद्रमा ऋषि आश्रम जनपद मुख्यालय के पाँच किलोमीटर च के दूर दूर तमसा नदी के किनारे मौजूद है।",
       "hi_start": 0.0,
       "hi_end": 12.01,
       "en_text": "And here, many types, many types of these yajnas are also performed, Chandra Rishi Ashram is present on the banks of the Tamsa River, five kilometers from the district headquarters, far away.",

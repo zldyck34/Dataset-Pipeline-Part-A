@@ -1,12 +1,20 @@
 {
+  "id": "gramvaani_001",
   "audio": "outputs/preprocessed/gramvaani_001.wav",
   "duration": 11.0,
-  "hi_punctuated": "शहर के लिए निकल। जब दोनो भाई, कुछ पैसा, बचत करके। माता पिता को देते, थे, और। कुछ पैसा इकट्ठा करके, दूसरी, बार जब, घर।",
+  "speaker_id": "spk-gramvaani",
+  "source": {
+    "corpus": "gramvaani",
+    "source_file": "gramvaani_001.wav",
+    "start": 0.0,
+    "end": 11.0,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "शहर के लिए निकल जब दोनो भाई कुछ पैसा बचत करके माता पिता को देते थे और कुछ पैसा इकट्ठा करके दूसरी बार जब घर",
-      "hi_text_whisper": "शहर के लिए निकाल जब दोनो भाई कुछ पैसा बचत करके माता पिता को देते थे और कुछ पैसा इकट्ठा करके दूसरी बार जब घर",
-      "hi_punctuated": "शहर के लिए निकल। जब दोनो भाई, कुछ पैसा, बचत करके। माता पिता को देते, थे, और। कुछ पैसा इकट्ठा करके, दूसरी, बार जब, घर।",
+      "hi_text": "शहर के लिए निकल जब दोनो भाई कुछ पैसा बचत करके माता पिता को देते थे और कुछ पैसा इकट्ठा करके दूसरी बार जब घर।",
       "hi_start": 0.0,
       "hi_end": 11.0,
       "en_text": "On leaving for the city, the two brothers would save some money and give it to their parents and collect some money, and the second time, when [going back] home.",

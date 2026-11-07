@@ -1,12 +1,20 @@
 {
+  "id": "rasa_016",
   "audio": "outputs/preprocessed/rasa_016.wav",
   "duration": 11.91,
-  "hi_punctuated": "भारत ने आज ऑस्ट्रेलिया के ख़िलाफ़, दूसरे, वनडे, मैच में, मेज़बान, टीम के दो सौ अट्ठानवे के स्कोर को, चार गेंद, शेष रहते, पार कर, छह विकेट से जीत हासिल। की।",
+  "speaker_id": "spk-rasa",
+  "source": {
+    "corpus": "rasa",
+    "source_file": "rasa_016.wav",
+    "start": 0.0,
+    "end": 11.91,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "भारत ने आज ऑस्ट्रेलिया के ख़िलाफ़ दूसरे वनडे मैच में मेज़बान टीम के दो सौ अट्ठानवे के स्कोर को चार गेंद शेष रहते पार कर छह विकेट से जीत हासिल की",
-      "hi_text_whisper": "भारत ने आजे आस्टे भारत आजेटे टू आर जेटू जेए भारत आजेए जेएटू आजेए जेएटू आजेए",
-      "hi_punctuated": "भारत ने आज ऑस्ट्रेलिया के ख़िलाफ़, दूसरे, वनडे, मैच में, मेज़बान, टीम के दो सौ अट्ठानवे के स्कोर को, चार गेंद, शेष रहते, पार कर, छह विकेट से जीत हासिल। की।",
+      "hi_text": "भारत ने आज ऑस्ट्रेलिया के ख़िलाफ़ दूसरे वनडे मैच में मेज़बान टीम के दो सौ अट्ठानवे के स्कोर को चार गेंद शेष रहते पार कर छह विकेट से जीत हासिल की।",
       "hi_start": 0.0,
       "hi_end": 11.91,
       "en_text": "India today against Australia in the second ODI match the host team's two hundred ninety-eight score with four balls remaining crossed and six wickets by victory achieved.",

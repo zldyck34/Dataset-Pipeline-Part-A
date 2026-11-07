@@ -1,12 +1,20 @@
 {
+  "id": "indicvoices_030",
   "audio": "outputs/preprocessed/indicvoices_030.wav",
   "duration": 10.78,
-  "hi_punctuated": "में के, मामले में, उभर कर। सामने आता है हालाँकि, अबू सलेम ने, कालू सलेम के नाम पर, बम धमाकों में जाने से, आजमगढ़ की। छवि।",
+  "speaker_id": "spk-indicvoices",
+  "source": {
+    "corpus": "indicvoices",
+    "source_file": "indicvoices_030.wav",
+    "start": 0.0,
+    "end": 10.78,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "में के मामले में उभर कर सामने आता है हालाँकि अबू सलेम ने कालू सलेम के नाम पर बम धमाकों में जाने से आजमगढ़ की छवि",
-      "hi_text_whisper": "में के मामले में उभर कर अ सामने आता है हालाकि अबू सलेम ने अलू सलेम के नाम पर बम धमाकों में जाने से आजमगढ़ की छवि",
-      "hi_punctuated": "में के, मामले में, उभर कर। सामने आता है हालाँकि, अबू सलेम ने, कालू सलेम के नाम पर, बम धमाकों में जाने से, आजमगढ़ की। छवि।",
+      "hi_text": "में के मामले में उभर कर सामने आता है। हालाँकि अबू सलेम ने कालू सलेम के नाम पर बम धमाकों में जाने से आजमगढ़ की छवि।",
       "hi_start": 0.0,
       "hi_end": 10.78,
       "en_text": "In the matter of, emerges however that Abu Salem, in Kalu Salem's name, went to bomb blasts, Azamgarh's image",

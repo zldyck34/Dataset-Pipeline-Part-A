@@ -1,12 +1,20 @@
 {
+  "id": "indicvoices_022",
   "audio": "outputs/preprocessed/indicvoices_022.wav",
   "duration": 10.47,
-  "hi_punctuated": "हमारा, क्षेत्र, यानि कि आज़मगढ़। जनपद। ज, हम, हमारा क्षेत्र, आज़मगढ़, तमसा, नदी के, किनारे, बसा हुआ, है।",
+  "speaker_id": "spk-indicvoices",
+  "source": {
+    "corpus": "indicvoices",
+    "source_file": "indicvoices_022.wav",
+    "start": 0.0,
+    "end": 10.47,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "हमारा क्षेत्र यानि कि आज़मगढ़ जनपद ज हम हमारा क्षेत्र आज़मगढ़ तमसा नदी के किनारे बसा हुआ है",
-      "hi_text_whisper": "हमारा क्षेत्र यानी की आजमगढ़ जनपत हम हमारा क्षेत्र आजमगढ़ तमसा नदी के किनारे बसा हुआ है",
-      "hi_punctuated": "हमारा, क्षेत्र, यानि कि आज़मगढ़। जनपद। ज, हम, हमारा क्षेत्र, आज़मगढ़, तमसा, नदी के, किनारे, बसा हुआ, है।",
+      "hi_text": "हमारा क्षेत्र यानि कि आज़मगढ़ जनपद ज हम हमारा क्षेत्र आज़मगढ़ तमसा नदी के किनारे बसा हुआ है।",
       "hi_start": 0.0,
       "hi_end": 10.47,
       "en_text": "Our area, i.e., Azamgarh district, our area Azamgarh is settled on the banks of the Tamsa river.",

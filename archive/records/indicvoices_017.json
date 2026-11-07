@@ -1,12 +1,20 @@
 {
+  "id": "indicvoices_017",
   "audio": "outputs/preprocessed/indicvoices_017.wav",
   "duration": 10.05,
-  "hi_punctuated": "मकान, बनाने में मकान, बनाने में, एक बीत, जो है ज़मीन, हमरे, ज़मीन में घर बना दिया। तो हम बोले भैया इस तरह से घर काहे बनाए, हैं, यह तो हमारा ज़मीन, है।",
+  "speaker_id": "spk-indicvoices",
+  "source": {
+    "corpus": "indicvoices",
+    "source_file": "indicvoices_017.wav",
+    "start": 0.0,
+    "end": 10.05,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "मकान बनाने में मकान बनाने में एक बीत जो है ज़मीन हमरे ज़मीन में घर बना दिया तो हम बोले भैया इस तरह से घर काहे बनाए हैं यह तो हमारा ज़मीन है",
-      "hi_text_whisper": "मकान बने मकान बनने में एक बीच जो है जमीन हमरे जमीन में घर बना दिया तो हम बोले भैया इस तरह से घर काहे बनाए हैं ई तो हमरा जमीन है",
-      "hi_punctuated": "मकान, बनाने में मकान, बनाने में, एक बीत, जो है ज़मीन, हमरे, ज़मीन में घर बना दिया। तो हम बोले भैया इस तरह से घर काहे बनाए, हैं, यह तो हमारा ज़मीन, है।",
+      "hi_text": "मकान बनाने में मकान बनाने में एक बीत जो है ज़मीन हमरे ज़मीन में घर बना दिया, तो हम बोले, भैया इस तरह से घर काहे बनाए हैं यह तो हमारा ज़मीन है।",
       "hi_start": 0.0,
       "hi_end": 10.05,
       "en_text": "When making a house, when making a house, one issue is the land; in our land a house got built, so we said, 'Brother, why has the house been built like this? This is our land.'",

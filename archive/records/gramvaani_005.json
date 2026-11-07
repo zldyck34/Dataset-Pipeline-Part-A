@@ -1,12 +1,20 @@
 {
+  "id": "gramvaani_005",
   "audio": "outputs/preprocessed/gramvaani_005.wav",
   "duration": 10.67,
-  "hi_punctuated": "बात, नहीं है। हमें, यहाँ से। शीघ्र, जाना होगा। जरी, कुटी के बारे में तो गुरु जी ने, कुछ बताया, ही नहीं, था। उन्होंने।",
+  "speaker_id": "spk-gramvaani",
+  "source": {
+    "corpus": "gramvaani",
+    "source_file": "gramvaani_005.wav",
+    "start": 0.0,
+    "end": 10.67,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "बात नहीं है हमें यहाँ से शीघ्र जाना होगा जरी कुटी के बारे में तो गुरु जी ने कुछ बताया ही नहीं था उन्होंने",
-      "hi_text_whisper": "बात बात नही हमें यहा सीक जाना होगा ज बादी कुछ बता होगा उन्होंने",
-      "hi_punctuated": "बात, नहीं है। हमें, यहाँ से। शीघ्र, जाना होगा। जरी, कुटी के बारे में तो गुरु जी ने, कुछ बताया, ही नहीं, था। उन्होंने।",
+      "hi_text": "बात नहीं है हमें यहाँ से शीघ्र जाना होगा। जरी कुटी के बारे में तो गुरु जी ने कुछ बताया ही नहीं था उन्होंने।",
       "hi_start": 0.0,
       "hi_end": 10.67,
       "en_text": "Not the issue, we have to leave from here soon, regarding the Jari Kuti Guruji had not informed us anything.",

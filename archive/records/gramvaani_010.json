@@ -1,12 +1,20 @@
 {
+  "id": "gramvaani_010",
   "audio": "outputs/preprocessed/gramvaani_010.wav",
   "duration": 11.62,
-  "hi_punctuated": "भ्रष्टाचार, शिष्टाचार, बन गया है, सभी, जगह घूसखोरी, निगरानी, द्वारा, उसी को पकड़ा जा रहा है, जिस पर कोई पब्लिक, पड़, गए हो और, उसे पकड़वाया। हो।",
+  "speaker_id": "spk-gramvaani",
+  "source": {
+    "corpus": "gramvaani",
+    "source_file": "gramvaani_010.wav",
+    "start": 0.0,
+    "end": 11.62,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "भ्रष्टाचार शिष्टाचार बन गया है सभी जगह घूसखोरी निगरानी द्वारा उसी को पकड़ा जा रहा है जिस पर कोई पब्लिक पड़ गए हो और उसे पकड़वाया हो",
-      "hi_text_whisper": "भ्रष्टा शिष्टाचार बन गया हैं उन द्वारा कुछ को पकड़ा जा रहा हैं जिस आरोप कोई पब्लिक आरोप गए हो और उनसे पकड़वाया हो",
-      "hi_punctuated": "भ्रष्टाचार, शिष्टाचार, बन गया है, सभी, जगह घूसखोरी, निगरानी, द्वारा, उसी को पकड़ा जा रहा है, जिस पर कोई पब्लिक, पड़, गए हो और, उसे पकड़वाया। हो।",
+      "hi_text": "भ्रष्टाचार शिष्टाचार बन गया है। सभी जगह घूसखोरी निगरानी द्वारा उसी को पकड़ा जा रहा है जिस पर कोई पब्लिक पड़ गए हो और उसे पकड़वाया हो।",
       "hi_start": 0.0,
       "hi_end": 11.62,
       "en_text": "Corruption has become the norm, everywhere bribery is being caught by surveillance only the one on whom the public has fallen and got caught.",

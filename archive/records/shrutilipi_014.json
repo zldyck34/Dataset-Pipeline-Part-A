@@ -1,12 +1,20 @@
 {
+  "id": "shrutilipi_014",
   "audio": "outputs/preprocessed/shrutilipi_014.wav",
   "duration": 10.84,
-  "hi_punctuated": "समूह की संयोजक, आशा, चपलोत ने आकाशवाणी के साथ बातचीत में बताया कि। इस समूह का मुख्य उद्देश्य, बाल विवाह, दहेज, और मृत्यु, भोज जैसी कुरीतियों को समाप्त, करना है।",
+  "speaker_id": "spk-shrutilipi",
+  "source": {
+    "corpus": "shrutilipi",
+    "source_file": "shrutilipi_014.wav",
+    "start": 0.0,
+    "end": 10.84,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "समूह की संयोजक आशा चपलोत ने आकाशवाणी के साथ बातचीत में बताया कि इस समूह का मुख्य उद्देश्य बाल विवाह दहेज और मृत्यु भोज जैसी कुरीतियों को समाप्त करना है",
-      "hi_text_whisper": "समूह की संयोजक आशा चपलोत ने आकाशवाणी के साथ बातचीत में बताया की इस समूह का मुख्या उद्देश्य बाल विवाह दहेज़ और मृदा भूत जैसी कुरीतियों को समाप्त करना है",
-      "hi_punctuated": "समूह की संयोजक, आशा, चपलोत ने आकाशवाणी के साथ बातचीत में बताया कि। इस समूह का मुख्य उद्देश्य, बाल विवाह, दहेज, और मृत्यु, भोज जैसी कुरीतियों को समाप्त, करना है।",
+      "hi_text": "समूह की संयोजक आशा चपलोत ने आकाशवाणी के साथ बातचीत में बताया कि इस समूह का मुख्य उद्देश्य बाल विवाह, दहेज और मृत्यु भोज जैसी कुरीतियों को समाप्त करना है।",
       "hi_start": 0.0,
       "hi_end": 10.84,
       "en_text": "Speaking with All India Radio, the convenor of the group, Asha Chaplot, said that this group's primary aim is to eliminate evils such as child marriage, dowry and the death feast.",

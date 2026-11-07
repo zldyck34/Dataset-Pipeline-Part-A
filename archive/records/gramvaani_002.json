@@ -1,12 +1,20 @@
 {
+  "id": "gramvaani_002",
   "audio": "outputs/preprocessed/gramvaani_002.wav",
   "duration": 11.72,
-  "hi_punctuated": "बीच में ही पढ़ाई, छोड़कर भाग जाते थे। आज कल आषाढ़, शरफ कहते हैं। अच्छा हुआ की शरफों। ने मेरा समय समय, नष्ट कर। दिया।",
+  "speaker_id": "spk-gramvaani",
+  "source": {
+    "corpus": "gramvaani",
+    "source_file": "gramvaani_002.wav",
+    "start": 0.0,
+    "end": 11.72,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "बीच में ही पढ़ाई छोड़कर भाग जाते थे आज कल आषाढ़ शरफ कहते हैं अच्छा हुआ की शरफों ने मेरा समय समय नष्ट कर दिया",
-      "hi_text_whisper": "बीच में ही पढाई छोर कर भाग जाते थे आजकल अच्चाई चरस कहते हैं अच्छा हुआ की दर्ज को निमेरा समय समय नष्ट कर दिया",
-      "hi_punctuated": "बीच में ही पढ़ाई, छोड़कर भाग जाते थे। आज कल आषाढ़, शरफ कहते हैं। अच्छा हुआ की शरफों। ने मेरा समय समय, नष्ट कर। दिया।",
+      "hi_text": "बीच में ही पढ़ाई छोड़कर भाग जाते थे। आज कल आषाढ़ शरफ कहते हैं अच्छा हुआ की शरफों ने मेरा समय समय नष्ट कर दिया।",
       "hi_start": 0.0,
       "hi_end": 11.72,
       "en_text": "In the middle he used to run away from studies, nowadays Ashadh Sharaf says it is good that Sharaf has destroyed my time.",

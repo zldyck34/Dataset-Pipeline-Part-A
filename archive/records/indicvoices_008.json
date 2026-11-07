@@ -1,12 +1,20 @@
 {
+  "id": "indicvoices_008",
   "audio": "outputs/preprocessed/indicvoices_008.wav",
   "duration": 12.07,
-  "hi_punctuated": "बड़ों को सम्मान, देते हैं। बच्चों को, सुलाते, हैं। रात में सुबह जल्दी उठाते हैं ब्रश भोजन कराते हैं। उनके साथ थोड़ा टाइम पास करते हैं।",
+  "speaker_id": "spk-indicvoices",
+  "source": {
+    "corpus": "indicvoices",
+    "source_file": "indicvoices_008.wav",
+    "start": 0.0,
+    "end": 12.07,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "बड़ों को सम्मान देते हैं बच्चों को सुलाते हैं रात में सुबह जल्दी उठाते हैं ब्रश भोजन कराते हैं उनके साथ थोड़ा टाइम पास करते हैं",
-      "hi_text_whisper": "बड़ों को सम्मान देते हैं बच्चों को सुलाते हैं रात में सुबह जल्दी उठाते हैं प्रश्न अर्जन कराते हैं उनके साथ थोड़ा टाइम पास करते हैं",
-      "hi_punctuated": "बड़ों को सम्मान, देते हैं। बच्चों को, सुलाते, हैं। रात में सुबह जल्दी उठाते हैं ब्रश भोजन कराते हैं। उनके साथ थोड़ा टाइम पास करते हैं।",
+      "hi_text": "बड़ों को सम्मान देते हैं, बच्चों को सुलाते हैं, रात में सुबह जल्दी उठाते हैं, ब्रश भोजन कराते हैं, उनके साथ थोड़ा टाइम पास करते हैं।",
       "hi_start": 0.0,
       "hi_end": 12.07,
       "en_text": "Give respect to elders, put children to sleep at night, wake them up early in the morning, make them brush and give food, pass some time with them.",

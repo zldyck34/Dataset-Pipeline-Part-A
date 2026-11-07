@@ -1,12 +1,20 @@
 {
+  "id": "indicvoices_033",
   "audio": "outputs/preprocessed/indicvoices_033.wav",
   "duration": 10.26,
-  "hi_punctuated": "जी सर तो उन्होंने, जब आपकी कार चला रहे थे तो शायद किसी गड्ढे ओड्ढे में, कार के, अचानक, जाने की वजह से आपकी कार का फ्रंट, कार का राइट की, ओर का शॉकर, खराब हो चुका है।",
+  "speaker_id": "spk-indicvoices",
+  "source": {
+    "corpus": "indicvoices",
+    "source_file": "indicvoices_033.wav",
+    "start": 0.0,
+    "end": 10.26,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "जी सर तो उन्होंने जब आपकी कार चला रहे थे तो शायद किसी गड्ढे ओड्ढे में कार के अचानक जाने की वजह से आपकी कार का फ्रंट कार का राइट की ओर का शॉकर खराब हो चुका है",
-      "hi_text_whisper": "जी सर तो उन्होंने जब आपकी कार चला रहे थे तो शायद किसी गड्ढे वड्ढे में कार की अचानक जाने की वजह से आपकी कार का फ्रंट कार का राईट ओर का शॉकर खराब हो चुका है",
-      "hi_punctuated": "जी सर तो उन्होंने, जब आपकी कार चला रहे थे तो शायद किसी गड्ढे ओड्ढे में, कार के, अचानक, जाने की वजह से आपकी कार का फ्रंट, कार का राइट की, ओर का शॉकर, खराब हो चुका है।",
+      "hi_text": "जी सर तो उन्होंने जब आपकी कार चला रहे थे तो शायद किसी गड्ढे ओड्ढे में कार के अचानक जाने की वजह से आपकी कार का फ्रंट कार का राइट की ओर का शॉकर खराब हो चुका है।",
       "hi_start": 0.0,
       "hi_end": 10.26,
       "en_text": "Yes sir, therefore, while he was driving your car, maybe because the car suddenly went into a pothole, your car's front, the right side's shocker, is now damaged.",

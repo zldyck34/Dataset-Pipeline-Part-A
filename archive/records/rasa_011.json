@@ -1,12 +1,20 @@
 {
+  "id": "rasa_011",
   "audio": "outputs/preprocessed/rasa_011.wav",
   "duration": 12.3,
-  "hi_punctuated": "प्रदेश में तापमान में गिरावट, और शीत लहर के कारण कड़ाके की ठंड जारी है। और सीकर, ज़िले के फतेहपुर में, फिर न्यूनतम, तापमान, जमाव, बिंदु से नीचे, दर्ज किया गया, है।",
+  "speaker_id": "spk-rasa",
+  "source": {
+    "corpus": "rasa",
+    "source_file": "rasa_011.wav",
+    "start": 0.0,
+    "end": 12.3,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "प्रदेश में तापमान में गिरावट और शीत लहर के कारण कड़ाके की ठंड जारी है और सीकर ज़िले के फतेहपुर में फिर न्यूनतम तापमान जमाव बिंदु से नीचे दर्ज किया गया है",
-      "hi_text_whisper": "प्र प्र ताप्र में गिरावट और सीकर जैस जैस जैस जैस जैस जैस जैसस जैसस जैसस जैसस जैसस जैसस",
-      "hi_punctuated": "प्रदेश में तापमान में गिरावट, और शीत लहर के कारण कड़ाके की ठंड जारी है। और सीकर, ज़िले के फतेहपुर में, फिर न्यूनतम, तापमान, जमाव, बिंदु से नीचे, दर्ज किया गया, है।",
+      "hi_text": "प्रदेश में तापमान में गिरावट और शीत लहर के कारण कड़ाके की ठंड जारी है और सीकर ज़िले के फतेहपुर में फिर न्यूनतम तापमान जमाव बिंदु से नीचे दर्ज किया गया है।",
       "hi_start": 0.0,
       "hi_end": 12.3,
       "en_text": "In the state, with temperature falling and a cold wave, intense cold persists, and in Sikar district's Fatehpur, once more the minimum temperature was recorded below the freezing point.",

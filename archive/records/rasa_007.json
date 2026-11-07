@@ -1,12 +1,20 @@
 {
+  "id": "rasa_007",
   "audio": "outputs/preprocessed/rasa_007.wav",
   "duration": 10.67,
-  "hi_punctuated": "कॉर्बेट, नेशनल, पार्क के चारों, ओर, बाग, ही बाग हैं? इसी वजह से उसके आस पास किसी भी होमस्टे में रहने की सोच से ही, मेरे पसीने, छूट रहे हैं।",
+  "speaker_id": "spk-rasa",
+  "source": {
+    "corpus": "rasa",
+    "source_file": "rasa_007.wav",
+    "start": 0.0,
+    "end": 10.67,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "कॉर्बेट नेशनल पार्क के चारों ओर बाग ही बाग हैं इसी वजह से उसके आस पास किसी भी होमस्टे में रहने की सोच से ही मेरे पसीने छूट रहे हैं",
-      "hi_text_whisper": "कॉर्पेट नेशनल पार्क के चारों ओर बाग ही बाग हैं इसी वजह से उसके आसपास किसी भी होमस्टे में रहने की सोच से ही मेरे पसीने छूट रहे हैं",
-      "hi_punctuated": "कॉर्बेट, नेशनल, पार्क के चारों, ओर, बाग, ही बाग हैं? इसी वजह से उसके आस पास किसी भी होमस्टे में रहने की सोच से ही, मेरे पसीने, छूट रहे हैं।",
+      "hi_text": "कॉर्बेट नेशनल पार्क के चारों ओर बाग ही बाग हैं। इसी वजह से उसके आस पास किसी भी होमस्टे में रहने की सोच से ही मेरे पसीने छूट रहे हैं।",
       "hi_start": 0.0,
       "hi_end": 10.67,
       "en_text": "Corbett National Park is surrounded by gardens all around, which is why the very thought of staying in any homestay near it makes me sweat.",

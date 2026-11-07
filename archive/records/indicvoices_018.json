@@ -1,12 +1,20 @@
 {
+  "id": "indicvoices_018",
   "audio": "outputs/preprocessed/indicvoices_018.wav",
   "duration": 18.75,
-  "hi_punctuated": "और जौन बा कि, साफ सफाई से रहता? है। पूजा पाठ में जौन बा कि ध्यान, ज़्यादा देते हैं मैंने। उसको, जौन बा कि, गणेश, जी का मूर्ति बनाना, है मैंने अपने मम्मी से सीखे थे कभी कभी भी गलती हो जाता है, तो, गलती का माफ़ भी कर देता हूँ।",
+  "speaker_id": "spk-indicvoices",
+  "source": {
+    "corpus": "indicvoices",
+    "source_file": "indicvoices_018.wav",
+    "start": 0.0,
+    "end": 18.75,
+    "synthetic": false,
+    "model": null,
+    "voice": null
+  },
   "sentences": [
     {
-      "hi_text": "और जौन बा कि साफ सफाई से रहता है पूजा पाठ में जौन बा कि ध्यान ज़्यादा देते हैं मैंने उसको जौन बा कि गणेश जी का मूर्ति बनाना है मैंने अपने मम्मी से सीखे थे कभी कभी भी गलती हो जाता है तो गलती का माफ़ भी कर देता हूँ",
-      "hi_text_whisper": "औ जौन बा कि साफाई सफाई से रहता है पूजौंपाट मैंनपाटा है है औरररर जौनपाई जौनबा कि साफिरियाँ हैं",
-      "hi_punctuated": "और जौन बा कि, साफ सफाई से रहता? है। पूजा पाठ में जौन बा कि ध्यान, ज़्यादा देते हैं मैंने। उसको, जौन बा कि, गणेश, जी का मूर्ति बनाना, है मैंने अपने मम्मी से सीखे थे कभी कभी भी गलती हो जाता है, तो, गलती का माफ़ भी कर देता हूँ।",
+      "hi_text": "और जौन बा कि साफ सफाई से रहता है। पूजा पाठ में जौन बा कि ध्यान ज़्यादा देते हैं। मैंने उसको जौन बा कि गणेश जी का मूर्ति बनाना है। मैंने अपने मम्मी से सीखे थे। कभी कभी भी गलती हो जाता है तो गलती का माफ़ भी कर देता हूँ।",
       "hi_start": 0.0,
       "hi_end": 18.75,
       "en_text": "And the person who lives with cleanliness, the person who focuses more on pooja, I said he should make an idol of Ganesha, I learnt from my mother that if a mistake happens at times, I forgive that mistake.",
