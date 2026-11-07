@@ -23,32 +23,50 @@ log = logging.getLogger(__name__)
 SENTENCE_FINAL_PUNCT = ("।", "?", "!", ".", "॥")
 
 
-def _get_source_metadata(clip_stem: str, clip_name: str, duration: float) -> tuple[str, SourceMetadata, str | None]:
-    """Look up provenance from data/dataset_manifest.json if available, or infer from filename."""
-    clip_id = clip_stem
-    corpus = clip_stem.rsplit("_", 1)[0] if "_" in clip_stem else "general"
-    speaker_id = f"spk-{corpus}"
+_DATASET_MANIFEST_CACHE: dict[str, dict] | None = None
 
+
+def _load_manifest_cache() -> dict[str, dict]:
+    global _DATASET_MANIFEST_CACHE
+    if _DATASET_MANIFEST_CACHE is not None:
+        return _DATASET_MANIFEST_CACHE
+    cache: dict[str, dict] = {}
     manifest_path = Path("data/dataset_manifest.json")
     if manifest_path.exists():
         try:
             import json
             entries = json.loads(manifest_path.read_text(encoding="utf-8"))
             for item in entries:
-                if item.get("clip") == clip_name or Path(item.get("clip", "")).stem == clip_stem:
-                    return (
-                        clip_id,
-                        SourceMetadata(
-                            corpus=item.get("dataset", corpus),
-                            source_file=item.get("clip", clip_name),
-                            start=float(item.get("slice_start", 0.0)),
-                            end=float(item.get("slice_end", duration)),
-                            synthetic=False,
-                        ),
-                        speaker_id,
-                    )
+                clip_val = item.get("clip", "")
+                if clip_val:
+                    cache[clip_val] = item
+                    cache[Path(clip_val).stem] = item
         except Exception:
             pass
+    _DATASET_MANIFEST_CACHE = cache
+    return _DATASET_MANIFEST_CACHE
+
+
+def _get_source_metadata(clip_stem: str, clip_name: str, duration: float) -> tuple[str, SourceMetadata, str | None]:
+    """Look up provenance from data/dataset_manifest.json if available, or infer from filename."""
+    clip_id = clip_stem
+    corpus = clip_stem.rsplit("_", 1)[0] if "_" in clip_stem else "general"
+    speaker_id = f"spk-{corpus}"
+
+    cache = _load_manifest_cache()
+    if clip_name in cache or clip_stem in cache:
+        item = cache.get(clip_name) or cache[clip_stem]
+        return (
+            clip_id,
+            SourceMetadata(
+                corpus=item.get("dataset", corpus),
+                source_file=item.get("clip", clip_name),
+                start=float(item.get("slice_start", 0.0)),
+                end=float(item.get("slice_end", duration)),
+                synthetic=False,
+            ),
+            speaker_id,
+        )
 
     return (
         clip_id,
