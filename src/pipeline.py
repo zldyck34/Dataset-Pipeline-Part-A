@@ -11,13 +11,56 @@ import torch
 
 from src.aligner.base import AlignerModel
 from src.asr.base import ASRModel
+from src.normalizer import ensure_sentence_final_punctuation, normalize_indic_verbatim
 from src.preprocessing import get_duration, preprocess
 from src.punctuation.base import PunctuationModel
 from src.registry import get_aligner, get_asr, get_punctuation, get_t2t
-from src.schema import Alignment, ClipResult, SentenceOut, Transcript, WordSpan, WordOut
+from src.schema import Alignment, ClipResult, SentenceOut, SourceMetadata, Transcript, WordSpan, WordOut
 from src.t2t.base import T2TModel
 
 log = logging.getLogger(__name__)
+
+SENTENCE_FINAL_PUNCT = ("।", "?", "!", ".", "॥")
+
+
+def _get_source_metadata(clip_stem: str, clip_name: str, duration: float) -> tuple[str, SourceMetadata, str | None]:
+    """Look up provenance from data/dataset_manifest.json if available, or infer from filename."""
+    clip_id = clip_stem
+    corpus = clip_stem.rsplit("_", 1)[0] if "_" in clip_stem else "general"
+    speaker_id = f"spk-{corpus}"
+
+    manifest_path = Path("data/dataset_manifest.json")
+    if manifest_path.exists():
+        try:
+            import json
+            entries = json.loads(manifest_path.read_text(encoding="utf-8"))
+            for item in entries:
+                if item.get("clip") == clip_name or Path(item.get("clip", "")).stem == clip_stem:
+                    return (
+                        clip_id,
+                        SourceMetadata(
+                            corpus=item.get("dataset", corpus),
+                            source_file=item.get("clip", clip_name),
+                            start=float(item.get("slice_start", 0.0)),
+                            end=float(item.get("slice_end", duration)),
+                            synthetic=False,
+                        ),
+                        speaker_id,
+                    )
+        except Exception:
+            pass
+
+    return (
+        clip_id,
+        SourceMetadata(
+            corpus=corpus,
+            source_file=clip_name,
+            start=0.0,
+            end=round(duration, 3),
+            synthetic=False,
+        ),
+        speaker_id,
+    )
 
 AUDIO_EXTENSIONS = {
     ".wav", ".mp3", ".flac", ".m4a", ".mp4", ".mpeg", ".mpg",
@@ -164,12 +207,15 @@ def run_staged(
                     hi_text=transcript.text,
                 )
 
+                clip_id, source_meta, speaker_id = _get_source_metadata(clip.stem, clip.name, duration)
                 clip_res = ClipResult(
+                    id=clip_id,
                     audio=relative_audio,
                     duration=duration,
-                    hi_text=transcript.text,
-                    hi_words=hi_words,
+                    speaker_id=speaker_id,
+                    source=source_meta,
                     sentences=[sentence],
+                    hi_words=hi_words,
                 )
                 atomic_write_json(json_out, clip_res)
                 if idx % 25 == 0 or idx == len(phase1_queue):
@@ -197,7 +243,7 @@ def run_staged(
         if json_out.exists():
             try:
                 res = ClipResult.model_validate_json(json_out.read_text(encoding="utf-8"))
-                if any(s.hi_punctuated is None for s in res.sentences) or overwrite:
+                if any(not s.hi_text.strip().endswith(SENTENCE_FINAL_PUNCT) for s in res.sentences) or overwrite:
                     phase2_queue.append((json_out, res))
             except Exception as e:
                 log.warning("Could not read %s for Phase 2: %s", json_out.name, e)
@@ -227,9 +273,10 @@ def run_staged(
                     )
                     transcript = Transcript(text=res.sentences[0].hi_text)
                     punctuated_text = punct_model.punctuate(None, transcript, alignment)
+                    punctuated_text = ensure_sentence_final_punctuation(normalize_indic_verbatim(punctuated_text))
 
                     for s in res.sentences:
-                        s.hi_punctuated = punctuated_text
+                        s.hi_text = punctuated_text
 
                     atomic_write_json(json_out, res)
 
@@ -295,7 +342,7 @@ def run_staged(
             done = 0
             for c0 in range(0, len(phase3_queue), PHASE3_CHUNK_CLIPS):
                 chunk = phase3_queue[c0 : c0 + PHASE3_CHUNK_CLIPS]
-                src_texts = [s.hi_punctuated or s.hi_text for _, res in chunk for s in res.sentences]
+                src_texts = [s.hi_text for _, res in chunk for s in res.sentences]
                 try:
                     if isinstance(t2t_model, T2TModel):
                         flat = t2t_model.translate_many(src_texts)
@@ -312,7 +359,7 @@ def run_staged(
                         if flat is not None:
                             clip_results = flat[pos : pos + n]
                         else:
-                            clip_results = [t2t_model.translate(s.hi_punctuated or s.hi_text) for s in res.sentences]
+                            clip_results = [t2t_model.translate(s.hi_text) for s in res.sentences]
                         apply_translations(res, clip_results)
                         atomic_write_json(json_out, res)
                     except Exception as e:
@@ -468,7 +515,7 @@ def run(
                     existing_result = None
 
             if existing_result is not None and not overwrite:
-                needs_punct = any(s.hi_punctuated is None for s in existing_result.sentences)
+                needs_punct = any(not s.hi_text.strip().endswith(SENTENCE_FINAL_PUNCT) for s in existing_result.sentences)
                 already_translated = (
                     bool(existing_result.sentences)
                     and all(s.en_text is not None for s in existing_result.sentences)
@@ -498,9 +545,10 @@ def run(
                             alignment = Alignment(start=0.0, end=existing_result.duration, words=[])
                         transcript = Transcript(text=existing_result.sentences[0].hi_text)
                         punctuated_text = punct_model.punctuate(None, transcript, alignment)
+                        punctuated_text = ensure_sentence_final_punctuation(normalize_indic_verbatim(punctuated_text))
 
                         for s in existing_result.sentences:
-                            s.hi_punctuated = punctuated_text
+                            s.hi_text = punctuated_text
                         updated = True
 
                 if existing_result is not None and needs_t2t:
@@ -509,7 +557,7 @@ def run(
                     if t2t is not None:
                         trans_method = "llm"
                         for s in existing_result.sentences:
-                            source_text = s.hi_punctuated or s.hi_text
+                            source_text = s.hi_text
                             t2t_res = t2t.translate(source_text)
                             s.en_text = t2t_res.en_text
                             s.en_alt = t2t_res.en_alt
@@ -534,6 +582,7 @@ def run(
             transcript = asr.transcribe(wav_path)
             alignment = aligner.align(wav_path, transcript)
             punctuated_text = punct_model.punctuate(wav_path, transcript, alignment)
+            final_hi_text = ensure_sentence_final_punctuation(normalize_indic_verbatim(punctuated_text or transcript.text))
 
             en_text = None
             en_alt: list[str] = []
@@ -543,8 +592,7 @@ def run(
                 t2t = get_loaded_t2t()
                 if t2t is not None:
                     log.info("Translating transcript with T2T pipeline...")
-                    text_to_translate = punctuated_text or transcript.text
-                    t2t_res = t2t.translate(text_to_translate)
+                    t2t_res = t2t.translate(final_hi_text)
                     en_text = t2t_res.en_text
                     en_alt = t2t_res.en_alt
                     trans_method = t2t_res.translation_method
@@ -554,13 +602,16 @@ def run(
             except ValueError:
                 relative_audio = PurePosixPath(wav_path.name).as_posix()
 
+            clip_id, source_meta, speaker_id = _get_source_metadata(clip.stem, clip.name, duration)
             result = ClipResult(
+                id=clip_id,
                 audio=relative_audio,
                 duration=duration,
+                speaker_id=speaker_id,
+                source=source_meta,
                 sentences=[
                     SentenceOut(
-                        hi_text=transcript.text,
-                        hi_punctuated=punctuated_text,
+                        hi_text=final_hi_text,
                         hi_start=alignment.start,
                         hi_end=alignment.end,
                         en_text=en_text,

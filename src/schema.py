@@ -30,11 +30,15 @@ class Alignment:
 
 
 class SentenceOut(BaseModel):
+    """Sentence-level segment with verbatim punctuated Hindi and English translation targets.
+    
+    Per Section 3 Part A & Section 5.2:
+    - hi_text holds the verbatim transcript ending with sentence-final punctuation (। / ? / !).
+    """
+
     hi_text: str
     hi_start: float
     hi_end: float
-    hi_punctuated: str | None = None
-    hi_text_whisper: Optional[str] = None
     en_text: Optional[str] = None
     en_alt: list[str] = Field(default_factory=list)
 
@@ -45,9 +49,26 @@ class WordOut(BaseModel):
     end: float
 
 
+class SourceMetadata(BaseModel):
+    """Provenance tracking required by Section 5.2 to calculate unique training hours."""
+
+    corpus: str
+    source_file: str
+    start: float
+    end: float
+    synthetic: bool = False
+    model: Optional[str] = None
+    voice: Optional[str] = None
+
+
 class ClipResult(BaseModel):
+    """Complete record specification for Part A dataset per Section 5.2."""
+
+    id: str
     audio: str
     duration: float
+    speaker_id: Optional[str] = None
+    source: SourceMetadata
     sentences: list[SentenceOut]
     hi_words: list[WordOut]
-    translation_method: Optional[str] = "llm"
+    translation_method: Optional[str] = "indictrans2"

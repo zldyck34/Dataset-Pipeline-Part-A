@@ -7,7 +7,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 from src.pipeline import _format_duration, run
-from src.schema import Alignment, ClipResult, SentenceOut, Transcript, WordSpan, WordOut
+from src.schema import Alignment, ClipResult, SentenceOut, SourceMetadata, Transcript, WordSpan, WordOut
 
 
 def test_format_duration():
@@ -148,14 +148,15 @@ def test_skip_logic_avoids_audio_preprocessing_on_enrichment(tmp_path: Path):
 
     # Create existing JSON that only needs punctuation
     existing_data = ClipResult(
+        id="clip_exist",
         audio="clip_exist.wav",
         duration=2.0,
+        source=SourceMetadata(corpus="test", source_file="clip_exist.wav", start=0.0, end=2.0, synthetic=False),
         sentences=[
             SentenceOut(
                 hi_text="परीक्षण वाक्य",
                 hi_start=0.0,
                 hi_end=2.0,
-                hi_punctuated=None,
             )
         ],
         hi_words=[WordOut(w="परीक्षण", start=0.0, end=1.0), WordOut(w="वाक्य", start=1.0, end=2.0)],
@@ -183,7 +184,7 @@ def test_skip_logic_avoids_audio_preprocessing_on_enrichment(tmp_path: Path):
     # preprocess must NOT be called on enrichment
     assert preprocess_mock.call_count == 0
     updated_res = ClipResult.model_validate_json((out_dir / "clip_exist.json").read_text(encoding="utf-8"))
-    assert updated_res.sentences[0].hi_punctuated == "परीक्षण वाक्य।"
+    assert updated_res.sentences[0].hi_text == "परीक्षण वाक्य।"
 
 
 def test_empty_speech_silent_clip_handled_and_skipped(tmp_path: Path):
@@ -324,8 +325,8 @@ def test_staged_execution_phases(tmp_path: Path):
     out_file = out_dir / "sample_0.json"
     assert out_file.exists()
     clip_res = ClipResult.model_validate_json(out_file.read_text(encoding="utf-8"))
-    assert clip_res.sentences[0].hi_text == "यह एक परीक्षण है"
-    assert clip_res.sentences[0].hi_punctuated == "यह एक परीक्षण है।"
+    assert clip_res.id == "sample_0"
+    assert clip_res.sentences[0].hi_text == "यह एक परीक्षण है।"
     assert len(clip_res.sentences) == 1
     assert clip_res.sentences[0].en_text == "This is a test."
     assert clip_res.sentences[0].en_alt == ["It is a test."]

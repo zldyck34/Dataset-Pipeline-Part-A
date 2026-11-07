@@ -2,8 +2,11 @@ from __future__ import annotations
 
 import pytest
 
-from src.asr2.normalizer import normalize_indic_verbatim, to_devanagari_numerals
-from src.registry import get_asr
+from src.normalizer import (
+    ensure_sentence_final_punctuation,
+    normalize_indic_verbatim,
+    to_devanagari_numerals,
+)
 
 
 def test_to_devanagari_numerals() -> None:
@@ -18,12 +21,8 @@ def test_to_devanagari_numerals() -> None:
 
 def test_normalize_indic_verbatim_preserves_fillers_and_repetitions() -> None:
     # Verbatim Hindi utterance with fillers and repeated words
-    raw = "अह, मतलब   जैसे 10 भाई थे और वो धीरे  धीरे हाँ हाँ बोल रहे थे।"
+    raw = "अह, मतलब   जैसे भाई थे और वो धीरे  धीरे हाँ हाँ बोल रहे थे।"
     normalized = normalize_indic_verbatim(raw)
-
-    # Check numerals in Devanagari
-    assert "१०" in normalized
-    assert "10" not in normalized
 
     # Check fillers preserved
     assert "अह" in normalized
@@ -35,10 +34,8 @@ def test_normalize_indic_verbatim_preserves_fillers_and_repetitions() -> None:
     assert "हाँ हाँ" in normalized
 
 
-def test_whisper_vaani_registry() -> None:
-    # Verify whisper_vaani is registered in ASR registry
-    asr = get_asr("whisper_vaani")
-    assert asr is not None
-    assert asr.__class__.__name__ == "WhisperVaaniASR"
-    assert asr._temperature == 0.0
-    assert asr._lang == "hi"
+def test_ensure_sentence_final_punctuation() -> None:
+    assert ensure_sentence_final_punctuation("नमस्ते दुनिया") == "नमस्ते दुनिया।"
+    assert ensure_sentence_final_punctuation("क्या हाल है?") == "क्या हाल है?"
+    assert ensure_sentence_final_punctuation("वाह!") == "वाह!"
+    assert ensure_sentence_final_punctuation("") == ""

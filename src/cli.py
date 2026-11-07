@@ -30,7 +30,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--asr", type=str, default=None,
-        help="Override ASR model to use ('indic_transcribe' or 'whisper_vaani')",
+        help="Override ASR model to use ('indic_transcribe')",
     )
     parser.add_argument(
         "--cadence-model", type=str, default=None,
@@ -82,8 +82,6 @@ def main() -> None:
 
     asr_name = args.asr or asr_cfg.get("name", "indic_transcribe")
     asr_params = asr_cfg.get("params", {})
-    if args.asr == "whisper_vaani" and not asr_params:
-        asr_params = {"model_id": "models/whisper-large-v3-vaani-hindi", "lang": "hi", "temperature": 0.0}
 
     punct_name = punct_cfg.get("name", "cadence")
     punct_params = punct_cfg.get("params", {})
