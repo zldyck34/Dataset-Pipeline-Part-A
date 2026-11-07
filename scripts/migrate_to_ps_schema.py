@@ -1,3 +1,4 @@
+"""Migrate historical output JSON records to canonical Part A schema."""
 from __future__ import annotations
 
 import json
@@ -8,6 +9,7 @@ from src.schema import ClipResult
 
 
 def migrate_outputs() -> None:
+    """Normalize sentences and attach provenance metadata across all output records."""
     manifest_path = Path("data/dataset_manifest.json")
     prov_map: dict[str, dict] = {}
     if manifest_path.exists():

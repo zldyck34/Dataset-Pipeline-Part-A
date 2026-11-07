@@ -1,10 +1,10 @@
+"""Fetch diverse Hindi speech evaluation clips from Hugging Face repositories."""
 from __future__ import annotations
 
 import io
 import json
 import logging
 import random
-import sys
 from pathlib import Path
 
 import soundfile as sf

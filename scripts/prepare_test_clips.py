@@ -1,3 +1,4 @@
+"""Prepare balanced 100-clip Hindi evaluation dataset from raw sources."""
 from __future__ import annotations
 
 import argparse

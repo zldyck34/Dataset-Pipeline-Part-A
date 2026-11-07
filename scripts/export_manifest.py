@@ -18,15 +18,23 @@ import argparse
 import json
 import shutil
 import sys
+
+# Ensure UTF-8 output on Windows consoles to prevent cp1252 UnicodeEncodeError
+if sys.stdout and hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if sys.stderr and hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
 from pathlib import Path
 
 import soundfile as sf
 
 from src.normalizer import ensure_sentence_final_punctuation, normalize_indic_verbatim
-from src.schema import ClipResult, SourceMetadata
+from src.schema import ClipResult
 
 
 def main() -> int:
+    """Build and export Part A dataset manifest.jsonl and 24 kHz WAV clips."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--outputs", type=Path, default=Path("outputs"))
     ap.add_argument("--dest", type=Path, default=Path("dataset"))

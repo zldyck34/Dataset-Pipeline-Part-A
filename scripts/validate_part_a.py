@@ -1,8 +1,16 @@
+"""Validate manifest.jsonl and audio clips against Part A specification."""
 from __future__ import annotations
 
 import json
 import re
 import sys
+
+# Ensure UTF-8 output on Windows consoles to prevent cp1252 UnicodeEncodeError
+if sys.stdout and hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if sys.stderr and hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
 from pathlib import Path
 
 import soundfile as sf
@@ -126,7 +134,7 @@ def validate_manifest(dataset_dir: Path = Path("dataset")) -> int:
             last_start, last_end = st, en
 
     hours = total_sec / 3600.0
-    print(f"\n--- VALIDATION SUMMARY ---")
+    print("\n--- VALIDATION SUMMARY ---")
     print(f"Total Records: {len(lines)}")
     print(f"Total Duration: {hours:.3f} hours ({total_sec:.2f} seconds)")
 

@@ -1,3 +1,4 @@
+"""Deterministic dataset rebuild and checksum verification tool."""
 from __future__ import annotations
 
 import argparse
@@ -46,7 +47,6 @@ def rebuild_dataset(
 
     identical_count = 0
     equivalent_count = 0
-    mismatch_count = 0
 
     for idx, arch_path in enumerate(archive_files, 1):
         stem = arch_path.stem

@@ -77,7 +77,7 @@ class _DirectCadenceModel:
                 model_name_or_path,
                 **load_kwargs,
             ).to(self.device)
-        except Exception as e:
+        except Exception:
             # Fallback if SDPA or custom dtype unsupported on older architecture
             load_kwargs.pop("attn_implementation", None)
             load_kwargs.pop("torch_dtype", None)

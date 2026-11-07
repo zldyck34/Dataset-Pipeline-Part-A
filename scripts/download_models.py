@@ -1,3 +1,4 @@
+"""Download open-weight model checkpoints from Hugging Face Hub."""
 from __future__ import annotations
 
 import logging
@@ -22,6 +23,7 @@ MODELS = [
 
 
 def main() -> None:
+    """Download required open-weight models into the models/ directory."""
     for m in MODELS:
         repo_id = m["repo_id"]
         local_dir = Path(m["local_dir"])

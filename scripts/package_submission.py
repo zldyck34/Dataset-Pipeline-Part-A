@@ -13,15 +13,14 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import os
 import shutil
-import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
 
 def package_submission(iit_code: str, password: str | None = None, output_zip: Path | None = None) -> int:
+    """Package midterm report, source code, and dataset into delivery archive."""
     iit_code = iit_code.upper().strip()
     root_dir = Path.cwd()
     output_zip_path = output_zip or root_dir / f"{iit_code}_midterm_submission.zip"
@@ -88,7 +87,7 @@ def package_submission(iit_code: str, password: str | None = None, output_zip: P
             "*.zip", "*.tar", ".claude", ".env", ".env.*", "!.env.example",
         )
         for item in root_dir.iterdir():
-            if item.name in (".git", ".venv", "outputs", "dataset", "models", "report", "data", "rebuilt_outputs", "test_audio", "test_output", ".env", ".env.local") or item.suffix in (".zip", ".tar", ".gz", ".log"):
+            if item.name in (".git", ".venv", ".pytest_cache", ".ruff_cache", "outputs", "dataset", "models", "report", "data", "rebuilt_outputs", "test_audio", "test_output", ".env", ".env.local") or item.suffix in (".zip", ".tar", ".gz", ".log"):
                 continue
             dst = stg_code / item.name
             if item.is_dir():
@@ -114,9 +113,9 @@ def package_submission(iit_code: str, password: str | None = None, output_zip: P
                         if file_path.is_file():
                             arcname = file_path.relative_to(staging_dir)
                             zf.write(file_path, arcname)
-                print(f"\n[ENCRYPTED] Archive secured with AES-256 password encryption.")
+                print("\n[ENCRYPTED] Archive secured with AES-256 password encryption.")
             except ImportError:
-                print(f"[WARNING] pyzipper not installed; falling back to unencrypted zip.", file=sys.stderr)
+                print("[WARNING] pyzipper not installed; falling back to unencrypted zip.", file=sys.stderr)
                 import zipfile
                 with zipfile.ZipFile(output_zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
                     for file_path in staging_dir.rglob("*"):
