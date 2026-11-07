@@ -108,6 +108,13 @@ class VakyanshAligner(AlignerModel):
         if not token_ids:
             return []
 
+        # Put a word gap before the first word and after the last one. Without
+        # them, leading/trailing silence has nowhere to go but the edge words, so
+        # the first word was pinned to 0.00 s and the last to the clip end.
+        sep_id = self._processor.tokenizer.get_vocab().get(separator)
+        if sep_id is not None:
+            token_ids = [sep_id] + token_ids + [sep_id]
+
         targets = torch.tensor([token_ids], dtype=torch.int32, device=self._device)
         input_lengths = torch.tensor([emission.shape[1]], dtype=torch.int32, device=self._device)
         target_lengths = torch.tensor([len(token_ids)], dtype=torch.int32, device=self._device)
