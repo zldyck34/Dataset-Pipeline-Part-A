@@ -9,11 +9,28 @@ from pathlib import Path
 
 import soundfile as sf
 from datasets import Audio, load_dataset
-from huggingface_hub import get_token
+from huggingface_hub import HfApi, get_token
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 log = logging.getLogger("fetch_clips")
 
+PROVENANCE_PATH = Path("provenance/sources.json")
+ID_KEYS = ("id", "utterance_id", "utt_id", "audio_id", "file_id", "filename", "file_name", "audio_filepath", "path")
+SPEAKER_KEYS = ("speaker_id", "speaker", "spk_id", "client_id")
+TEXT_KEYS = ("text", "transcript", "transcription", "sentence", "verbatim", "normalized")
+
+
+def row_identity(sample: dict, audio_obj: dict) -> tuple[str | None, str | None, str | None]:
+    """Return (row id, speaker id, reference transcript) for a dataset row, where available."""
+    row_id = next((str(sample[k]) for k in ID_KEYS if sample.get(k) not in (None, "")), None)
+    if row_id is None and audio_obj.get("path"):
+        row_id = str(audio_obj["path"])
+    speaker = next((str(sample[k]) for k in SPEAKER_KEYS if sample.get(k) not in (None, "")), None)
+    text = next((str(sample[k]) for k in TEXT_KEYS if isinstance(sample.get(k), str) and sample[k].strip()), None)
+    return row_id, speaker, text
+
+# Gram Vaani (OpenSLR 118): licence allows academic use; redistribution is not
+# addressed. Keep written permission on file and declare it in data_card.md.
 TARGETS = [
     {
         "name": "indicvoices",
@@ -93,7 +110,8 @@ def fetch_dataset_clips(
     output_dir: Path,
     min_dur: float = 10.0,
     max_dur: float = 30.0,
-) -> list[dict]:
+) -> tuple[list[dict], dict[str, dict]]:
+    """Save clips from one dataset; return (manifest entries, provenance by clip stem)."""
     name = target["name"]
     needed = target["needed"]
     style = target["style"]
@@ -103,7 +121,10 @@ def fetch_dataset_clips(
 
     log.info("Loading %s (%s, target: %d clips from %s)...", name, style, needed, dataset_id)
 
-    kwargs = {"split": split, "streaming": True}
+    # Pin the dataset commit so a rerun streams exactly the same rows.
+    revision = target.get("revision") or HfApi().dataset_info(dataset_id).sha
+    log.info("Pinned %s at revision %s", dataset_id, revision)
+    kwargs = {"split": split, "streaming": True, "revision": revision}
     if config:
         ds = load_dataset(dataset_id, config, **kwargs)
     else:
@@ -122,6 +143,7 @@ def fetch_dataset_clips(
         log.warning("Buffer shuffle not supported for %s: %s", name, e)
 
     results = []
+    provenance: dict[str, dict] = {}
     clip_num = 1
     scanned = 0
 
@@ -150,6 +172,11 @@ def fetch_dataset_clips(
             continue
 
         data, sr, start_s, end_s, dur_s = sliced_result
+        row_id, speaker, ref_text = row_identity(sample, audio_obj)
+        if row_id is None:
+            # Without a row id, source.source_file would be empty, which fails the gate.
+            log.warning("Skipping a %s row with no id or audio path", name)
+            continue
         dst_filename = f"{name}_{clip_num:03d}.wav"
         dst_path = output_dir / dst_filename
 
@@ -163,10 +190,19 @@ def fetch_dataset_clips(
             "slice_start": start_s,
             "slice_end": end_s,
         })
+        provenance[Path(dst_filename).stem] = {
+            "corpus": name,
+            "source_file": f"hf://datasets/{dataset_id}@{revision}/{config or 'default'}/{split}/{row_id}",
+            "start": start_s,
+            "end": end_s,
+            "synthetic": False,
+            "speaker_id": f"{name}:{speaker}" if speaker else None,
+            "reference_text": ref_text,
+        }
         log.info("[%d/%d] Saved %s (%.2fs, scanned %d)", len(results), needed, dst_filename, dur_s, scanned)
         clip_num += 1
 
-    return results
+    return results, provenance
 
 
 def main() -> None:
@@ -181,10 +217,18 @@ def main() -> None:
 
     random.seed(42)
     manifest = []
+    provenance: dict[str, dict] = {}
 
     for target in TARGETS:
-        entries = fetch_dataset_clips(target, output_dir)
+        entries, prov = fetch_dataset_clips(target, output_dir)
         manifest.extend(entries)
+        provenance.update(prov)
+
+    PROVENANCE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    PROVENANCE_PATH.write_text(
+        json.dumps(provenance, indent=2, ensure_ascii=False, sort_keys=True), encoding="utf-8",
+    )
+    log.info("Wrote source provenance for %d clips to %s", len(provenance), PROVENANCE_PATH)
 
     manifest_path = output_dir / "dataset_manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
