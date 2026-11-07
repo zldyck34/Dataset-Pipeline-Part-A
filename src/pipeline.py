@@ -142,7 +142,7 @@ def run_staged(
     overwrite: bool = False,
     shard_id: int = 0,
     num_shards: int = 1,
-) -> None:
+) -> dict[str, float]:
     """Memory-efficient staged execution: Phase 1 (ASR) -> Phase 2 (Cadence) -> Phase 3 (T2T).
 
     Strictly bounds VRAM to <= 5.1 GB at all times, making 200h scaling possible even on 8GB VRAM GPUs.
@@ -155,6 +155,10 @@ def run_staged(
     device = select_device()
     output_dir.mkdir(parents=True, exist_ok=True)
     preproc_dir = output_dir / "preprocessed"
+
+    t1_sec: float = 0.0
+    t2_sec: float = 0.0
+    t3_sec: float = 0.0
 
     all_clips = sorted(
         p for p in input_dir.rglob("*") if p.suffix.lower() in AUDIO_EXTENSIONS
@@ -191,6 +195,7 @@ def run_staged(
                 phase1_queue.append(clip)
 
     if phase1_queue:
+        t1_start = time.perf_counter()
         log.info(
             "[Shard %d/%d] Phase 1: Transcribing %d of %d clips",
             shard_id, num_shards, len(phase1_queue), total_clips,
@@ -247,7 +252,8 @@ def run_staged(
         gc.collect()
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
-        log.info("[Shard %d/%d] Phase 1 finished. ASR/Aligner memory freed.", shard_id, num_shards)
+        t1_sec = time.perf_counter() - t1_start
+        log.info("[Shard %d/%d] Phase 1 finished in %.2fs. ASR/Aligner memory freed.", shard_id, num_shards, t1_sec)
     else:
         log.info("[Shard %d/%d] Phase 1 already up to date.", shard_id, num_shards)
 
@@ -267,6 +273,7 @@ def run_staged(
                 log.warning("Could not read %s for Phase 2: %s", json_out.name, e)
 
     if phase2_queue:
+        t2_start = time.perf_counter()
         log.info(
             "[Shard %d/%d] Phase 2: Punctuating %d clips with Cadence",
             shard_id, num_shards, len(phase2_queue),
@@ -309,7 +316,8 @@ def run_staged(
         gc.collect()
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
-        log.info("[Shard %d/%d] Phase 2 finished. Cadence memory freed.", shard_id, num_shards)
+        t2_sec = time.perf_counter() - t2_start
+        log.info("[Shard %d/%d] Phase 2 finished in %.2fs. Cadence memory freed.", shard_id, num_shards, t2_sec)
     else:
         log.info("[Shard %d/%d] Phase 2 already up to date.", shard_id, num_shards)
 
@@ -335,6 +343,7 @@ def run_staged(
                     log.warning("Could not read %s for Phase 3: %s", json_out.name, e)
 
         if phase3_queue:
+            t3_start = time.perf_counter()
             log.info(
                 "[Shard %d/%d] Phase 3: Translating %d clips with IndicTrans2",
                 shard_id, num_shards, len(phase3_queue),
@@ -394,11 +403,22 @@ def run_staged(
             gc.collect()
             if torch.cuda.is_available():
                 torch.cuda.empty_cache()
-            log.info("[Shard %d/%d] Phase 3 finished. T2T memory freed.", shard_id, num_shards)
+            t3_sec = time.perf_counter() - t3_start
+            log.info("[Shard %d/%d] Phase 3 finished in %.2fs. T2T memory freed.", shard_id, num_shards, t3_sec)
         else:
             log.info("[Shard %d/%d] Phase 3 already up to date.", shard_id, num_shards)
 
-    log.info("[Shard %d/%d] All stages completed successfully.", shard_id, num_shards)
+    total_wall_sec = t1_sec + t2_sec + t3_sec
+    log.info(
+        "[Shard %d/%d] All stages completed successfully (P1: %.2fs, P2: %.2fs, P3: %.2fs, Total: %.2fs).",
+        shard_id, num_shards, t1_sec, t2_sec, t3_sec, total_wall_sec,
+    )
+    return {
+        "phase1_sec": round(t1_sec, 3),
+        "phase2_sec": round(t2_sec, 3),
+        "phase3_sec": round(t3_sec, 3),
+        "total_sec": round(total_wall_sec, 3),
+    }
 
 
 def run(
@@ -416,7 +436,7 @@ def run(
     shard_id: int = 0,
     num_shards: int = 1,
     staged: bool = False,
-) -> None:
+) -> dict[str, float] | None:
     if staged:
         return run_staged(
             input_dir=input_dir,
