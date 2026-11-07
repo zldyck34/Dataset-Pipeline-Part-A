@@ -65,7 +65,7 @@ Raw Audio / Video (WAV, MP3, MP4, MPEG, FLAC, M4A, etc.)
 
 ## 2. Sarvam Part A Compliance Checklist
 
-Every record and audio file produced by this repository is verified against §3 Part A and §5.2 using [`scripts/validate_part_a.py`](file:///C:/Users/naman/.gemini/antigravity/scratch/Bill-Cipher/scripts/validate_part_a.py):
+Every record and audio file produced by this repository is verified against §3 Part A and §5.2 using [`scripts/validate_part_a.py`](scripts/validate_part_a.py):
 
 | Item | Requirement (§3 & §5.2) | Implementation in Bill Cipher | Status |
 | :--- | :--- | :--- | :---: |
