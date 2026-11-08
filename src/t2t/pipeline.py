@@ -2,24 +2,27 @@ from __future__ import annotations
 
 import logging
 from concurrent.futures import ThreadPoolExecutor
-from typing import Callable, Optional
+from typing import Optional
 
 from src.t2t.alignment.aligner import CrossLingualWordAligner
 from src.t2t.base import T2TModel
-from src.t2t.llm.generator import (
-    LLMCandidateGenerator,
-    rank_candidates,
-)
-from src.t2t.schema import T2TResult
-from src.t2t.scoring.tau import TauScorer, tau
+from src.t2t.llm.entity_corrector import EntityCorrector
+from src.t2t.llm.generator import LLMCandidateGenerator, rank_candidates
+from src.t2t.schema import TRANSLATION_METHOD, TRANSLATION_METHOD_NMT_ONLY, T2TResult
+from src.t2t.scoring.tau import TauScorer
 from src.t2t.translation.indictrans import DEFAULT_BATCH_SIZE, IndicTranslator
 
 log = logging.getLogger(__name__)
 
 
 class T2TPipeline(T2TModel):
-    """Full simultaneous Text-to-Text pipeline:
-    Hindi text -> IndicTrans2 -> SimAlign reordering -> LLM candidate generation -> Tau ranking.
+    """Hindi text (Cadence-punctuated) ->
+        IndicTrans2 (NMT) -> LLM-1 (entity / semantic correction) ->
+        sentence aligner (SimAlign) -> LLM-2 (3 monotonic candidates) ->
+        ranking by normalised average lag, then normalised tau.
+
+    Output: en_text = LLM-1 output, en_alt = ranked LLM-2 candidates,
+    translation_method = "nmt+llm".
     """
 
     def __init__(
@@ -28,6 +31,7 @@ class T2TPipeline(T2TModel):
         aligner: CrossLingualWordAligner | None = None,
         tau_scorer: TauScorer | None = None,
         llm_generator: LLMCandidateGenerator | None = None,
+        entity_corrector: EntityCorrector | None = None,
         model_name: str | None = None,
         device: str | None = None,
         mt_batch_size: int = DEFAULT_BATCH_SIZE,
@@ -38,9 +42,16 @@ class T2TPipeline(T2TModel):
             model_name=model_name or "ai4bharat/indictrans2-indic-en-1B",
             device=self.device,
         )
+        # One SimAlign model, shared by the LLM-2 hint and the candidate scorer.
         self.aligner = aligner or CrossLingualWordAligner(device=self.device)
-        self.tau_scorer = tau_scorer or TauScorer(device=self.device)
+        self.tau_scorer = tau_scorer or TauScorer(aligner=self.aligner)
         self.llm_generator = llm_generator or LLMCandidateGenerator()
+        self.entity_corrector = entity_corrector or EntityCorrector(
+            limiter=self.llm_generator.limiter,
+            api_key=self.llm_generator.api_key,
+            base_url=self.llm_generator.base_url,
+            model=self.llm_generator.model,
+        )
         self.mt_batch_size = mt_batch_size
         # LLM calls are network-bound; running several at once lets the shared
         # RateLimiter (requests per minute) be the limit instead of call latency.
@@ -51,73 +62,96 @@ class T2TPipeline(T2TModel):
         self.device = device
         self.translator.load(device)
         self.aligner.load(device)
-        self.tau_scorer.load(device)
 
-    def _prepare(self, hi_text: str, en_txt: str, ali_en_txt: str | None) -> tuple[str, float]:
-        """Steps 2-3: source-order alignment and base Tau score (GPU, main thread)."""
-        if ali_en_txt is None:
-            ali_en_txt = self.aligner.align(hi_text, en_txt)
-        return ali_en_txt, self.tau_scorer.score(hi_text, en_txt)
+    # -- stages ------------------------------------------------------------
+    def _correct(self, hi_text: str, nmt_en: str) -> dict:
+        """LLM-1 (network, safe to run in threads)."""
+        return self.entity_corrector.correct(hi_text, nmt_en)
 
-    def _generate(self, hi_text: str, en_txt: str, ali_en_txt: str, tau_en: float) -> list[str]:
-        """Step 4: three monotonic candidates from the LLM (network, safe to run in threads)."""
+    def _align(self, hi_text: str, crctd_en: str) -> str:
+        """Sentence aligner hint (GPU, main thread only)."""
+        return self.aligner.alignment_hint(hi_text, crctd_en)
+
+    def _generate(self, hi_text: str, crctd_en: str, hint: str) -> list[str]:
+        """LLM-2 (network, safe to run in threads)."""
         return self.llm_generator.generate_candidates(
-            hi_txt=hi_text, en_txt=en_txt, ali_en_txt=ali_en_txt, tau_en=tau_en,
+            hi_txt=hi_text, en_txt=crctd_en, alignment_hint=hint,
         )
 
     def _finish(
-        self, hi_text: str, en_txt: str, ali_en_txt: str, tau_en: float, raw_cands: list[str],
-    ) -> T2TResult:
-        """Step 5: rank candidates by Tau score (GPU, main thread)."""
-        ranked = rank_candidates(hi_text, raw_cands, self.tau_scorer.score)
-        return T2TResult(
-            en_text=en_txt,
-            en_alt=[cand for cand, _ in ranked],
-            translation_method="llm",
-            hi_text=hi_text,
-            ali_en_txt=ali_en_txt,
-            tau_score=ranked[0][1] if ranked else tau_en,
-        )
-
-    def translate(
         self,
         hi_text: str,
-        en_txt: str | None = None,
-        ali_en_txt: str | None = None,
+        nmt_en: str,
+        llm1: dict,
+        hint: str,
+        raw_cands: list[str],
     ) -> T2TResult:
-        """Run the end-to-end T2T pipeline on input Hindi text."""
-        if not hi_text or not hi_text.strip():
-            return T2TResult(en_text="", en_alt=[], translation_method="llm")
+        """Rank LLM-2 candidates (GPU, main thread only)."""
+        crctd_en = llm1["corrected_sentence"]
+        ranked, dropped, ref = rank_candidates(
+            hi_text, raw_cands, crctd_en, self.tau_scorer.order_scores,
+        )
+        if dropped:
+            log.info("Dropped %d candidate(s) for lost content (coverage check).", len(dropped))
+        best = ranked[0] if ranked else None
+        used_llm = bool(llm1.get("ok")) or bool(raw_cands)
+        return T2TResult(
+            en_text=crctd_en,
+            en_alt=[r["text"] for r in ranked],
+            translation_method=TRANSLATION_METHOD if used_llm else TRANSLATION_METHOD_NMT_ONLY,
+            hi_text=hi_text,
+            nmt_text=nmt_en,
+            entities=llm1.get("entities", []),
+            ali_en_txt=hint,
+            al_norm=best["al_norm"] if best else ref["al_norm"],
+            tau_norm=best["tau_norm"] if best else ref["tau_norm"],
+            tau_score=best["tau"] if best else ref["tau"],
+        )
 
-        if en_txt is None:
-            en_txt = self.translator.translate(hi_text)
-        ali_en_txt, tau_en = self._prepare(hi_text, en_txt, ali_en_txt)
-        raw_cands = self._generate(hi_text, en_txt, ali_en_txt, tau_en)
-        return self._finish(hi_text, en_txt, ali_en_txt, tau_en, raw_cands)
+    def translate(self, hi_text: str, nmt_en: str | None = None) -> T2TResult:
+        """Run the end-to-end T2T pipeline on (punctuated) Hindi text."""
+        if not hi_text or not hi_text.strip():
+            return T2TResult(en_text="", en_alt=[])
+
+        if nmt_en is None:
+            nmt_en = self.translator.translate(hi_text)
+        llm1 = self._correct(hi_text, nmt_en)
+        hint = self._align(hi_text, llm1["corrected_sentence"])
+        raw_cands = self._generate(hi_text, llm1["corrected_sentence"], hint)
+        return self._finish(hi_text, nmt_en, llm1, hint, raw_cands)
 
     def translate_many(self, hi_texts: list[str]) -> list[T2TResult]:
         """Translate many texts: batched IndicTrans2 on the GPU, overlapping LLM calls.
 
-        GPU models (IndicTrans2, SimAlign, Tau) run only on the calling thread;
-        worker threads only wait on the LLM API. Results come back in input order.
+        GPU models (IndicTrans2, SimAlign) run only on the calling thread; worker
+        threads only wait on the LLM API. Results come back in input order.
         """
-        results = [T2TResult(en_text="", en_alt=[], translation_method="llm") for _ in hi_texts]
+        results = [T2TResult(en_text="", en_alt=[]) for _ in hi_texts]
         live = [i for i, t in enumerate(hi_texts) if t and t.strip()]
         if not live:
             return results
 
-        en_texts = self.translator.translate_many(
+        nmt_texts = self.translator.translate_many(
             [hi_texts[i] for i in live], batch_size=self.mt_batch_size,
         )
 
         with ThreadPoolExecutor(max_workers=self.llm_workers) as pool:
-            pending = []
-            for i, en_txt in zip(live, en_texts):
-                ali_en_txt, tau_en = self._prepare(hi_texts[i], en_txt, None)
-                fut = pool.submit(self._generate, hi_texts[i], en_txt, ali_en_txt, tau_en)
-                pending.append((i, en_txt, ali_en_txt, tau_en, fut))
-            for i, en_txt, ali_en_txt, tau_en, fut in pending:
-                results[i] = self._finish(hi_texts[i], en_txt, ali_en_txt, tau_en, fut.result())
+            # LLM-1 for every text goes out at once ...
+            llm1_futs = [
+                (i, nmt, pool.submit(self._correct, hi_texts[i], nmt))
+                for i, nmt in zip(live, nmt_texts)
+            ]
+            # ... and as each LLM-1 answer arrives: align (main thread), send to LLM-2.
+            llm2_futs = []
+            for i, nmt, fut in llm1_futs:
+                llm1 = fut.result()
+                hint = self._align(hi_texts[i], llm1["corrected_sentence"])
+                llm2_futs.append((
+                    i, nmt, llm1, hint,
+                    pool.submit(self._generate, hi_texts[i], llm1["corrected_sentence"], hint),
+                ))
+            for i, nmt, llm1, hint, fut in llm2_futs:
+                results[i] = self._finish(hi_texts[i], nmt, llm1, hint, fut.result())
 
         return results
 
@@ -125,26 +159,25 @@ class T2TPipeline(T2TModel):
 def run_pipeline(
     hi_txt: str,
     en_txt: str,
-    ali_en_txt: str,
-    tau_fn: Optional[Callable[[str, str], float]] = None,
+    alignment_hint: str,
+    scorer: Optional[TauScorer] = None,
     generator: Optional[LLMCandidateGenerator] = None,
 ) -> dict:
-    _tau = tau_fn or tau
+    """LLM-2 + ranking only, for an already-corrected sentence and its alignment hint.
+
+    Returns {"en_text", "en_alt", "translation_method", "ranked", "dropped_content", "en_scores"}.
+    """
+    _scorer = scorer or TauScorer()
     _gen = generator or LLMCandidateGenerator()
 
-    tau_en = _tau(hi_txt, en_txt)
-    raw_cands = _gen.generate_candidates(hi_txt, en_txt, ali_en_txt, tau_en)
-
-    cands = [c for c in raw_cands]
-    if not cands and raw_cands:
-        cands = raw_cands
-
-    ranked = rank_candidates(hi_txt, cands, _tau)
-
-    alts = [c for c, _ in ranked]
+    raw_cands = _gen.generate_candidates(hi_txt, en_txt, alignment_hint)
+    ranked, dropped, ref = rank_candidates(hi_txt, raw_cands, en_txt, _scorer.order_scores)
 
     return {
         "en_text": en_txt,
-        "en_alt": alts,
-        "translation_method": "llm",
+        "en_alt": [r["text"] for r in ranked],
+        "translation_method": TRANSLATION_METHOD,
+        "ranked": ranked,
+        "dropped_content": dropped,
+        "en_scores": ref,
     }

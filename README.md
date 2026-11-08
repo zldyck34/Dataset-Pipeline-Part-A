@@ -2,7 +2,7 @@
 
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Tests Passing](https://img.shields.io/badge/tests-56%20passed-brightgreen.svg)]()
+[![Tests Passing](https://img.shields.io/badge/tests-64%20passed-brightgreen.svg)]()
 [![Sarvam Part A Compliant](https://img.shields.io/badge/Sarvam%20Part%20A-100%25%20Verified-success.svg)]()
 
 Production-grade Hindi audio data engine for the **Sarvam AI Inter-IIT Problem Statement (Real-time Hindi → English Speech-to-Speech Translation, Part A)**.
@@ -113,7 +113,7 @@ Outputs strictly follow the official Sarvam manifest specification. `hi_text` ho
     {"w": "अगर", "start": 0.16, "end": 0.32},
     {"w": "मैं", "start": 0.40, "end": 0.50}
   ],
-  "translation_method": "indictrans2"
+  "translation_method": "nmt+llm"
 }
 ```
 
@@ -208,7 +208,7 @@ Then open `player.html` or browse to `http://127.0.0.1:8765/player.html`.
 Features:
 - **Real-Time Karaoke Highlighting:** Sub-10ms synchronized word-level highlighting on audio playback.
 - **Section 5.2 Provenance Bar:** Inspect Record ID, Speaker ID, Source Corpus, Source File, and Time Slices.
-- **Translation Candidate Switcher:** View primary monotonic translation along with Tau-ranked alternative translations (`en_alt`).
+- **Translation Candidate Switcher:** View primary monotonic translation along with ranked alternative translations (`en_alt`), ranked by lowest average lag, then normalised tau.
 - **Interactive Word Seek:** Click any word in the alignment chip list to instantly jump audio playback to that exact phoneme.
 
 ---
@@ -221,4 +221,22 @@ Run the comprehensive 56-test verification harness:
 uv run python -m pytest
 ```
 
-All 56 tests pass cleanly covering schema validation, silence gating, anti-phase cancellation, RMS chunking, CTC trellis monotonicity, neural punctuation, and staged VRAM lifecycle.
+All 64 tests pass cleanly covering schema validation, silence gating, anti-phase cancellation, RMS chunking, CTC trellis monotonicity, neural punctuation, and staged VRAM lifecycle.
+
+---
+
+## T2T Stage Flow
+
+```
+Cadence-punctuated Hindi -> IndicTrans2 (NMT) -> LLM-1 (fix entities / semantics)  -> en_text
+                         -> SimAlign sentence aligner (Hindi-ordered alignment hint)
+                         -> LLM-2 (Hindi + LLM-1 output + hint -> 3 monotonic candidates)
+                         -> rank: normalised average lag (asc), then normalised tau (desc)  -> en_alt
+```
+
+- **`sentences[0].en_text`**: IndicTrans2 output corrected by LLM-1 (entities and semantic errors).
+- **`sentences[0].en_alt`**: the 3 LLM-2 monotonic candidates, best first. Candidates that lose content (alignment coverage below 90% of `en_text`) are dropped.
+- **`translation_method`**: `nmt+llm`; `nmt` if no LLM stage produced output (for example a missing API key).
+
+Prompts: `src/t2t/prompt/entity_prompt.txt` (LLM-1) and `src/t2t/prompt/system_prompt.txt` (LLM-2).
+LLM-1 and LLM-2 share one API key and one requests-per-minute limiter, so each clip costs two LLM calls.

@@ -6,7 +6,7 @@ High-throughput, industrial-scale speech-to-text, forced alignment, neural punct
 ## Development Environment
 - Runtime: Python 3.12 managed via `uv`
 - Working Directory: `C:\Users\naman\.gemini\antigravity\scratch\Bill-Cipher`
-- Test Execution: `uv run python -m pytest` (All 56 tests must pass 100% green)
+- Test Execution: `uv run python -m pytest` (All 64 tests must pass 100% green)
 
 ## Hardware & Scaling Constraints
 - Primary Target: NVIDIA GeForce RTX 5060 Laptop (8GB VRAM) & Cloud GPUs (T4 16GB, L4 24GB).
