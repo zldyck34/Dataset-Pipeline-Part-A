@@ -215,7 +215,7 @@ Features:
 
 ## 8. Test Suite
 
-Run the comprehensive 56-test verification harness:
+Run the comprehensive 64-test verification harness:
 
 ```bash
 uv run python -m pytest
