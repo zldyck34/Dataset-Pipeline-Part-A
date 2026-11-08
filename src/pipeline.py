@@ -60,10 +60,10 @@ def _get_source_metadata(clip_stem: str, clip_name: str, duration: float) -> tup
             clip_id,
             SourceMetadata(
                 corpus=item.get("dataset", corpus),
-                source_file=item.get("clip", clip_name),
+                source_file=item.get("source_file") or item.get("clip", clip_name),
                 start=float(item.get("slice_start", 0.0)),
                 end=float(item.get("slice_end", duration)),
-                synthetic=False,
+                synthetic=bool(item.get("synthetic", False)),
             ),
             speaker_id,
         )

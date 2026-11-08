@@ -221,7 +221,7 @@ Run the comprehensive 64-test verification harness:
 uv run python -m pytest
 ```
 
-All 64 tests pass cleanly covering schema validation, silence gating, anti-phase cancellation, RMS chunking, CTC trellis monotonicity, neural punctuation, and staged VRAM lifecycle.
+All 71 tests pass cleanly covering schema validation, silence gating, anti-phase cancellation, RMS chunking, CTC trellis monotonicity, neural punctuation, and staged VRAM lifecycle.
 
 ---
 
@@ -240,3 +240,7 @@ Cadence-punctuated Hindi -> IndicTrans2 (NMT) -> LLM-1 (fix entities / semantics
 
 Prompts: `src/t2t/prompt/entity_prompt.txt` (LLM-1) and `src/t2t/prompt/system_prompt.txt` (LLM-2).
 LLM-1 and LLM-2 share one API key and one requests-per-minute limiter, so each clip costs two LLM calls.
+
+## metrics.csv
+
+`scripts/push_to_hf.py` (or `--push-hf` on a run) writes one row per clip using `src/metrics.py`: NumPy only, about 13 ms per clip, cached by record + audio + reference hash. Columns cover audio quality (level, clipping, DC, crest, silence, percentile SNR estimate, spectrum), speech timing from the aligner (rates, pauses, uniform-fallback and pinned-edge detection), Hindi text hygiene (script ratios, final punctuation, repetition), translation sanity (length ratio, untranslated or Hindi-in-English) and a `qc_flags` summary. `wer`/`cer` are filled only when a reference text exists (the synthetic HF dataset ships one) and are empty otherwise, never guessed. Heavy HAA components (Stanza, NER, Praat, openSMILE, pyannote, ECAPA, NISQA/DNSMOS) were left out as too costly for the information they add on single-speaker clips.

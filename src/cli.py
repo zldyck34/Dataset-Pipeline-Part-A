@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+import os
 import sys
 from pathlib import Path
 
@@ -50,6 +51,11 @@ def main() -> None:
     parser.add_argument(
         "--shard-id", type=int, default=0,
         help="Zero-based shard index for this worker process (0 to num-shards - 1, default: 0)",
+    )
+    parser.add_argument(
+        "--push-hf", nargs="?", const="", default=None, metavar="REPO",
+        help="After the run, upload manifest.jsonl + metrics.csv to a private HF dataset repo "
+             "(default repo: $HF_OUTPUT_REPO or namang34/final_submission_main)",
     )
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args()
@@ -104,6 +110,10 @@ def main() -> None:
         num_shards=args.num_shards,
         staged=args.staged,
     )
+
+    if args.push_hf is not None:
+        from scripts.push_to_hf import DEFAULT_REPO, push
+        push(args.push_hf or os.getenv("HF_OUTPUT_REPO", DEFAULT_REPO), args.output_dir, Path("dataset"))
 
 
 if __name__ == "__main__":
