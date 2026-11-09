@@ -1,11 +1,13 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import os
 import re
 import threading
 import time
+from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
@@ -18,6 +20,62 @@ DEFAULT_GEN_MODEL = "nvidia/nemotron-3-ultra-550b-a55b"
 DEFAULT_BASE_URL = "https://integrate.api.nvidia.com/v1"
 DEFAULT_RPM = 38
 DEFAULT_MAX_TOKENS = 8192
+DEFAULT_TEMPERATURE = 1
+# Seconds before a hung request is abandoned (the SDK default is 600).
+REQUEST_TIMEOUT = 120.0
+
+
+class ResponseArchive:
+    """Append-only JSONL archive of every successful LLM response.
+
+    Keyed by a hash of the full request plus the caller's attempt number, so a rerun
+    replays exactly the same answers (including retries after a rejected answer):
+    translations become reproducible and a resume never pays for a call twice.
+    LLM_ARCHIVE sets the path; LLM_ARCHIVE=off disables it.
+    """
+
+    def __init__(self, path: str | Path | None = None) -> None:
+        env = os.getenv("LLM_ARCHIVE", "")
+        self.enabled = env.lower() != "off"
+        self.path = Path(path or env or "outputs/llm_archive.jsonl")
+        self._lock = threading.Lock()
+        self._data: dict[str, str] | None = None
+
+    @staticmethod
+    def key(model: str, system: str, user: str, max_tokens: int, temperature: float, attempt: int) -> str:
+        blob = json.dumps([model, system, user, max_tokens, temperature, attempt], ensure_ascii=False)
+        return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+    def _load(self) -> dict[str, str]:
+        if self._data is None:
+            self._data = {}
+            if self.enabled and self.path.exists():
+                for line in self.path.read_text(encoding="utf-8").splitlines():
+                    try:
+                        rec = json.loads(line)
+                        self._data[rec["key"]] = rec["response"]
+                    except Exception:
+                        continue  # torn last line after a crash
+        return self._data
+
+    def get(self, key: str) -> str | None:
+        if not self.enabled:
+            return None
+        with self._lock:
+            return self._load().get(key)
+
+    def put(self, key: str, model: str, response: str) -> None:
+        if not self.enabled:
+            return
+        with self._lock:
+            self._load()[key] = response
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            with self.path.open("a", encoding="utf-8") as f:
+                f.write(json.dumps({"key": key, "model": model, "time": time.time(),
+                                    "response": response}, ensure_ascii=False) + "\n")
+
+
+ARCHIVE = ResponseArchive()
 
 
 class RateLimiter:
@@ -50,7 +108,8 @@ def get_llm_client(
     if not key:
         log.warning("Neither NVIDIA_API_KEY nor OPENAI_API_KEY is set. LLM calls will fallback.")
         return None
-    return OpenAI(base_url=base_url, api_key=key)
+    # Retries happen in call_llm, under the rate limiter; SDK retries would bypass it.
+    return OpenAI(base_url=base_url, api_key=key, max_retries=0, timeout=REQUEST_TIMEOUT)
 
 
 def call_llm(
@@ -61,8 +120,17 @@ def call_llm(
     user: str,
     max_tokens: int = DEFAULT_MAX_TOKENS,
     retries: int = 4,
+    attempt_id: int = 0,
 ) -> str:
-    """Call the LLM with exponential backoff and rate limiting."""
+    """Call the LLM with exponential backoff and rate limiting.
+
+    attempt_id is the caller's retry index; together with the request it keys the
+    response archive, so archived answers are replayed instead of re-requested.
+    """
+    key = ResponseArchive.key(model, system, user, max_tokens, DEFAULT_TEMPERATURE, attempt_id)
+    cached = ARCHIVE.get(key)
+    if cached is not None:
+        return cached
     last_err: Exception | None = None
     for attempt in range(retries):
         limiter.wait()
@@ -74,7 +142,7 @@ def call_llm(
                     {"role": "user", "content": user},
                 ],
                 "max_tokens": max_tokens,
-                "temperature": 1,
+                "temperature": DEFAULT_TEMPERATURE,
             }
             # Enable extra_body for Nvidia NIM if model is Nvidia Nemotron
             if "nvidia" in model.lower():
@@ -87,6 +155,7 @@ def call_llm(
                 raise TruncatedError("Hit max_tokens limit in LLM generation")
             if choice.finish_reason != "stop" or not text:
                 raise RuntimeError(f"Bad completion finish_reason: {choice.finish_reason}")
+            ARCHIVE.put(key, model, text)
             return text
         except TruncatedError:
             raise

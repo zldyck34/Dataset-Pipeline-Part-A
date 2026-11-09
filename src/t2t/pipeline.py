@@ -94,7 +94,9 @@ class T2TPipeline(T2TModel):
         if dropped:
             log.info("Dropped %d candidate(s) for lost content (coverage check).", len(dropped))
         best = ranked[0] if ranked else None
-        used_llm = bool(llm1.get("ok")) or bool(raw_cands)
+        # en_text is LLM-1's output only when LLM-1 succeeded; otherwise it is raw NMT
+        # and the record must say so (and gets retried on the next run).
+        used_llm = bool(llm1.get("ok"))
         return T2TResult(
             en_text=crctd_en,
             en_alt=[r["text"] for r in ranked],
@@ -111,7 +113,7 @@ class T2TPipeline(T2TModel):
     def translate(self, hi_text: str, nmt_en: str | None = None) -> T2TResult:
         """Run the end-to-end T2T pipeline on (punctuated) Hindi text."""
         if not hi_text or not hi_text.strip():
-            return T2TResult(en_text="", en_alt=[])
+            return T2TResult(en_text="", en_alt=[], translation_method=TRANSLATION_METHOD_NMT_ONLY)
 
         if nmt_en is None:
             nmt_en = self.translator.translate(hi_text)
@@ -126,7 +128,7 @@ class T2TPipeline(T2TModel):
         GPU models (IndicTrans2, SimAlign) run only on the calling thread; worker
         threads only wait on the LLM API. Results come back in input order.
         """
-        results = [T2TResult(en_text="", en_alt=[]) for _ in hi_texts]
+        results = [T2TResult(en_text="", en_alt=[], translation_method=TRANSLATION_METHOD_NMT_ONLY) for _ in hi_texts]
         live = [i for i, t in enumerate(hi_texts) if t and t.strip()]
         if not live:
             return results

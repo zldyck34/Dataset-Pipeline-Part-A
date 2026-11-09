@@ -2,7 +2,7 @@
 
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Tests Passing](https://img.shields.io/badge/tests-64%20passed-brightgreen.svg)]()
+[![Tests Passing](https://img.shields.io/badge/tests-76%20passed-brightgreen.svg)]()
 [![Sarvam Part A Compliant](https://img.shields.io/badge/Sarvam%20Part%20A-100%25%20Verified-success.svg)]()
 
 Production-grade Hindi audio data engine for the **Sarvam AI Inter-IIT Problem Statement (Real-time Hindi → English Speech-to-Speech Translation, Part A)**.
@@ -215,13 +215,13 @@ Features:
 
 ## 8. Test Suite
 
-Run the comprehensive 64-test verification harness:
+Run the comprehensive 76-test verification harness:
 
 ```bash
 uv run python -m pytest
 ```
 
-All 71 tests pass cleanly covering schema validation, silence gating, anti-phase cancellation, RMS chunking, CTC trellis monotonicity, neural punctuation, and staged VRAM lifecycle.
+All 76 tests pass cleanly covering schema validation, silence gating, anti-phase cancellation, RMS chunking, CTC trellis monotonicity, neural punctuation, and staged VRAM lifecycle.
 
 ---
 

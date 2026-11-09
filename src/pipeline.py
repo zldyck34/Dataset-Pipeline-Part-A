@@ -17,6 +17,7 @@ from src.punctuation.base import PunctuationModel
 from src.registry import get_aligner, get_asr, get_punctuation, get_t2t
 from src.schema import Alignment, ClipResult, SentenceOut, SourceMetadata, Transcript, WordSpan, WordOut
 from src.t2t.base import T2TModel
+from src.t2t.schema import TRANSLATION_METHOD, TRANSLATION_METHOD_NMT_ONLY
 
 log = logging.getLogger(__name__)
 
@@ -79,6 +80,29 @@ def _get_source_metadata(clip_stem: str, clip_name: str, duration: float) -> tup
         ),
         speaker_id,
     )
+
+def needs_translation(res: ClipResult) -> bool:
+    """True when Phase 3 should (re)translate this record.
+
+    Waits for punctuation (Phase 2), and retries records that fell back to NMT only,
+    came from an older translation flow, or have an empty translation.
+    """
+    if not res.sentences or not any(s.hi_text.strip() for s in res.sentences):
+        return False
+    if any(not s.hi_text.strip().endswith(SENTENCE_FINAL_PUNCT) for s in res.sentences):
+        return False
+    if res.translation_method != TRANSLATION_METHOD:
+        return True
+    return any(s.hi_text.strip() and not (s.en_text or "").strip() for s in res.sentences)
+
+
+def combined_method(methods: list[str]) -> str:
+    """One record-level label: a method only if every sentence used it; any
+    NMT-only sentence makes the whole record 'nmt' so it is honest and retried."""
+    if methods and len(set(methods)) == 1:
+        return methods[0]
+    return TRANSLATION_METHOD_NMT_ONLY
+
 
 AUDIO_EXTENSIONS = {
     ".wav", ".mp3", ".flac", ".m4a", ".mp4", ".mpeg", ".mpg",
@@ -332,12 +356,7 @@ def run_staged(
             if json_out.exists():
                 try:
                     res = ClipResult.model_validate_json(json_out.read_text(encoding="utf-8"))
-                    already_trans = (
-                        bool(res.sentences)
-                        and all(s.en_text is not None for s in res.sentences)
-                        and bool(res.translation_method)
-                    )
-                    if not already_trans or overwrite:
+                    if needs_translation(res) or (overwrite and any(s.hi_text.strip() for s in res.sentences)):
                         phase3_queue.append((json_out, res))
                 except Exception as e:
                     log.warning("Could not read %s for Phase 3: %s", json_out.name, e)
@@ -352,12 +371,10 @@ def run_staged(
             t2t_model.load(device)
 
             def apply_translations(res: ClipResult, t2t_results: list) -> None:
-                trans_method = "llm"
                 for s, t2t_res in zip(res.sentences, t2t_results):
                     s.en_text = t2t_res.en_text
                     s.en_alt = t2t_res.en_alt
-                    trans_method = t2t_res.translation_method
-                res.translation_method = trans_method
+                res.translation_method = combined_method([r.translation_method for r in t2t_results])
 
             def log_phase3_failure(json_out: Path, e: Exception) -> None:
                 log.error("[Phase 3] Failed on %s: %s", json_out.name, e)
@@ -554,12 +571,7 @@ def run(
 
             if existing_result is not None and not overwrite:
                 needs_punct = any(not s.hi_text.strip().endswith(SENTENCE_FINAL_PUNCT) for s in existing_result.sentences)
-                already_translated = (
-                    bool(existing_result.sentences)
-                    and all(s.en_text is not None for s in existing_result.sentences)
-                    and bool(existing_result.translation_method)
-                )
-                needs_t2t = (bool(t2t_name) and not already_translated)
+                needs_t2t = bool(t2t_name) and (needs_punct or needs_translation(existing_result))
 
                 if not needs_punct and not needs_t2t:
                     skipped_count += 1
@@ -593,14 +605,13 @@ def run(
                     log.info("[%d/%d] Enriching existing transcript with T2T for %s", idx, total_clips, clip.name)
                     t2t = get_loaded_t2t()
                     if t2t is not None:
-                        trans_method = "llm"
+                        methods = []
                         for s in existing_result.sentences:
-                            source_text = s.hi_text
-                            t2t_res = t2t.translate(source_text)
+                            t2t_res = t2t.translate(s.hi_text)
                             s.en_text = t2t_res.en_text
                             s.en_alt = t2t_res.en_alt
-                            trans_method = t2t_res.translation_method
-                        existing_result.translation_method = trans_method
+                            methods.append(t2t_res.translation_method)
+                        existing_result.translation_method = combined_method(methods)
                         updated = True
 
                 if existing_result is not None and updated:

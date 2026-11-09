@@ -127,9 +127,10 @@ class LLMCandidateGenerator:
         ]
         user = "\n\n".join(parts)
 
-        for _ in range(retries + 1):
+        for attempt in range(retries + 1):
             try:
-                raw = call_llm(client, self.limiter, self.model, self.system_prompt, user)
+                raw = call_llm(client, self.limiter, self.model, self.system_prompt, user,
+                               attempt_id=attempt)
                 parsed = parse_json(raw)
                 cands = parsed.get("candidates", [])
             except Exception as e:

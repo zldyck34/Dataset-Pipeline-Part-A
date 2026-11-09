@@ -1,115 +1,155 @@
 """Export the Part A dataset in the Sarvam §5.2 format.
 
-Reads per-clip records in outputs/<stem>.json and outputs:
+Reads per-clip records in outputs/<stem>.json and writes:
   dataset/manifest.jsonl   one §5.2 record per line
   dataset/audio/<id>.wav   the 24 kHz mono PCM_16 clip each record points to
 
-Guarantees 100% compliance with Section 5.2 and Section 3 Part A:
-- id, audio, duration, source, sentences, hi_words, translation_method
-- No empty source fields
-- No non-standard fields (no hi_punctuated, no hi_text_whisper)
-- hi_text holds the punctuated verbatim text ending in । / ? / !
+Records that fail a gate are SKIPPED (listed in dataset/excluded.json) instead of
+stopping the export, so one bad clip never blocks the rest:
+- audio not 24 kHz / mono / PCM_16, or longer than 60 s
+- an empty Hindi sentence, no word timings, or a missing English translation
+- a synthetic clip without source.model / source.voice
+- a synthetic (TTS) clip whose ASR transcript is far from its reference text
+  (the PS requires bad TTS output to be filtered): --max-tts-wer, default 0.3
+- a corpus listed in --exclude-corpus (e.g. one without redistribution rights)
+The export fails if the dataset exceeds the 200 h cap counted per the PS.
 
-usage: uv run python scripts/export_manifest.py [--outputs outputs] [--dest dataset]
+usage: uv run python -m scripts.export_manifest [--outputs outputs] [--dest dataset]
 """
 from __future__ import annotations
 
 import argparse
+import filecmp
 import json
 import shutil
 import sys
+from pathlib import Path
 
-# Ensure UTF-8 output on Windows consoles to prevent cp1252 UnicodeEncodeError
 if sys.stdout and hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 if sys.stderr and hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
-from pathlib import Path
-
 import soundfile as sf
 
+from src.hours import CAP_HOURS, count_hours
+from src.metrics import wer_cer
 from src.normalizer import ensure_sentence_final_punctuation, normalize_indic_verbatim
 from src.schema import ClipResult
 
+MAX_CLIP_S = 60.0
+
+
+def load_references(manifest: Path = Path("data/dataset_manifest.json")) -> dict[str, str]:
+    """Reference Hindi text per clip stem, where a source supplied one."""
+    if not manifest.exists():
+        return {}
+    items = json.loads(manifest.read_text(encoding="utf-8"))
+    return {Path(i["clip"]).stem: i["reference_text"] for i in items if i.get("reference_text")}
+
+
+def gate(record: ClipResult, info, refs: dict[str, str], args) -> str | None:
+    """Return the reason a record must be excluded, or None if it passes."""
+    if info.samplerate != 24000 or info.channels != 1 or info.subtype != "PCM_16":
+        return f"audio {info.samplerate} Hz / {info.channels} ch / {info.subtype}"
+    if info.duration > MAX_CLIP_S + 0.01:
+        return f"clip {info.duration:.2f} s > 60 s"
+    if record.source.corpus in args.exclude_corpus:
+        return f"corpus {record.source.corpus} excluded"
+    if not record.sentences or any(not s.hi_text.strip() for s in record.sentences):
+        return "empty Hindi sentence"
+    if not record.hi_words:
+        return "no word timings"
+    if any(not (s.en_text or "").strip() for s in record.sentences):
+        return "missing English translation"
+    if record.source.synthetic:
+        if not record.source.model or not record.source.voice:
+            return "synthetic clip without source.model / source.voice"
+        ref = refs.get(record.id)
+        if ref and args.max_tts_wer is not None:
+            hyp = " ".join(s.hi_text for s in record.sentences)
+            wer, _ = wer_cer(ref, hyp)
+            if wer is not None and wer > args.max_tts_wer:
+                return f"TTS check failed: ASR vs reference WER {wer:.2f} > {args.max_tts_wer}"
+    return None
+
+
+def to_manifest_record(record: ClipResult, duration: float) -> dict:
+    rec = record.model_dump()
+    rec["audio"] = f"audio/{record.id}.wav"
+    for sent in rec["sentences"]:
+        sent["hi_text"] = ensure_sentence_final_punctuation(normalize_indic_verbatim(sent["hi_text"]))
+        # Strip non-standard fields if any leaked
+        sent.pop("hi_punctuated", None)
+        sent.pop("hi_text_whisper", None)
+    return rec
+
 
 def main() -> int:
-    """Build and export Part A dataset manifest.jsonl and 24 kHz WAV clips."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--outputs", type=Path, default=Path("outputs"))
     ap.add_argument("--dest", type=Path, default=Path("dataset"))
+    ap.add_argument("--exclude-corpus", action="append", default=[],
+                    help="corpus name to leave out (repeatable)")
+    ap.add_argument("--max-tts-wer", type=float, default=0.3,
+                    help="drop synthetic clips whose ASR-vs-reference WER exceeds this (default 0.3)")
     args = ap.parse_args()
 
-    outputs_dir = args.outputs
-    dest_dir = args.dest
-    audio_dir = dest_dir / "audio"
+    audio_dir = args.dest / "audio"
     audio_dir.mkdir(parents=True, exist_ok=True)
+    refs = load_references()
 
-    manifest_lines = []
-    total_duration = 0.0
-    records_count = 0
-
-    json_files = sorted(outputs_dir.glob("*.json"))
-    if not json_files:
-        print(f"Error: No JSON outputs found in {outputs_dir}", file=sys.stderr)
-        return 1
-
-    for p in json_files:
-        data = json.loads(p.read_text(encoding="utf-8"))
-        if "sentences" not in data or not data["sentences"]:
+    lines: list[str] = []
+    records: list[dict] = []
+    excluded: dict[str, str] = {}
+    for p in sorted(args.outputs.glob("*.json")):
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+        except Exception as e:
+            excluded[p.stem] = f"unreadable JSON: {e}"
             continue
-
-        stem = p.stem
-        # Validate through ClipResult schema
+        if not isinstance(data, dict) or not data.get("sentences"):
+            continue  # not a clip record
         try:
             record = ClipResult.model_validate(data)
         except Exception as e:
-            print(f"Error validating {p.name}: {e}", file=sys.stderr)
-            return 1
-
-        # Check source audio exists
-        src_audio = outputs_dir / "preprocessed" / f"{stem}.wav"
+            excluded[p.stem] = f"schema: {e}"
+            continue
+        if record.id != p.stem:
+            excluded[p.stem] = f"id {record.id!r} does not match file name"
+            continue
+        src_audio = args.outputs / "preprocessed" / f"{p.stem}.wav"
         if not src_audio.exists():
-            print(f"Error: Audio file not found for {stem} at {src_audio}", file=sys.stderr)
-            return 1
-
-        # Verify audio properties: 24 kHz, 1-channel, PCM_16
+            excluded[p.stem] = "preprocessed audio missing"
+            continue
         info = sf.info(str(src_audio))
-        if info.samplerate != 24000:
-            print(f"Error: {src_audio.name} samplerate is {info.samplerate}, must be 24000", file=sys.stderr)
-            return 1
-        if info.channels != 1:
-            print(f"Error: {src_audio.name} has {info.channels} channels, must be mono", file=sys.stderr)
-            return 1
-        if info.subtype != "PCM_16":
-            print(f"Error: {src_audio.name} subtype is {info.subtype}, must be PCM_16", file=sys.stderr)
-            return 1
+        reason = gate(record, info, refs, args)
+        if reason:
+            excluded[p.stem] = reason
+            continue
 
-        dst_audio = audio_dir / f"{stem}.wav"
-        if not dst_audio.exists() or dst_audio.stat().st_size != src_audio.stat().st_size:
+        dst_audio = audio_dir / f"{record.id}.wav"
+        if not dst_audio.exists() or not filecmp.cmp(src_audio, dst_audio, shallow=False):
             shutil.copyfile(src_audio, dst_audio)
+        rec = to_manifest_record(record, round(info.duration, 3))
+        records.append(rec)
+        lines.append(json.dumps(rec, ensure_ascii=False))
 
-        # Output record matching relative path in dataset/
-        manifest_rec = record.model_dump()
-        manifest_rec["audio"] = f"audio/{stem}.wav"
+    # Drop audio left over from records no longer exported.
+    keep = {f"{r['id']}.wav" for r in records}
+    for f in audio_dir.glob("*.wav"):
+        if f.name not in keep:
+            f.unlink()
 
-        # Ensure sentence-final punctuation on hi_text
-        for sent in manifest_rec["sentences"]:
-            sent["hi_text"] = ensure_sentence_final_punctuation(normalize_indic_verbatim(sent["hi_text"]))
-            # Strip non-standard fields if any leaked
-            sent.pop("hi_punctuated", None)
-            sent.pop("hi_text_whisper", None)
-
-        manifest_lines.append(json.dumps(manifest_rec, ensure_ascii=False))
-        total_duration += record.duration
-        records_count += 1
-
-    manifest_file = dest_dir / "manifest.jsonl"
-    manifest_file.write_text("\n".join(manifest_lines) + "\n", encoding="utf-8")
-
-    hours = total_duration / 3600.0
-    print(f"Successfully exported {records_count} records ({hours:.3f} hours) to {manifest_file}")
-    return 0
+    hours = count_hours(records)
+    (args.dest / "manifest.jsonl").write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+    (args.dest / "excluded.json").write_text(json.dumps(excluded, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"Exported {len(records)} records ({hours['total_h']:.3f} h: {hours['real_h']:.3f} real, "
+          f"{hours['synthetic_h']:.3f} synthetic); excluded {len(excluded)} (see {args.dest / 'excluded.json'})")
+    if hours["total_h"] > CAP_HOURS:
+        print(f"Error: {hours['total_h']:.2f} h exceeds the {CAP_HOURS:.0f} h cap", file=sys.stderr)
+        return 1
+    return 0 if records else 1
 
 
 if __name__ == "__main__":

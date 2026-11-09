@@ -29,9 +29,12 @@ def rebuild_dataset(
     archive_dir: Path,
     output_dir: Path,
     verify: bool = True,
+    reference_audio_dir: Path | None = None,
 ) -> bool:
     """Rebuild every record from the source audio plus archived transcripts & translations.
-    Verifies that the rebuilt outputs are byte-identical to the archived records.
+    Verifies that the rebuilt audio is byte-identical to the shipped audio
+    (reference_audio_dir) and that the rebuilt record equals the archived one.
+    Any mismatch or missing source makes the run FAIL.
     """
     output_dir.mkdir(parents=True, exist_ok=True)
     preproc_dir = output_dir / "preprocessed"
@@ -47,6 +50,7 @@ def rebuild_dataset(
 
     identical_count = 0
     equivalent_count = 0
+    failed: list[str] = []
 
     for idx, arch_path in enumerate(archive_files, 1):
         stem = arch_path.stem
@@ -60,22 +64,31 @@ def rebuild_dataset(
             audio_candidates = list(source_dir.glob(f"**/{stem}.*"))
 
         if not audio_candidates:
-            log.warning("[%d/%d] Source audio missing for %s in %s; using archived metadata", idx, total, stem, source_dir)
-            source_wav = None
+            log.error("[%d/%d] Source audio missing for %s in %s", idx, total, stem, source_dir)
+            failed.append(f"{stem}: source audio missing")
+            continue
         else:
             source_wav = audio_candidates[0]
 
         # Deterministic preprocessing: 24kHz mono PCM WAV
-        if source_wav is not None:
-            preproc_path = preproc_dir / f"{stem}.wav"
-            preprocess(source_wav, preproc_path)
-            measured_duration = round(get_duration(preproc_path), 2)
-        else:
-            measured_duration = arch_data.get("duration", 0.0)
+        preproc_path = preproc_dir / f"{stem}.wav"
+        preprocess(source_wav, preproc_path)
+        measured_duration = round(get_duration(preproc_path), 2)
 
-        # Assemble the clean standardized record strictly following the ClipResult schema
-        arch_data["duration"] = measured_duration
-        result_obj = ClipResult.model_validate(arch_data)
+        if verify and reference_audio_dir is not None:
+            ref_wav = reference_audio_dir / f"{stem}.wav"
+            if not ref_wav.exists():
+                failed.append(f"{stem}: shipped audio missing in {reference_audio_dir}")
+                continue
+            if compute_sha256(ref_wav.read_bytes()) != compute_sha256(preproc_path.read_bytes()):
+                failed.append(f"{stem}: rebuilt audio differs from shipped audio")
+                continue
+
+        # Rebuild the record from the archive plus the re-measured duration. The
+        # archive dict itself is left untouched so the comparison below is real.
+        rebuilt_data_in = dict(arch_data)
+        rebuilt_data_in["duration"] = measured_duration
+        result_obj = ClipResult.model_validate(rebuilt_data_in)
 
         # Serialize deterministically with identical indent and UTF-8 encoding
         rebuilt_json_str = result_obj.model_dump_json(indent=2) + "\n"
@@ -90,13 +103,15 @@ def rebuild_dataset(
 
             if orig_hash == rebuilt_hash:
                 identical_count += 1
+                continue
+            rebuilt_data = json.loads(rebuilt_bytes.decode("utf-8"))
+            original = ClipResult.model_validate(arch_data).model_dump(mode="json")
+            if rebuilt_data == original:
+                equivalent_count += 1          # same content, different formatting
+            elif abs(float(arch_data.get("duration", 0.0)) - measured_duration) > 0.011:
+                failed.append(f"{stem}: duration {arch_data.get('duration')} vs rebuilt {measured_duration}")
             else:
-                # Check semantic equivalence (JSON-equivalent)
-                rebuilt_data = json.loads(rebuilt_bytes.decode("utf-8"))
-                if rebuilt_data == arch_data:
-                    identical_count += 1
-                else:
-                    equivalent_count += 1
+                failed.append(f"{stem}: rebuilt record differs from archive")
 
     log.info("=" * 65)
     log.info("REBUILD & REPRODUCIBILITY SUMMARY:")
@@ -104,10 +119,14 @@ def rebuild_dataset(
     log.info("  Byte-Identical Matches:     %d / %d (%.1f%%)", identical_count, total, (identical_count / total) * 100)
     if equivalent_count > 0:
         log.info("  Equivalent Matches:         %d / %d", equivalent_count, total)
-    log.info("  Status:                     %s", "PASS (100% REPRODUCIBLE)" if (identical_count + equivalent_count) == total else "FAIL")
+    for f in failed[:20]:
+        log.error("  MISMATCH %s", f)
+    ok = not failed and (identical_count + equivalent_count) == total
+    log.info("  Failed:                     %d / %d", len(failed), total)
+    log.info("  Status:                     %s", "PASS" if ok else "FAIL")
     log.info("=" * 65)
 
-    return (identical_count + equivalent_count) == total
+    return ok
 
 
 def main() -> None:
@@ -134,6 +153,12 @@ def main() -> None:
         help="Target directory for rebuilt records (default: rebuilt_outputs)",
     )
     parser.add_argument(
+        "--reference-audio-dir",
+        type=Path,
+        default=Path("outputs/preprocessed"),
+        help="Shipped 24 kHz audio to compare the rebuilt audio against (default: outputs/preprocessed)",
+    )
+    parser.add_argument(
         "--no-verify",
         action="store_true",
         help="Skip checksum and equivalence verification",
@@ -145,6 +170,7 @@ def main() -> None:
         archive_dir=args.archive_dir,
         output_dir=args.output_dir,
         verify=not args.no_verify,
+        reference_audio_dir=args.reference_audio_dir if args.reference_audio_dir.exists() else None,
     )
     sys.exit(0 if success else 1)
 

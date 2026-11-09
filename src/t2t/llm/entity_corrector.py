@@ -69,9 +69,10 @@ class EntityCorrector:
         # Output format (entities / relation_fixes / corrected_sentence) is defined by the
         # system prompt; only corrected_sentence and entities are consumed here.
         user = f"HINDI: {hi_txt}\nNMT_ENGLISH: {nmt_en}"
-        for _ in range(retries + 1):
+        for attempt in range(retries + 1):
             try:
-                raw = call_llm(client, self.limiter, self.model, self.system_prompt, user)
+                raw = call_llm(client, self.limiter, self.model, self.system_prompt, user,
+                               attempt_id=attempt)
                 parsed = parse_json(raw)
             except Exception as e:
                 log.warning("LLM-1 entity correction attempt failed: %s", e)
