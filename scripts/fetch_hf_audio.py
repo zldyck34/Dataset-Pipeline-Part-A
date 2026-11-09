@@ -11,6 +11,7 @@ usage: uv run python scripts/fetch_hf_audio.py [--source NAME] [--repo ID] [--li
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import json
 import logging
 import os
@@ -30,6 +31,16 @@ MANIFEST = Path("data/dataset_manifest.json")
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 log = logging.getLogger("fetch_hf_audio")
+
+
+def map_corpus(label: str | None, mapping: dict | None) -> str | None:
+    """Rename an upstream corpus label using exact or glob keys from hf_sources.json."""
+    if not label or not mapping:
+        return label
+    for pattern, new in mapping.items():
+        if fnmatch.fnmatchcase(label, pattern):
+            return new
+    return label
 
 
 def fetch_source(src: dict, out_dir: Path, limit: int | None) -> list[dict]:
@@ -99,9 +110,8 @@ def fetch_source(src: dict, out_dir: Path, limit: int | None) -> list[dict]:
             "synthetic": synthetic,
             # §5.2: for synthetic Hindi, corpus = where the TEXT came from, source_file =
             # the generated audio file, plus the generating model and voice.
-            # corpus_map (hf_sources.json) renames upstream labels, e.g. to "llm-written".
-            "corpus": (src.get("corpus_map") or {}).get(up_src.get("corpus"), up_src.get("corpus"))
-                      or src.get("corpus") or name,
+            # corpus_map (hf_sources.json) renames upstream labels; keys may be globs ("llm:*").
+            "corpus": map_corpus(up_src.get("corpus"), src.get("corpus_map")) or src.get("corpus") or name,
             "model": up_src.get("model") or src.get("model"),
             "voice": up_src.get("voice") or src.get("voice"),
             "speaker_id": up.get("speaker_id"),

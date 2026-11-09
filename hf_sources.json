@@ -6,7 +6,7 @@
     "synthetic": true,
     "revision": null,
     "corpus_map": {
-      "llm:claude-written": "llm-written"
+      "llm:*": "llm-written"
     }
   }
 ]
