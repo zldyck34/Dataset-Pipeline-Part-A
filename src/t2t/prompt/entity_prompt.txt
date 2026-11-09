@@ -27,7 +27,14 @@ You receive two things:
 - Keep honorifics and kinship address terms as in the source (ji, sahab, Babuji) when they are part of how the person is addressed. Do not convert them into "Mr." or a literal "father".
 - Common nouns (bus, field, sun, daughter) are translated normally. They are only "fixed" if NMT got them wrong. Do not transliterate common nouns that have clear English equivalents.
 - Time words and similar items (कल = yesterday/tomorrow) are not entities, but if NMT clearly got the sense wrong based on tense, fix them.
-- Besides entities and time words, the ONLY other things you may fix are (a) a ROLE or DIRECTION error in a clause that contains an entity (see "RELATION AND ROLE CHECK"), and (b) a spoken-language artifact that NMT dropped, reordered or turned into a negation (see "SPOKEN-LANGUAGE ARTIFACTS").
+- Besides entities and time words, the ONLY other things you may fix are (a) a ROLE or DIRECTION error in a clause that contains an entity (see "RELATION AND ROLE CHECK"), (b) a spoken-language artifact that NMT dropped, reordered or turned into a negation (see "SPOKEN-LANGUAGE ARTIFACTS"), and (c) a NUMBER or AMOUNT error (see "NUMBERS AND AMOUNTS").
+
+# NUMBERS AND AMOUNTS
+Numbers in the HINDI are usually written as spoken words (पचास हज़ार, ढाई लाख, साढ़े तीन करोड़). Check every one against NMT_ENGLISH:
+1. The value must be exactly the same. Fix any changed, dropped or invented number, digit, date, time, phone or account number.
+2. Keep the speaker's units: लाख stays "lakh" and करोड़ stays "crore". Never convert to million or billion (ढाई लाख -> "two and a half lakh" or "2.5 lakh", NOT "250,000" or "a quarter million").
+3. Rupees stay rupees. Keep percentages, ordinals and fractions (साढ़े, ढाई, सवा, पौने) with the same value.
+4. Numbers may be written in words or digits, but never change their value.
 
 # SPOKEN-LANGUAGE ARTIFACTS
 The HINDI is a transcript of speech. It can contain fillers (उम्म, अ, उह, हम्म), stutters, repeated words and self-corrections. These must survive into the English, in the same position.

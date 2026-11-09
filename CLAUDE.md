@@ -6,7 +6,7 @@ High-throughput, industrial-scale speech-to-text, forced alignment, neural punct
 ## Development Environment
 - Runtime: Python 3.12 managed via `uv`
 - Working Directory: `C:\Users\naman\.gemini\antigravity\scratch\Bill-Cipher`
-- Test Execution: `uv run python -m pytest` (All 76 tests must pass 100% green)
+- Test Execution: `uv run python -m pytest` (All 81 tests must pass 100% green)
 
 ## Hardware & Scaling Constraints
 - Primary Target: NVIDIA GeForce RTX 5060 Laptop (8GB VRAM) & Cloud GPUs (T4 16GB, L4 24GB).
@@ -26,11 +26,13 @@ High-throughput, industrial-scale speech-to-text, forced alignment, neural punct
 ## Output JSON Schema Standard
 Every audio clip produces `outputs/<stem>.json` with the following strict structure:
 - Root fields: `audio`, `duration`, `sentences`, `hi_words`, `translation_method`.
-- `hi_punctuated` is nested EXCLUSIVELY inside `sentences[0].hi_punctuated` (NOT at root level).
+- `sentences[].hi_text` holds the punctuated verbatim Hindi; one entry per sentence, timed from its own words. There is no `hi_punctuated` field.
 - Atomic writes: Temporary files with PID and nanosecond timestamps with exponential backoff retries for Windows file-lock safety.
 
 ## Common CLI Commands
-- Run Pipeline (Standard): `uv run python -m src.cli --input-dir data --output-dir outputs --with-t2t`
-- Run Pipeline (Staged, 8GB VRAM safe): `uv run python -m src.cli --input-dir data --output-dir outputs --with-t2t --staged`
+- Run Pipeline (Standard): `uv run python -m src.cli data outputs --with-t2t`
+- Run Pipeline (Staged, 8GB VRAM safe): `uv run python -m src.cli data outputs --with-t2t --staged`
+- Fetch audio from HF (sources in `hf_sources.json`): `uv run python scripts/fetch_hf_audio.py [--limit N]`
+- Export + upload dataset (manifest, audio, metrics) to the private HF repo: `uv run python -m scripts.push_to_hf`
 - Run Unit Tests: `uv run python -m pytest`
 - Launch Interactive Studio Server: `uv run python scripts/serve_studio.py`

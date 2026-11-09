@@ -4,6 +4,9 @@
     "repo_id": "namang34/hindi-voice-cloning-s2st",
     "audio_prefix": "audio/",
     "synthetic": true,
-    "revision": null
+    "revision": null,
+    "corpus_map": {
+      "llm:claude-written": "llm-written"
+    }
   }
 ]

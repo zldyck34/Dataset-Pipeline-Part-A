@@ -2,7 +2,13 @@
 from types import SimpleNamespace
 
 from src.hours import count_hours
-from src.pipeline import combined_method, needs_translation
+from src.pipeline import (
+    clamp_words,
+    combined_method,
+    needs_translation,
+    resplit_if_needed,
+    split_sentences,
+)
 from src.schema import ClipResult, SentenceOut, SourceMetadata, WordOut
 from src.t2t.llm.client import ResponseArchive
 
@@ -18,6 +24,35 @@ def _rec(sentences, method="nmt+llm"):
         source=SourceMetadata(corpus="t", source_file="f.wav", start=0, end=3.0),
         sentences=sentences, hi_words=W, translation_method=method,
     )
+
+
+def test_split_sentences_uses_word_times():
+    out = split_sentences("मैं घर गया। तुम कहाँ थे?", W, 3.0)
+    assert [s.hi_text for s in out] == ["मैं घर गया।", "तुम कहाँ थे?"]
+    assert (out[0].hi_start, out[0].hi_end) == (0.2, 1.2)
+    assert (out[1].hi_start, out[1].hi_end) == (1.6, 2.6)
+
+
+def test_split_sentences_attaches_stray_punctuation():
+    out = split_sentences("मैं घर गया । तुम कहाँ थे ?", W, 3.0)
+    assert [s.hi_text for s in out] == ["मैं घर गया।", "तुम कहाँ थे?"]
+
+
+def test_split_sentences_falls_back_on_token_mismatch():
+    out = split_sentences("मैं घर गया। तुम थे?", W, 3.0)
+    assert len(out) == 1 and out[0].hi_start == 0.2 and out[0].hi_end == 2.6
+
+
+def test_resplit_old_single_sentence_record_clears_translation():
+    rec = _rec([SentenceOut(hi_text="मैं घर गया। तुम कहाँ थे?", hi_start=0.2, hi_end=2.6, en_text="x")])
+    assert resplit_if_needed(rec) is True
+    assert len(rec.sentences) == 2 and rec.sentences[0].en_text is None
+    assert needs_translation(rec)
+
+
+def test_clamp_words_keeps_times_inside_clip():
+    out = clamp_words([WordOut(w="a", start=2.99, end=3.004)], 3.0)
+    assert out[0].end == 3.0 and out[0].start <= out[0].end
 
 
 def test_needs_translation_rules():

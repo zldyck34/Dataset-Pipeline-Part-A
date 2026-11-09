@@ -13,12 +13,16 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 import shutil
 import sys
 from pathlib import Path
 
 import soundfile as sf
-from huggingface_hub import HfApi, hf_hub_download
+from dotenv import load_dotenv
+from huggingface_hub import HfApi, hf_hub_download, snapshot_download
+
+load_dotenv()
 
 AUDIO_EXT = {".wav", ".flac", ".mp3", ".m4a", ".ogg", ".opus"}
 REGISTRY = Path("hf_sources.json")
@@ -29,7 +33,7 @@ log = logging.getLogger("fetch_hf_audio")
 
 
 def fetch_source(src: dict, out_dir: Path, limit: int | None) -> list[dict]:
-    api = HfApi()
+    api = HfApi(token=os.getenv("HF_TOKEN") or None)
     repo_id = src["repo_id"]
     name = src["name"]
     revision = src.get("revision") or api.dataset_info(repo_id).sha  # pin the commit
@@ -44,37 +48,66 @@ def fetch_source(src: dict, out_dir: Path, limit: int | None) -> list[dict]:
         files = files[:limit]
     log.info("%s: %d audio files to fetch", name, len(files))
 
-    # Seed/reference Hindi text, if the repo ships a manifest.jsonl: enables WER/CER.
-    refs: dict[str, str] = {}
+    # The repo's own manifest.jsonl (if any): reference Hindi text for WER/CER and,
+    # for synthetic sets, the §5.2 provenance (text corpus, TTS model, voice, speaker).
+    meta: dict[str, dict] = {}
     try:
         mp = hf_hub_download(repo_id, "manifest.jsonl", repo_type="dataset", revision=revision)
         for line in Path(mp).read_text(encoding="utf-8").splitlines():
-            r = json.loads(line)
-            refs[Path(r.get("audio", "")).stem] = " ".join(s_.get("hi_text", "") for s_ in r.get("sentences", []))
+            if line.strip():
+                r = json.loads(line)
+                meta[r.get("audio", "")] = r
     except Exception:
-        log.info("%s: no manifest.jsonl, so no reference text", name)
+        log.info("%s: no manifest.jsonl, so no reference text or upstream provenance", name)
 
+    # Local names: <name>_<stem>, or <name>_<sub__dir__stem> if stems would collide.
+    stems = [Path(f).stem for f in files]
+    flat = len(set(stems)) != len(stems)
+
+    def local_name(rel: str) -> str:
+        p = Path(rel)
+        base = rel[len(prefix):] if flat else p.name
+        return f"{name}_{Path(base).with_suffix('').as_posix().replace('/', '__')}{p.suffix.lower()}"
+
+    todo = [rel for rel in files if not (out_dir / local_name(rel)).exists()]
     tmp = out_dir / ".hf_tmp" / name
+    if todo:
+        # One snapshot call fetches in parallel; far faster than one request per file.
+        for c0 in range(0, len(todo), 500):
+            chunk = todo[c0 : c0 + 500]
+            snapshot_download(repo_id, repo_type="dataset", revision=revision,
+                              allow_patterns=chunk, local_dir=tmp, max_workers=8)
+            for rel in chunk:
+                shutil.move(str(tmp / rel), out_dir / local_name(rel))
+            log.info("%s: downloaded %d/%d", name, min(c0 + 500, len(todo)), len(todo))
+
     entries: list[dict] = []
-    for i, rel in enumerate(files, 1):
-        dst = out_dir / f"{name}_{Path(rel).stem}{Path(rel).suffix.lower()}"
-        if not dst.exists():
-            got = hf_hub_download(repo_id, rel, repo_type="dataset", revision=revision, local_dir=tmp)
-            shutil.move(got, dst)
+    for rel in files:
+        dst = out_dir / local_name(rel)
         dur = round(sf.info(str(dst)).duration, 2)
+        up = meta.get(rel) or {}
+        up_src = up.get("source") if isinstance(up.get("source"), dict) else {}
+        ref = " ".join(s_.get("hi_text", "") for s_ in up.get("sentences", [])).strip() or None
+        synthetic = bool(up_src.get("synthetic", src.get("synthetic", False)))
         entries.append({
             "clip": dst.name,
             "dataset": name,
-            "style": "synthetic" if src.get("synthetic") else "natural",
+            "style": "synthetic" if synthetic else "natural",
             "duration": dur,
-            "slice_start": 0.0,
-            "slice_end": dur,
-            "synthetic": bool(src.get("synthetic", False)),
-            "reference_text": refs.get(Path(rel).stem),
+            "slice_start": float(up_src.get("start", 0.0)) if not synthetic else 0.0,
+            "slice_end": float(up_src.get("end", dur)) if not synthetic else dur,
+            "synthetic": synthetic,
+            # §5.2: for synthetic Hindi, corpus = where the TEXT came from, source_file =
+            # the generated audio file, plus the generating model and voice.
+            # corpus_map (hf_sources.json) renames upstream labels, e.g. to "llm-written".
+            "corpus": (src.get("corpus_map") or {}).get(up_src.get("corpus"), up_src.get("corpus"))
+                      or src.get("corpus") or name,
+            "model": up_src.get("model") or src.get("model"),
+            "voice": up_src.get("voice") or src.get("voice"),
+            "speaker_id": up.get("speaker_id"),
+            "reference_text": ref,
             "source_file": f"hf://datasets/{repo_id}@{revision}/{rel}",
         })
-        if i % 100 == 0 or i == len(files):
-            log.info("%s: %d/%d", name, i, len(files))
     shutil.rmtree(tmp, ignore_errors=True)
     return entries
 
@@ -100,12 +133,14 @@ def main() -> int:
 
     args.out.mkdir(parents=True, exist_ok=True)
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else []
-    known = {e["clip"] for e in manifest}
+    index = {e["clip"]: i for i, e in enumerate(manifest)}
     for src in sources:
         for e in fetch_source(src, args.out, args.limit):
-            if e["clip"] not in known:
+            if e["clip"] in index:
+                manifest[index[e["clip"]]] = e      # refresh provenance
+            else:
+                index[e["clip"]] = len(manifest)
                 manifest.append(e)
-                known.add(e["clip"])
     MANIFEST.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
     log.info("Manifest now lists %d clips: %s", len(manifest), MANIFEST)
     return 0

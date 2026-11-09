@@ -35,6 +35,7 @@ import soundfile as sf
 from src.hours import CAP_HOURS, count_hours
 from src.metrics import wer_cer
 from src.normalizer import ensure_sentence_final_punctuation, normalize_indic_verbatim
+from src.pipeline import _get_source_metadata, _load_manifest_cache
 from src.schema import ClipResult
 
 MAX_CLIP_S = 60.0
@@ -46,6 +47,19 @@ def load_references(manifest: Path = Path("data/dataset_manifest.json")) -> dict
         return {}
     items = json.loads(manifest.read_text(encoding="utf-8"))
     return {Path(i["clip"]).stem: i["reference_text"] for i in items if i.get("reference_text")}
+
+
+def refresh_provenance(record: ClipResult) -> None:
+    """Take source/speaker from the fetch manifests (metadata, not model output), so
+    records written before a provenance fix ship the current values. A per-corpus
+    placeholder speaker id ("spk-<corpus>") is dropped: speaker_id is optional, and
+    a shared fake id would claim every clip of a corpus is one speaker."""
+    if record.id in _load_manifest_cache():
+        _, record.source, record.speaker_id = _get_source_metadata(record.id, record.id, record.duration)
+    if record.speaker_id and record.speaker_id.startswith("spk-") and record.speaker_id[4:] in (
+        record.source.corpus, record.id.rsplit("_", 1)[0],
+    ):
+        record.speaker_id = None
 
 
 def gate(record: ClipResult, info, refs: dict[str, str], args) -> str | None:
@@ -75,13 +89,16 @@ def gate(record: ClipResult, info, refs: dict[str, str], args) -> str | None:
 
 
 def to_manifest_record(record: ClipResult, duration: float) -> dict:
-    rec = record.model_dump()
+    rec = record.model_dump(exclude_none=True)   # no null source.model/voice/speaker_id
     rec["audio"] = f"audio/{record.id}.wav"
     for sent in rec["sentences"]:
         sent["hi_text"] = ensure_sentence_final_punctuation(normalize_indic_verbatim(sent["hi_text"]))
-        # Strip non-standard fields if any leaked
-        sent.pop("hi_punctuated", None)
-        sent.pop("hi_text_whisper", None)
+        sent["hi_start"] = min(sent["hi_start"], duration)
+        sent["hi_end"] = min(sent["hi_end"], duration)
+    for w in rec["hi_words"]:
+        # 2-decimal rounding can put the last word a few ms past the end of the audio.
+        w["start"] = min(w["start"], duration)
+        w["end"] = min(w["end"], duration)
     return rec
 
 
@@ -118,6 +135,7 @@ def main() -> int:
         if record.id != p.stem:
             excluded[p.stem] = f"id {record.id!r} does not match file name"
             continue
+        refresh_provenance(record)
         src_audio = args.outputs / "preprocessed" / f"{p.stem}.wav"
         if not src_audio.exists():
             excluded[p.stem] = "preprocessed audio missing"

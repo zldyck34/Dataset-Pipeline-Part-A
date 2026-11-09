@@ -31,42 +31,60 @@ def _load_manifest_cache() -> dict[str, dict]:
     global _DATASET_MANIFEST_CACHE
     if _DATASET_MANIFEST_CACHE is not None:
         return _DATASET_MANIFEST_CACHE
+    import json
+
     cache: dict[str, dict] = {}
+    # data/dataset_manifest.json: written by the fetch scripts, one entry per clip.
     manifest_path = Path("data/dataset_manifest.json")
     if manifest_path.exists():
         try:
-            import json
-            entries = json.loads(manifest_path.read_text(encoding="utf-8"))
-            for item in entries:
+            for item in json.loads(manifest_path.read_text(encoding="utf-8")):
                 clip_val = item.get("clip", "")
                 if clip_val:
-                    cache[clip_val] = item
-                    cache[Path(clip_val).stem] = item
-        except Exception:
-            pass
+                    cache[clip_val] = dict(item)
+                    cache[Path(clip_val).stem] = cache[clip_val]
+        except Exception as e:
+            log.warning("Could not read %s: %s", manifest_path, e)
+    # provenance/sources.json: true source location (hf://repo@sha/row, slice times)
+    # from scripts/fetch_hf_clips.py. It wins over the local-file fallback above.
+    prov_path = Path("provenance/sources.json")
+    if prov_path.exists():
+        try:
+            for stem, prov in json.loads(prov_path.read_text(encoding="utf-8")).items():
+                item = cache.setdefault(stem, {})
+                item.update({k: v for k, v in prov.items() if v not in (None, "")})
+        except Exception as e:
+            log.warning("Could not read %s: %s", prov_path, e)
     _DATASET_MANIFEST_CACHE = cache
     return _DATASET_MANIFEST_CACHE
 
 
 def _get_source_metadata(clip_stem: str, clip_name: str, duration: float) -> tuple[str, SourceMetadata, str | None]:
-    """Look up provenance from data/dataset_manifest.json if available, or infer from filename."""
+    """Provenance for a clip from the fetch manifests, else inferred from the filename.
+
+    speaker_id is only set when the source names the speaker: a made-up per-corpus
+    constant would claim that every clip of a corpus is the same person.
+    """
     clip_id = clip_stem
     corpus = clip_stem.rsplit("_", 1)[0] if "_" in clip_stem else "general"
-    speaker_id = f"spk-{corpus}"
 
     cache = _load_manifest_cache()
-    if clip_name in cache or clip_stem in cache:
-        item = cache.get(clip_name) or cache[clip_stem]
+    item = cache.get(clip_name) or cache.get(clip_stem)
+    if item:
+        start = float(item.get("start", item.get("slice_start", 0.0)))
+        end = float(item.get("end", item.get("slice_end", start + duration)))
         return (
             clip_id,
             SourceMetadata(
-                corpus=item.get("dataset", corpus),
+                corpus=item.get("corpus") or item.get("dataset") or corpus,
                 source_file=item.get("source_file") or item.get("clip", clip_name),
-                start=float(item.get("slice_start", 0.0)),
-                end=float(item.get("slice_end", duration)),
+                start=start,
+                end=end,
                 synthetic=bool(item.get("synthetic", False)),
+                model=item.get("model") or None,
+                voice=item.get("voice") or None,
             ),
-            speaker_id,
+            item.get("speaker_id") or None,
         )
 
     return (
@@ -78,8 +96,81 @@ def _get_source_metadata(clip_stem: str, clip_name: str, duration: float) -> tup
             end=round(duration, 3),
             synthetic=False,
         ),
-        speaker_id,
+        None,
     )
+
+
+SENTENCE_END = ("।", "?", "!", "॥")
+
+
+def clamp_words(words: list[WordOut], duration: float) -> list[WordOut]:
+    """Keep word times inside the clip (2-decimal rounding can overshoot by a few ms)."""
+    out = []
+    for w in words:
+        start = min(max(0.0, w.start), duration)
+        out.append(WordOut(w=w.w, start=start, end=min(max(start, w.end), duration)))
+    return out
+
+
+def split_sentences(text: str, words: list[WordOut], duration: float) -> list[SentenceOut]:
+    """Split punctuated Hindi into sentences, timing each from its own words.
+
+    Punctuated tokens map 1:1 onto hi_words (punctuation is attached to the word it
+    follows). If they don't line up, the clip stays one sentence rather than guess.
+    """
+    toks: list[str] = []
+    for t in text.split():
+        if toks and not any(c.isalnum() for c in t):
+            toks[-1] += t          # stray punctuation token: attach to previous word
+        else:
+            toks.append(t)
+    whole_start = words[0].start if words else 0.0
+    whole_end = words[-1].end if words else round(duration, 2)
+    if not toks or not words or len(toks) != len(words):
+        return [SentenceOut(hi_text=text, hi_start=whole_start, hi_end=whole_end)]
+
+    groups: list[list[int]] = [[]]
+    for i, t in enumerate(toks):
+        groups[-1].append(i)
+        if t.endswith(SENTENCE_END) and i < len(toks) - 1:
+            groups.append([])
+    return [
+        SentenceOut(
+            hi_text=ensure_sentence_final_punctuation(" ".join(toks[i] for i in g)),
+            hi_start=words[g[0]].start,
+            hi_end=words[g[-1]].end,
+        )
+        for g in groups
+    ]
+
+
+def _raw_text(res: ClipResult) -> str:
+    """Unpunctuated transcript for Cadence: the aligned words, which are the ASR tokens."""
+    if res.hi_words:
+        return " ".join(w.w for w in res.hi_words)
+    return " ".join(s.hi_text for s in res.sentences).strip()
+
+
+def find_clips(input_dir: Path) -> list[Path]:
+    """Audio files under input_dir, skipping hidden/temp folders and Studio uploads."""
+    return sorted(
+        p for p in input_dir.rglob("*")
+        if p.suffix.lower() in AUDIO_EXTENSIONS
+        and not any(part.startswith(".") or part == "uploads" for part in p.relative_to(input_dir).parts[:-1])
+    )
+
+
+def resplit_if_needed(res: ClipResult) -> bool:
+    """Split an already-punctuated record whose sentences hold several sentences."""
+    joined = " ".join(s.hi_text for s in res.sentences).strip()
+    if not joined:
+        return False
+    new = split_sentences(joined, res.hi_words, res.duration)
+    if [s.hi_text for s in new] == [s.hi_text for s in res.sentences]:
+        return False
+    res.sentences = new          # translations no longer match: Phase 3 redoes them
+    return True
+
 
 def needs_translation(res: ClipResult) -> bool:
     """True when Phase 3 should (re)translate this record.
@@ -102,7 +193,6 @@ def combined_method(methods: list[str]) -> str:
     if methods and len(set(methods)) == 1:
         return methods[0]
     return TRANSLATION_METHOD_NMT_ONLY
-
 
 AUDIO_EXTENSIONS = {
     ".wav", ".mp3", ".flac", ".m4a", ".mp4", ".mpeg", ".mpg",
@@ -184,9 +274,7 @@ def run_staged(
     t2_sec: float = 0.0
     t3_sec: float = 0.0
 
-    all_clips = sorted(
-        p for p in input_dir.rglob("*") if p.suffix.lower() in AUDIO_EXTENSIONS
-    )
+    all_clips = find_clips(input_dir)
     if not all_clips:
         raise FileNotFoundError(f"No audio files found in {input_dir}")
 
@@ -247,10 +335,12 @@ def run_staged(
                 except ValueError:
                     relative_audio = PurePosixPath(wav_path.name).as_posix()
 
-                hi_words = [WordOut(w=w.word, start=w.start, end=w.end) for w in alignment.words]
+                hi_words = clamp_words(
+                    [WordOut(w=w.word, start=w.start, end=w.end) for w in alignment.words], duration,
+                )
                 sentence = SentenceOut(
-                    hi_start=alignment.start,
-                    hi_end=alignment.end,
+                    hi_start=hi_words[0].start if hi_words else alignment.start,
+                    hi_end=hi_words[-1].end if hi_words else min(alignment.end, duration),
                     hi_text=transcript.text,
                 )
 
@@ -293,6 +383,9 @@ def run_staged(
                 res = ClipResult.model_validate_json(json_out.read_text(encoding="utf-8"))
                 if any(not s.hi_text.strip().endswith(SENTENCE_FINAL_PUNCT) for s in res.sentences) or overwrite:
                     phase2_queue.append((json_out, res))
+                elif resplit_if_needed(res):
+                    # Punctuated earlier as one block: split into sentences, no model needed.
+                    atomic_write_json(json_out, res)
             except Exception as e:
                 log.warning("Could not read %s for Phase 2: %s", json_out.name, e)
 
@@ -320,13 +413,11 @@ def run_staged(
                         end=res.sentences[0].hi_end,
                         words=words,
                     )
-                    transcript = Transcript(text=res.sentences[0].hi_text)
+                    transcript = Transcript(text=_raw_text(res))
                     punctuated_text = punct_model.punctuate(None, transcript, alignment)
                     punctuated_text = ensure_sentence_final_punctuation(normalize_indic_verbatim(punctuated_text))
 
-                    for s in res.sentences:
-                        s.hi_text = punctuated_text
-
+                    res.sentences = split_sentences(punctuated_text, res.hi_words, res.duration)
                     atomic_write_json(json_out, res)
 
                 if idx % 50 == 0 or idx == len(phase2_queue):
@@ -511,9 +602,7 @@ def run(
     output_dir.mkdir(parents=True, exist_ok=True)
     preproc_dir = output_dir / "preprocessed"
 
-    all_clips = sorted(
-        p for p in input_dir.rglob("*") if p.suffix.lower() in AUDIO_EXTENSIONS
-    )
+    all_clips = find_clips(input_dir)
     if not all_clips:
         raise FileNotFoundError(f"No audio files found in {input_dir}")
 
@@ -571,15 +660,16 @@ def run(
 
             if existing_result is not None and not overwrite:
                 needs_punct = any(not s.hi_text.strip().endswith(SENTENCE_FINAL_PUNCT) for s in existing_result.sentences)
+                resplit = not needs_punct and resplit_if_needed(existing_result)
                 needs_t2t = bool(t2t_name) and (needs_punct or needs_translation(existing_result))
 
-                if not needs_punct and not needs_t2t:
+                if not needs_punct and not needs_t2t and not resplit:
                     skipped_count += 1
                     if idx == 1 or idx % 500 == 0 or idx == total_clips:
                         log.info("[%d/%d] Skipping %s (output exists and up-to-date)", idx, total_clips, clip.name)
                     continue
 
-                updated = False
+                updated = resplit
 
                 if needs_punct:
                     log.info("[%d/%d] Adding Cadence punctuation to existing %s", idx, total_clips, clip.name)
@@ -593,12 +683,13 @@ def run(
                             )
                         else:
                             alignment = Alignment(start=0.0, end=existing_result.duration, words=[])
-                        transcript = Transcript(text=existing_result.sentences[0].hi_text)
+                        transcript = Transcript(text=_raw_text(existing_result))
                         punctuated_text = punct_model.punctuate(None, transcript, alignment)
                         punctuated_text = ensure_sentence_final_punctuation(normalize_indic_verbatim(punctuated_text))
 
-                        for s in existing_result.sentences:
-                            s.hi_text = punctuated_text
+                        existing_result.sentences = split_sentences(
+                            punctuated_text, existing_result.hi_words, existing_result.duration,
+                        )
                         updated = True
 
                 if existing_result is not None and needs_t2t:
@@ -632,19 +723,23 @@ def run(
             alignment = aligner.align(wav_path, transcript)
             punctuated_text = punct_model.punctuate(wav_path, transcript, alignment)
             final_hi_text = ensure_sentence_final_punctuation(normalize_indic_verbatim(punctuated_text or transcript.text))
-
-            en_text = None
-            en_alt: list[str] = []
-            trans_method = "llm"
+            hi_words = clamp_words(
+                [WordOut(w=w.word, start=w.start, end=w.end) for w in alignment.words], duration,
+            )
+            sentences = split_sentences(final_hi_text, hi_words, duration)
+            trans_method: str | None = None
 
             if t2t_name is not None:
                 t2t = get_loaded_t2t()
                 if t2t is not None:
                     log.info("Translating transcript with T2T pipeline...")
-                    t2t_res = t2t.translate(final_hi_text)
-                    en_text = t2t_res.en_text
-                    en_alt = t2t_res.en_alt
-                    trans_method = t2t_res.translation_method
+                    methods = []
+                    for s in sentences:
+                        t2t_res = t2t.translate(s.hi_text)
+                        s.en_text = t2t_res.en_text
+                        s.en_alt = t2t_res.en_alt
+                        methods.append(t2t_res.translation_method)
+                    trans_method = combined_method(methods)
 
             try:
                 relative_audio = PurePosixPath(wav_path.relative_to(output_dir.parent)).as_posix()
@@ -658,19 +753,8 @@ def run(
                 duration=duration,
                 speaker_id=speaker_id,
                 source=source_meta,
-                sentences=[
-                    SentenceOut(
-                        hi_text=final_hi_text,
-                        hi_start=alignment.start,
-                        hi_end=alignment.end,
-                        en_text=en_text,
-                        en_alt=en_alt,
-                    )
-                ],
-                hi_words=[
-                    WordOut(w=w.word, start=w.start, end=w.end)
-                    for w in alignment.words
-                ],
+                sentences=sentences,
+                hi_words=hi_words,
                 translation_method=trans_method,
             )
 

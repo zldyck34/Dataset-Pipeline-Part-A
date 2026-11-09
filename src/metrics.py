@@ -243,8 +243,8 @@ def clip_metrics(record: dict, wav_path: Path | None, reference: str | None = No
     sents = record.get("sentences") or []
     words = record.get("hi_words") or []
     duration = float(record.get("duration") or 0.0)
-    hi = " ".join(s.get("hi_text", "") for s in sents).strip()
-    en = " ".join(s.get("en_text", "") for s in sents).strip()
+    hi = " ".join(s.get("hi_text") or "" for s in sents).strip()
+    en = " ".join(s.get("en_text") or "" for s in sents).strip()
     alts = [a for s in sents for a in (s.get("en_alt") or [])]
 
     m: dict[str, Any] = {c: None for c in COLUMNS}
@@ -264,7 +264,7 @@ def clip_metrics(record: dict, wav_path: Path | None, reference: str | None = No
         n_sentences=len(sents), hi_chars=len(hi),
         devanagari_ratio=round(dev / letters, 4) if letters else None,
         latin_chars=lat, digit_chars=dig,
-        final_punct_ok=all(s.get("hi_text", "").rstrip().endswith(("।", "?", "!", "॥")) for s in sents) if sents else None,
+        final_punct_ok=all((s.get("hi_text") or "").rstrip().endswith(("।", "?", "!", "॥")) for s in sents) if sents else None,
         punct_per_word=round(sum(unicodedata.category(c).startswith("P") or c in "।॥" for c in hi) / n_hi_words, 3) if n_hi_words else None,
         repeat_trigram_ratio=round(1 - len(set(tri)) / len(tri), 4) if tri else 0.0,
         unique_word_ratio=round(len(set(toks)) / len(toks), 3) if toks else None,
