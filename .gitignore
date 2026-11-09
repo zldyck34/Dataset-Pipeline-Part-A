@@ -57,3 +57,4 @@ dataset/
 
 # Local editor/agent tooling config
 .mcp.json
+CLAUDE.md
