@@ -38,8 +38,8 @@ fails above 200 h): real audio is the union of source intervals per source file
 ## Transcripts and translations
 
 - Hindi follows IndicVoices Level 1 ("as spoken"); English words in Devanagari; numbers
-  as spoken words; each sentence ends in । ? or !. Sentences are split at
-  sentence-final punctuation and timed from their own words.
+  as spoken words; the transcript ends in । ? or !. Each clip is one `sentences`
+  entry spanning its first to last word, with one English translation.
 - English: IndicTrans2 draft, corrected by LLM-1 (entities, numbers and lakh/crore
   units, roles, self-corrections) into `en_text`; LLM-2 writes up to three
   monotonic, streaming-friendly alternatives, ranked by lag, in `en_alt`.

@@ -100,9 +100,6 @@ def _get_source_metadata(clip_stem: str, clip_name: str, duration: float) -> tup
     )
 
 
-SENTENCE_END = ("।", "?", "!", "॥")
-
-
 def clamp_words(words: list[WordOut], duration: float) -> list[WordOut]:
     """Keep word times inside the clip (2-decimal rounding can overshoot by a few ms)."""
     out = []
@@ -112,36 +109,13 @@ def clamp_words(words: list[WordOut], duration: float) -> list[WordOut]:
     return out
 
 
-def split_sentences(text: str, words: list[WordOut], duration: float) -> list[SentenceOut]:
-    """Split punctuated Hindi into sentences, timing each from its own words.
-
-    Punctuated tokens map 1:1 onto hi_words (punctuation is attached to the word it
-    follows). If they don't line up, the clip stays one sentence rather than guess.
-    """
-    toks: list[str] = []
-    for t in text.split():
-        if toks and not any(c.isalnum() for c in t):
-            toks[-1] += t          # stray punctuation token: attach to previous word
-        else:
-            toks.append(t)
-    whole_start = words[0].start if words else 0.0
-    whole_end = words[-1].end if words else round(duration, 2)
-    if not toks or not words or len(toks) != len(words):
-        return [SentenceOut(hi_text=text, hi_start=whole_start, hi_end=whole_end)]
-
-    groups: list[list[int]] = [[]]
-    for i, t in enumerate(toks):
-        groups[-1].append(i)
-        if t.endswith(SENTENCE_END) and i < len(toks) - 1:
-            groups.append([])
-    return [
-        SentenceOut(
-            hi_text=ensure_sentence_final_punctuation(" ".join(toks[i] for i in g)),
-            hi_start=words[g[0]].start,
-            hi_end=words[g[-1]].end,
-        )
-        for g in groups
-    ]
+def one_sentence(text: str, words: list[WordOut], duration: float) -> list[SentenceOut]:
+    """The whole clip as one sentence, spanning its first to last word."""
+    return [SentenceOut(
+        hi_text=text,
+        hi_start=words[0].start if words else 0.0,
+        hi_end=words[-1].end if words else round(duration, 2),
+    )]
 
 
 def _raw_text(res: ClipResult) -> str:
@@ -158,18 +132,6 @@ def find_clips(input_dir: Path) -> list[Path]:
         if p.suffix.lower() in AUDIO_EXTENSIONS
         and not any(part.startswith(".") or part == "uploads" for part in p.relative_to(input_dir).parts[:-1])
     )
-
-
-def resplit_if_needed(res: ClipResult) -> bool:
-    """Split an already-punctuated record whose sentences hold several sentences."""
-    joined = " ".join(s.hi_text for s in res.sentences).strip()
-    if not joined:
-        return False
-    new = split_sentences(joined, res.hi_words, res.duration)
-    if [s.hi_text for s in new] == [s.hi_text for s in res.sentences]:
-        return False
-    res.sentences = new          # translations no longer match: Phase 3 redoes them
-    return True
 
 
 def needs_translation(res: ClipResult) -> bool:
@@ -383,9 +345,6 @@ def run_staged(
                 res = ClipResult.model_validate_json(json_out.read_text(encoding="utf-8"))
                 if any(not s.hi_text.strip().endswith(SENTENCE_FINAL_PUNCT) for s in res.sentences) or overwrite:
                     phase2_queue.append((json_out, res))
-                elif resplit_if_needed(res):
-                    # Punctuated earlier as one block: split into sentences, no model needed.
-                    atomic_write_json(json_out, res)
             except Exception as e:
                 log.warning("Could not read %s for Phase 2: %s", json_out.name, e)
 
@@ -417,7 +376,7 @@ def run_staged(
                     punctuated_text = punct_model.punctuate(None, transcript, alignment)
                     punctuated_text = ensure_sentence_final_punctuation(normalize_indic_verbatim(punctuated_text))
 
-                    res.sentences = split_sentences(punctuated_text, res.hi_words, res.duration)
+                    res.sentences = one_sentence(punctuated_text, res.hi_words, res.duration)
                     atomic_write_json(json_out, res)
 
                 if idx % 50 == 0 or idx == len(phase2_queue):
@@ -660,16 +619,15 @@ def run(
 
             if existing_result is not None and not overwrite:
                 needs_punct = any(not s.hi_text.strip().endswith(SENTENCE_FINAL_PUNCT) for s in existing_result.sentences)
-                resplit = not needs_punct and resplit_if_needed(existing_result)
                 needs_t2t = bool(t2t_name) and (needs_punct or needs_translation(existing_result))
 
-                if not needs_punct and not needs_t2t and not resplit:
+                if not needs_punct and not needs_t2t:
                     skipped_count += 1
                     if idx == 1 or idx % 500 == 0 or idx == total_clips:
                         log.info("[%d/%d] Skipping %s (output exists and up-to-date)", idx, total_clips, clip.name)
                     continue
 
-                updated = resplit
+                updated = False
 
                 if needs_punct:
                     log.info("[%d/%d] Adding Cadence punctuation to existing %s", idx, total_clips, clip.name)
@@ -687,7 +645,7 @@ def run(
                         punctuated_text = punct_model.punctuate(None, transcript, alignment)
                         punctuated_text = ensure_sentence_final_punctuation(normalize_indic_verbatim(punctuated_text))
 
-                        existing_result.sentences = split_sentences(
+                        existing_result.sentences = one_sentence(
                             punctuated_text, existing_result.hi_words, existing_result.duration,
                         )
                         updated = True
@@ -726,7 +684,7 @@ def run(
             hi_words = clamp_words(
                 [WordOut(w=w.word, start=w.start, end=w.end) for w in alignment.words], duration,
             )
-            sentences = split_sentences(final_hi_text, hi_words, duration)
+            sentences = one_sentence(final_hi_text, hi_words, duration)
             trans_method: str | None = None
 
             if t2t_name is not None:

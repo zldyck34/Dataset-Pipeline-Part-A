@@ -6,7 +6,7 @@ High-throughput, industrial-scale speech-to-text, forced alignment, neural punct
 ## Development Environment
 - Runtime: Python 3.12 managed via `uv`
 - Working Directory: `C:\Users\naman\.gemini\antigravity\scratch\Bill-Cipher`
-- Test Execution: `uv run python -m pytest` (All 81 tests must pass 100% green)
+- Test Execution: `uv run python -m pytest` (All 78 tests must pass 100% green)
 
 ## Hardware & Scaling Constraints
 - Primary Target: NVIDIA GeForce RTX 5060 Laptop (8GB VRAM) & Cloud GPUs (T4 16GB, L4 24GB).
@@ -26,7 +26,7 @@ High-throughput, industrial-scale speech-to-text, forced alignment, neural punct
 ## Output JSON Schema Standard
 Every audio clip produces `outputs/<stem>.json` with the following strict structure:
 - Root fields: `audio`, `duration`, `sentences`, `hi_words`, `translation_method`.
-- `sentences[].hi_text` holds the punctuated verbatim Hindi; one entry per sentence, timed from its own words. There is no `hi_punctuated` field.
+- `sentences[].hi_text` holds the punctuated verbatim Hindi; one entry per clip, spanning its first to last word. There is no `hi_punctuated` field.
 - Atomic writes: Temporary files with PID and nanosecond timestamps with exponential backoff retries for Windows file-lock safety.
 
 ## Common CLI Commands
