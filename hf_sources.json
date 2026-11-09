@@ -2,7 +2,7 @@
   {
     "name": "vcs2st",
     "repo_id": "namang34/hindi-voice-cloning-s2st",
-    "audio_prefix": "audio/",
+    "audio_prefix": "audio/synthetic",
     "synthetic": true,
     "revision": null,
     "corpus_map": {

@@ -77,7 +77,7 @@ def fetch_source(src: dict, out_dir: Path, limit: int | None) -> list[dict]:
 
     def local_name(rel: str) -> str:
         p = Path(rel)
-        base = rel[len(prefix):] if flat else p.name
+        base = rel[len(prefix):].lstrip("/\\") if flat else p.name
         return f"{name}_{Path(base).with_suffix('').as_posix().replace('/', '__')}{p.suffix.lower()}"
 
     todo = [rel for rel in files if not (out_dir / local_name(rel)).exists()]
