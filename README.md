@@ -2,7 +2,7 @@
 
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Tests Passing](https://img.shields.io/badge/tests-78%20passed-brightgreen.svg)]()
+[![Tests Passing](https://img.shields.io/badge/tests-76%20passed-brightgreen.svg)]()
 [![Sarvam Part A Compliant](https://img.shields.io/badge/Sarvam%20Part%20A-100%25%20Verified-success.svg)]()
 
 Production-grade Hindi audio data engine for the **Sarvam AI Inter-IIT Problem Statement (Real-time Hindi → English Speech-to-Speech Translation, Part A)**.
@@ -195,33 +195,15 @@ RESULT: PASS - 100% COMPLIANT WITH ALL PART A & SECTION 5.2 RULES!
 
 ---
 
-## 7. Interactive Audio Studio & Karaoke Player
+## 7. Test Suite
 
-Launch the zero-dependency interactive web player to inspect transcripts, karaoke word synchronization, and translation candidates:
-
-```bash
-# Start background server
-uv run python scripts/serve_studio.py
-```
-Then open `player.html` or browse to `http://127.0.0.1:8765/player.html`.
-
-Features:
-- **Real-Time Karaoke Highlighting:** Sub-10ms synchronized word-level highlighting on audio playback.
-- **Section 5.2 Provenance Bar:** Inspect Record ID, Speaker ID, Source Corpus, Source File, and Time Slices.
-- **Translation Candidate Switcher:** View primary monotonic translation along with ranked alternative translations (`en_alt`), ranked by lowest average lag, then normalised tau.
-- **Interactive Word Seek:** Click any word in the alignment chip list to instantly jump audio playback to that exact phoneme.
-
----
-
-## 8. Test Suite
-
-Run the comprehensive 78-test verification harness:
+Run the comprehensive 76-test verification harness:
 
 ```bash
 uv run python -m pytest
 ```
 
-All 78 tests pass cleanly covering schema validation, silence gating, anti-phase cancellation, RMS chunking, CTC trellis monotonicity, neural punctuation, and staged VRAM lifecycle.
+All 76 tests pass cleanly covering schema validation, silence gating, anti-phase cancellation, RMS chunking, CTC trellis monotonicity, neural punctuation, and staged VRAM lifecycle.
 
 ---
 

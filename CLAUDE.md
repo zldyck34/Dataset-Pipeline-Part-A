@@ -6,7 +6,7 @@ High-throughput, industrial-scale speech-to-text, forced alignment, neural punct
 ## Development Environment
 - Runtime: Python 3.12 managed via `uv`
 - Working Directory: `C:\Users\naman\.gemini\antigravity\scratch\Bill-Cipher`
-- Test Execution: `uv run python -m pytest` (All 78 tests must pass 100% green)
+- Test Execution: `uv run python -m pytest` (All 76 tests must pass 100% green)
 
 ## Hardware & Scaling Constraints
 - Primary Target: NVIDIA GeForce RTX 5060 Laptop (8GB VRAM) & Cloud GPUs (T4 16GB, L4 24GB).
@@ -35,4 +35,3 @@ Every audio clip produces `outputs/<stem>.json` with the following strict struct
 - Fetch audio from HF (sources in `hf_sources.json`): `uv run python scripts/fetch_hf_audio.py [--limit N]`
 - Export + upload dataset (manifest, audio, metrics) to the private HF repo: `uv run python -m scripts.push_to_hf`
 - Run Unit Tests: `uv run python -m pytest`
-- Launch Interactive Studio Server: `uv run python scripts/serve_studio.py`

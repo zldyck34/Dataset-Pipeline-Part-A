@@ -47,6 +47,11 @@ def package_submission(iit_code: str, password: str | None = None, output_zip: P
 
     # 3. Check hf_link.txt
     hf_link_file = root_dir / "dataset" / "hf_link.txt"
+    hf_revision_file = root_dir / "dataset" / "hf_revision.txt"
+    if not hf_link_file.exists() and hf_revision_file.exists():
+        # Written by scripts/push_to_hf.py after the upload: URL, then commit hash.
+        url, rev = (hf_revision_file.read_text(encoding="utf-8").split() + ["", ""])[:2]
+        hf_link_file.write_text(f"URL: {url}\nRevision: {rev}\n", encoding="utf-8")
     if not hf_link_file.exists():
         print(f"[WARNING] hf_link.txt not found at {hf_link_file}.", file=sys.stderr)
         print("          Creating a template at dataset/hf_link.txt. Please update with your HF repo URL and commit hash.", file=sys.stderr)
@@ -80,20 +85,16 @@ def package_submission(iit_code: str, password: str | None = None, output_zip: P
         shutil.copyfile(manifest_file, stg_dataset / "manifest.jsonl")
         shutil.copyfile(hf_link_file, stg_dataset / "hf_link.txt")
 
-        # Copy codebase into code/ (excluding large artifacts, virtualenvs, local secrets, and audio caches)
-        ignore_patterns = shutil.ignore_patterns(
-            ".git", ".venv", "__pycache__", ".pytest_cache", ".ruff_cache",
-            "models", "outputs", "dataset", "test_audio", "*.tmp*", "*.log",
-            "*.zip", "*.tar", ".claude", ".env", ".env.*", "!.env.example",
-        )
-        for item in root_dir.iterdir():
-            if item.name in (".git", ".venv", ".pytest_cache", ".ruff_cache", "outputs", "dataset", "models", "report", "data", "rebuilt_outputs", "test_audio", "test_output", ".env", ".env.local") or item.suffix in (".zip", ".tar", ".gz", ".log"):
-                continue
-            dst = stg_code / item.name
-            if item.is_dir():
-                shutil.copytree(item, dst, ignore=ignore_patterns, dirs_exist_ok=True)
-            elif item.is_file():
-                shutil.copyfile(item, dst)
+        # Copy the COMMITTED code only (git archive of HEAD): local extras such as
+        # the Studio player, launchers, data and secrets can never slip in.
+        import io
+        import subprocess
+        import tarfile
+        tar_bytes = subprocess.run(
+            ["git", "archive", "--format=tar", "HEAD"], cwd=root_dir, check=True, capture_output=True,
+        ).stdout
+        with tarfile.open(fileobj=io.BytesIO(tar_bytes)) as tf:
+            tf.extractall(stg_code, filter="data")
 
         # Build zip file
         if output_zip_path.exists():
