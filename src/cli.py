@@ -82,7 +82,8 @@ def main() -> None:
 
     t2t_name = None
     t2t_params = {}
-    if args.with_t2t or t2t_cfg.get("enabled", False) or "name" in t2t_cfg:
+    # Translation runs only when asked for: --with-t2t, or t2t.enabled: true in config.
+    if args.with_t2t or t2t_cfg.get("enabled", False):
         t2t_name = t2t_cfg.get("name", "indictrans_llm")
         t2t_params = t2t_cfg.get("params", {})
 
