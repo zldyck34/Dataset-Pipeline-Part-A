@@ -35,7 +35,57 @@
 Public interface is unchanged: `load(device)` and `align(path, Transcript)`.
 Output schema is unchanged.
 
-## 2.5 h shuffled real-audio benchmark
+### Additional defects fixed in the critical pass
+
+* `align_emission` used `emission.shape[1]` for duration, which is the vocab
+  size for a `(T, C)` emission. It now uses the frame axis.
+* `cache_dir` was accepted but ignored; both model and processor now use it.
+* An invalid `refinement` failed only at inference; it is validated in `__init__`.
+* Blank calibration hard-coded a 320-sample stride and a short candidate list.
+  It now uses proportional frame boundaries and ranks the full vocabulary.
+* The pure-Viterbi fallback was nested Python loops over T×S; it is now
+  vectorised over states, with a guard against absurd DP allocations.
+* Long audio OOMs: the encoder now runs in 60 s chunks with 2 s context overlap,
+  stitched on the exact CTC frame grid; 75 s chunked vs full agrees within
+  ~0.12 s per word, and pathological >0.5 s internal silences are trimmed.
+* The VAD threshold is now a global noise floor plus a local −30 dB peak
+  threshold, so it follows a decaying final sound without chasing room noise.
+* Fallback interpolation could exceed the clip duration; it is now clamped.
+* Non-finite audio samples are sanitised before RMS analysis.
+* `tools/insert_silence.py` inserts pauses at the local RMS minimum/zero
+  crossing, fades the cut, never removes audio, skips fallback neighbours, and
+  remaps word times.
+
+## Current result: leak-free held-out test split
+
+Source: `namang34/sarvam-hi-en-s2st-splits`, `splits/test.jsonl` (group-disjoint
+from train/val), converted to the same manifest format. Deterministic 2.54 h
+subset: **510 clips, 9,140.5 s, all 12 corpora**, seed 20261130.
+
+| metric | original | current fixed | paired change (95 % CI) |
+|---|---:|---:|---:|
+| voiced-frame F1 | 0.776 | **0.936** | **+0.160** [+0.157, +0.164] |
+| voiced precision | 0.902 | **0.927** | — |
+| voiced recall | 0.707 | **0.956** | — |
+| speech missed before start | 34.1 ms | **3.7 ms** | **−30.4 ms** [−31.3, −29.4] |
+| speech missed after end | 43.8 ms | **8.7 ms** | **−35.0 ms** [−36.3, −33.8] |
+| silence inside word spans | 29.4 ms | **23.5 ms** | improved |
+
+The fixed aligner won **100 %** of 1,000 clip-level bootstrap draws on F1 and
+both speech-miss reductions. This split is unseen and speaker/group-disjoint,
+so it is a better generalisation check than the earlier random in-domain set.
+
+### Correction to the earlier synthetic-gold claim
+
+The earlier "end MAE 8.6 ms" was measured against the construction labels of
+the concatenated test clips. Those labels include trailing TTS padding, often
+30–40 dB below the word peak. The old VAD extended into that near-silence to
+match the label. The current VAD stops at the sound (−30 dB relative to the
+local peak), so its end MAE against the padded labels is ~26.5 ms while its
+held-out speech-miss is 8.7 ms. The label-based number was partly an artefact
+and is superseded by the audio-grounded, held-out result above.
+
+## 2.5 h shuffled real-audio benchmark (earlier in-domain run)
 
 * Source: `team2-2-59/sarvam-midterm-dataset` manifest.
 * 518 clips, 9,072.8 s (2.52 h), duration-proportional across all 12 corpora,
@@ -106,10 +156,12 @@ This set is synthetic, not human-annotated, so it is supporting evidence only.
 
 ## Tests
 
-`pytest -q tests` on the H100 host: **37 passed** in 11.7 s. This includes
-contract checks for all 7 controlled clips, leading/trailing silence, empty
-transcript, silent/very short audio, OOV fallback, and the gold-metric
-regression guard (start MAE <= 20 ms, end MAE <= 15 ms).
+`pytest -q tests` on the H100 host: **44 passed**. This includes contract checks
+for all 7 controlled clips, leading/trailing silence, empty transcript,
+silent/very short audio, OOV fallback, 2-D emission duration, long-audio chunk
+consistency, VAD safety, silence insertion, and the gold-metric regression
+guard (start MAE <= 20 ms, end MAE <= 35 ms; the looser end bound accounts for
+TTS padding in the construction labels).
 
 ## Limitations
 

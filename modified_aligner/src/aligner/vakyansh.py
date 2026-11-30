@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import math
 from pathlib import Path
 from typing import Any
 
@@ -33,12 +34,23 @@ class VakyanshAligner(AlignerModel):
         refinement: str = "acoustic",
         device: str = "cpu",
         cache_dir: str | None = None,
+        chunk_seconds: float = 60.0,
+        chunk_overlap: float = 2.0,
     ) -> None:
+        if refinement not in ("none", "separator", "acoustic"):
+            raise ValueError(f"unknown refinement {refinement!r}")
+        if chunk_seconds < 0:
+            raise ValueError("chunk_seconds must be >= 0")
+        if chunk_overlap < 0:
+            raise ValueError("chunk_overlap must be >= 0")
         self._model_id = model_id
         self._configured_blank = blank_id
         self._refinement = refinement
         self._device = device
         self._cache_dir = cache_dir
+        self._chunk_seconds = float(chunk_seconds)
+        self._chunk_overlap = float(chunk_overlap)
+        self._last_emission_info: dict[str, Any] = {"chunked": False}
         self._processor = None
         self._model = None
         self._blank: BlankCalibration | None = None
@@ -66,8 +78,12 @@ class VakyanshAligner(AlignerModel):
                 model_path = self._model_id
                 local_only = False
 
-        self._processor = Wav2Vec2Processor.from_pretrained(model_path, local_files_only=local_only)
-        self._model = Wav2Vec2ForCTC.from_pretrained(model_path, local_files_only=local_only).to(device)
+        self._processor = Wav2Vec2Processor.from_pretrained(
+            model_path, local_files_only=local_only, cache_dir=self._cache_dir
+        )
+        self._model = Wav2Vec2ForCTC.from_pretrained(
+            model_path, local_files_only=local_only, cache_dir=self._cache_dir
+        ).to(device)
         self._model.eval()
 
         self._set_frame_geometry(self._model.config)
@@ -89,12 +105,15 @@ class VakyanshAligner(AlignerModel):
         log.info("VakyanshAligner loaded: blank=%d margin=%.3f frame_seconds=%.4f",
                  self._blank.blank_id, self._blank.margin, self._frame_seconds)
 
-    def attach(self, model, processor, device: str | None = None) -> None:
+    def attach(self, model, processor, device: str | None = None,
+               model_id: str | None = None) -> None:
         """Attach already-loaded components (used by batched runners)."""
         self._model = model
         self._processor = processor
         if device is not None:
             self._device = device
+        if model_id is not None:
+            self._model_id = model_id
         self._set_frame_geometry(self._model.config)
         tok = self._processor.tokenizer
         sep = getattr(tok, "word_delimiter_token", None) or "|"
@@ -139,7 +158,16 @@ class VakyanshAligner(AlignerModel):
         except AudioLoadError as exc:
             return Alignment(start=0.0, end=0.0, words=[], status="failed",
                              reason=f"audio_load_error:{exc}", diagnostics={"error": str(exc)})
-        emission = self._get_emission(audio)
+        try:
+            emission = self._get_emission(audio)
+        except Exception as exc:
+            if str(self._device).startswith("cuda") and torch.cuda.is_available():
+                torch.cuda.empty_cache()
+            reason = f"emission_error:{type(exc).__name__}:{exc}"
+            log.warning("emission failed for %s: %s", wav_path, reason)
+            return Alignment(start=0.0, end=0.0, words=[], status="failed",
+                             reason=reason, diagnostics={"error": str(exc),
+                                                        "chunked": bool(self._last_emission_info.get("chunked"))})
         return self.align_emission(emission, transcript, audio=audio,
                                   audio_duration=audio.shape[0] / _ALIGNER_SR)
 
@@ -150,7 +178,15 @@ class VakyanshAligner(AlignerModel):
         if audio_duration is None and audio is not None:
             audio_duration = (audio.numel() if torch.is_tensor(audio) else len(audio)) / _ALIGNER_SR
         if audio_duration is None:
-            audio_duration = emission.shape[1] * (self._frame_seconds or (320 / _ALIGNER_SR))
+            # (1, T, C) -> T, (T, C) -> T. The old code used shape[1], which is
+            # the vocabulary size for a 2-D emission.
+            if emission.dim() == 3:
+                n_frames = int(emission.shape[1])
+            elif emission.dim() == 2:
+                n_frames = int(emission.shape[0])
+            else:
+                n_frames = 0
+            audio_duration = n_frames * (self._frame_seconds or (320 / _ALIGNER_SR))
 
         tokenizer = self._processor.tokenizer
         unk_id = tokenizer.unk_token_id
@@ -170,6 +206,7 @@ class VakyanshAligner(AlignerModel):
             "aligned_word_count": 0,
             "status": "pending",
         }
+        self._last_diagnostics.update(self._last_emission_info)
 
         if not words_text:
             self._last_diagnostics["status"] = "failed"
@@ -230,8 +267,9 @@ class VakyanshAligner(AlignerModel):
         # Forced alignment.
         em = emission[0] if emission.dim() == 3 else emission
         try:
-            aligned_ids, frame_scores, spans = ctc_forced_align(
+            aligned_ids, frame_scores, spans, ctc_backend = ctc_forced_align(
                 em, target_ids, blank=self._blank.blank_id, device=self._device,
+                return_backend=True,
             )
         except Exception as exc:
             log.warning("forced alignment failed: %s", exc)
@@ -328,8 +366,11 @@ class VakyanshAligner(AlignerModel):
             "min_token_score": min_token_score,
             "reason": reason,
             "failed_words": fallback_words,
+            "ctc_backend": ctc_backend,
             "vad_start_applied": vad_stats.get("vad_start_applied", 0),
             "vad_end_applied": vad_stats.get("vad_end_applied", 0),
+            "vad_start_valley": vad_stats.get("vad_start_valley", 0),
+            "vad_end_valley": vad_stats.get("vad_end_valley", 0),
         })
         self._last_diagnostics["diagnostics"] = {
             "token_count": len(target_ids),
@@ -358,17 +399,21 @@ class VakyanshAligner(AlignerModel):
     @staticmethod
     def _clamp_monotonic(words: list[WordSpan], audio_duration: float) -> None:
         """Final guard: no negative, zero or overlapping spans after rounding."""
+        dur = max(0.0, float(audio_duration))
         prev_end = 0.0
-        for i, w in enumerate(words):
-            w.start = max(0.0, min(float(w.start), audio_duration))
-            w.end = min(float(w.end), audio_duration)
-            if w.start < prev_end:
-                w.start = prev_end
-            if w.end <= w.start:
-                w.end = min(audio_duration, w.start + 0.001)
-            if w.end <= w.start:  # clip ends at duration
-                w.start = max(0.0, w.end - 0.001)
-            prev_end = w.end
+        for w in words:
+            s = round(max(0.0, min(float(w.start), dur)), 3)
+            e = round(min(float(w.end), dur), 3)
+            if s < prev_end:
+                s = prev_end
+            if e <= s:
+                e = round(min(dur, s + 0.001), 3)
+            if e <= s:  # clip ends at duration
+                s = round(max(0.0, dur - 0.001), 3)
+                e = dur
+            w.start = s
+            w.end = e
+            prev_end = e
 
     def _interpolate_fallbacks(self, normalized, words_by_index, audio_duration: float) -> None:
         """Fill unsupported-word slots with proportional, explicitly flagged spans.
@@ -377,6 +422,7 @@ class VakyanshAligner(AlignerModel):
         ``status="fallback"`` and the reason/characters in ``diagnostics``.
         """
         n = len(normalized)
+        dur = max(0.0, float(audio_duration))
         i = 0
         while i < n:
             if words_by_index[i] is not None:
@@ -385,16 +431,18 @@ class VakyanshAligner(AlignerModel):
             j = i
             while j < n and words_by_index[j] is None:
                 j += 1
-            left = words_by_index[i - 1].end if i > 0 else 0.0
-            right = words_by_index[j].start if j < n else float(audio_duration)
+            left = min(max(words_by_index[i - 1].end if i > 0 else 0.0, 0.0), dur)
+            right = min(max(words_by_index[j].start if j < n else dur, left), dur)
             count = j - i
             min_step = 0.002
             if right <= left:
-                right = min(float(audio_duration), left + count * min_step)
+                # No acoustic room: keep a tiny ordered slot rather than
+                # producing zero/negative durations.
+                left = min(left, max(0.0, dur - count * min_step))
+                right = min(dur, left + count * min_step)
             span = max(0.0, right - left)
             if span < count * min_step:
-                span = min(float(audio_duration) - left, count * min_step)
-                span = max(span, count * 0.0005)
+                span = max(span, min(dur - left, count * 0.0005))
                 weights = [1.0] * count
             else:
                 weights = [max(1, len(normalized[k].original_text)) for k in range(i, j)]
@@ -402,11 +450,13 @@ class VakyanshAligner(AlignerModel):
             t = left
             for pos, k in enumerate(range(i, j)):
                 d = span * weights[pos] / wsum
-                s = t
-                e = right if pos == count - 1 else t + d
+                s = min(max(t, 0.0), dur)
+                e = right if pos == count - 1 else min(t + d, dur)
                 if e <= s:
-                    e = s + 0.0005
-                e = min(e, max(float(audio_duration), s + 0.0005))
+                    e = min(dur, s + 0.0005)
+                if e <= s:
+                    s = max(0.0, dur - 0.0005)
+                    e = dur
                 wn = normalized[k]
                 words_by_index[k] = WordSpan(
                     word=wn.original_text, start=round(s, 3), end=round(e, 3),
@@ -419,12 +469,69 @@ class VakyanshAligner(AlignerModel):
 
     def _get_emission(self, audio: torch.Tensor) -> torch.Tensor:
         assert self._processor is not None and self._model is not None
+        duration = audio.numel() / float(_ALIGNER_SR)
+        stride = max(1, int(round((self._frame_seconds or 0.02) * _ALIGNER_SR)))
+        core = int(round(self._chunk_seconds * _ALIGNER_SR / stride)) * stride
+        overlap = int(round(self._chunk_overlap * _ALIGNER_SR / stride)) * stride
+        if self._chunk_seconds > 0 and core > 0 and duration > (core + overlap) / _ALIGNER_SR:
+            return self._get_emission_chunked(audio, core, overlap, stride)
+
+        self._last_emission_info = {"chunked": False, "n_chunks": 1}
         inputs = self._processor(audio.numpy() if torch.is_tensor(audio) else audio,
                                  sampling_rate=_ALIGNER_SR, return_tensors="pt")
         input_values = inputs.input_values.to(self._device)
         with torch.inference_mode():
             logits = self._model(input_values).logits
         return torch.nn.functional.log_softmax(logits, dim=-1)
+
+    def _get_emission_chunked(self, audio: torch.Tensor, core: int,
+                              overlap: int, stride: int) -> torch.Tensor:
+        """Run the encoder in bounded chunks and stitch the core frames.
+
+        The encoder has no global recurrence, so a context window and discarding
+        the overlap frames gives the same frame grid as one full pass while
+        keeping peak memory bounded for long recordings.
+        """
+        total = int(audio.numel())
+        if overlap * 2 >= core:
+            overlap = max(stride, core // 4)
+        n_chunks = int(math.ceil(total / core))
+        pieces = []
+        for k in range(n_chunks):
+            core_start = k * core
+            core_end = min(total, (k + 1) * core)
+            if core_end <= core_start:
+                continue
+            in_start = max(0, core_start - overlap)
+            in_end = min(total, core_end + overlap)
+            if in_end <= in_start:
+                continue
+            seg = audio[in_start:in_end]
+            inputs = self._processor(seg.numpy(), sampling_rate=_ALIGNER_SR,
+                                     return_tensors="pt")
+            input_values = inputs.input_values.to(self._device)
+            with torch.inference_mode():
+                logits = self._model(input_values).logits
+            logp = torch.nn.functional.log_softmax(logits, dim=-1)
+            f_start = (core_start - in_start) // stride
+            if k < n_chunks - 1:
+                core_frames = core // stride
+            else:
+                core_frames = int(math.ceil((core_end - core_start) / stride))
+            f_end = min(f_start + core_frames, int(logp.shape[1]))
+            if f_end > f_start:
+                pieces.append(logp[:, f_start:f_end, :])
+        if not pieces:
+            raise RuntimeError("chunked emission produced no frames")
+        out = torch.cat(pieces, dim=1)
+        self._last_emission_info = {
+            "chunked": True,
+            "n_chunks": n_chunks,
+            "chunk_seconds": self._chunk_seconds,
+            "chunk_overlap_seconds": self._chunk_overlap,
+            "chunk_frames": int(out.shape[1]),
+        }
+        return out
 
     @property
     def last_diagnostics(self) -> dict[str, Any]:

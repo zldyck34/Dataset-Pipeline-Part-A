@@ -32,6 +32,9 @@ def load_audio(path: str | Path, sample_rate: int = 16_000) -> torch.Tensor:
     if data.size == 0:
         raise AudioLoadError(f"empty audio: {path}")
     mono = data.mean(axis=1).astype(np.float32)
+    # A corrupt/decoding-glitch file must not poison RMS percentiles later.
+    if not np.isfinite(mono).all():
+        mono = np.nan_to_num(mono, nan=0.0, posinf=0.0, neginf=0.0)
     tensor = torch.from_numpy(mono)
     if sr != sample_rate:
         tensor = torchaudio.functional.resample(tensor, sr, sample_rate)

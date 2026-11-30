@@ -1,13 +1,19 @@
-"""Checkpoint-aware CTC blank calibration."""
+"""Checkpoint-aware CTC blank calibration.
+
+The blank is chosen from the model's own posterior on silence frames, over the
+full vocabulary. No assumption about ``pad_token_id`` or a fixed candidate list
+is made, so this also works for other CTC checkpoints.
+"""
 
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
-from typing import Any
 
+import numpy as np
 import torch
-import torch.nn.functional as F
+
+from dataclasses import dataclass
+
 
 class BlankCalibrationError(RuntimeError):
     pass
@@ -28,22 +34,27 @@ VERIFIED_BLANKS: dict[str, int] = {
 }
 
 
-def _candidate_ids(tokenizer) -> list[int]:
-    out: list[int] = []
-    for attr in ("pad_token_id", "bos_token_id", "eos_token_id"):
-        v = getattr(tokenizer, attr, None)
-        if v is not None and v not in out:
-            out.append(int(v))
-    # Common explicit blanks.
-    for v in (0, 1):
-        if v not in out:
-            out.append(v)
-    return out
-
-
-def _silence_audio(seconds: float = 1.5, seed: int = 0) -> torch.Tensor:
+def _silence_audio(seconds: float = 1.5, seed: int = 0, sr: int = 16000) -> torch.Tensor:
     g = torch.Generator().manual_seed(seed)
-    return torch.randn(int(seconds * 16000), generator=g) * 1e-5
+    return torch.randn(int(seconds * sr), generator=g) * 1e-5
+
+
+def _frame_rms(wav: np.ndarray, n_frames: int) -> np.ndarray:
+    """Per-model-frame RMS, using proportional frame boundaries.
+
+    The old code hard-coded a 320-sample stride. That is wrong for any model
+    with a different convolution stack.
+    """
+    rms = np.zeros(n_frames, dtype=np.float64)
+    n = len(wav)
+    if n == 0 or n_frames == 0:
+        return rms
+    for t in range(n_frames):
+        s = int(round(t * n / n_frames))
+        e = int(round((t + 1) * n / n_frames))
+        if e > s:
+            rms[t] = float(np.sqrt(np.mean(wav[s:e] ** 2)))
+    return rms
 
 
 def calibrate_blank(
@@ -55,75 +66,55 @@ def calibrate_blank(
     min_margin: float = 0.5,
     audio: torch.Tensor | None = None,
 ) -> BlankCalibration:
-    """Calibrate the CTC blank for a model.
+    """Calibrate the CTC blank from silence-frame posteriors.
 
-    Uses low-energy (silence) frames. The configured/verified blank must win by
-    ``min_margin`` nats or a ``BlankCalibrationError`` is raised.
+    The global best class is the candidate. A configured/verified blank is
+    accepted only if it is the best class or within ``min_margin`` nats of it;
+    otherwise a ``BlankCalibrationError`` is raised rather than silently using
+    a wrong blank.
     """
-    tokenizer = processor.tokenizer
-    candidates = _candidate_ids(tokenizer)
-
     if model_id in VERIFIED_BLANKS and configured_blank is None:
         configured_blank = VERIFIED_BLANKS[model_id]
 
     if audio is None:
         audio = _silence_audio()
+    wav = audio.detach().cpu().numpy() if torch.is_tensor(audio) else np.asarray(audio)
+    wav = np.asarray(wav, dtype=np.float64)
+    if wav.size == 0:
+        raise BlankCalibrationError("cannot calibrate blank on empty audio")
 
-    inputs = processor(audio.numpy() if hasattr(audio, "numpy") else audio,
-                       sampling_rate=16000, return_tensors="pt")
+    inputs = processor(wav.astype(np.float32), sampling_rate=16000, return_tensors="pt")
     input_values = inputs.input_values.to(device)
     with torch.inference_mode():
         logits = model(input_values).logits
     log_probs = torch.log_softmax(logits, dim=-1)[0]  # (T, C)
 
-    # Silence mask: frames below 20th percentile energy, aligned to frames.
-    # Use all frames if the audio is synthetic silence.
-    frame_energy_ok = True
-    # Approximate frame energy by downsampling audio RMS to T frames.
-    import numpy as np
-    wav = audio.detach().cpu().numpy() if torch.is_tensor(audio) else np.asarray(audio)
-    T = log_probs.shape[0]
-    # Frame boundaries according to conv stride (320 samples @16k).
-    stride = 320
-    rms = np.zeros(T, dtype=np.float64)
-    for t in range(T):
-        s = t * stride
-        e = min(len(wav), s + stride)
-        if e > s:
-            rms[t] = float(np.sqrt(np.mean(wav[s:e] ** 2)))
-    threshold = float(np.percentile(rms, 20)) if T > 0 else 0.0
+    T, C = log_probs.shape
+    if T == 0 or C < 2:
+        raise BlankCalibrationError(f"degenerate emission for blank calibration: T={T}, C={C}")
+
+    rms = _frame_rms(wav, T)
+    threshold = float(np.percentile(rms, 20))
     mask = rms <= threshold
     if mask.sum() < max(1, T // 10):
         mask[:] = True
+    mask_t = torch.from_numpy(mask).to(log_probs.device)
 
-    scores: dict[int, float] = {}
-    for cid in candidates:
-        if cid >= log_probs.shape[1]:
-            continue
-        scores[cid] = float(log_probs[:, cid][torch.from_numpy(mask)].mean().item())
-
-    if not scores:
-        raise BlankCalibrationError("no valid blank candidates")
-
-    ranked = sorted(scores.items(), key=lambda kv: kv[1], reverse=True)
-    best_id, best_score = ranked[0]
-    second_score = ranked[1][1] if len(ranked) > 1 else -math.inf
-    margin = best_score - second_score
+    mean_lp = log_probs[mask_t].mean(dim=0)  # (C,)
+    ranked_vals, ranked_ids = torch.topk(mean_lp, k=min(C, 12))
+    top_scores = {int(i): float(v) for i, v in zip(ranked_ids.tolist(), ranked_vals.tolist())}
+    best_id = int(ranked_ids[0].item())
+    best_score = float(ranked_vals[0].item())
+    second_score = float(ranked_vals[1].item()) if C > 1 else -math.inf
 
     chosen = best_id
     if configured_blank is not None:
-        if configured_blank not in scores:
-            raise BlankCalibrationError(
-                f"configured blank {configured_blank} not in candidate scores {scores}"
-            )
-        cfg_score = scores[configured_blank]
-        # Accept configured if it is within a small tolerance of the best, or best.
+        if not (0 <= configured_blank < C):
+            raise BlankCalibrationError(f"configured blank {configured_blank} outside vocab {C}")
+        cfg_score = float(mean_lp[configured_blank].item())
+        top_scores[configured_blank] = cfg_score
         if configured_blank == best_id or (best_score - cfg_score) <= min_margin:
             chosen = configured_blank
-            margin = best_score - min(
-                (s for c, s in scores.items() if c != configured_blank),
-                default=best_score,
-            )
         else:
             raise BlankCalibrationError(
                 f"configured blank {configured_blank} (score {cfg_score:.3f}) loses to "
@@ -131,22 +122,24 @@ def calibrate_blank(
                 f"refusing to use a wrong blank"
             )
 
-    # Margin check on the actually chosen blank.
-    other_scores = [s for c, s in scores.items() if c != chosen]
-    if other_scores:
-        chosen_margin = scores[chosen] - max(other_scores)
+    if C > 1:
+        others = torch.cat([mean_lp[:chosen], mean_lp[chosen + 1:]])
+        chosen_margin = float(mean_lp[chosen].item() - others.max().item())
     else:
         chosen_margin = math.inf
-    if chosen_margin < min_margin and configured_blank is None:
+
+    if configured_blank is None and chosen_margin < min_margin:
         raise BlankCalibrationError(
-            f"ambiguous blank: chosen {chosen} margin {chosen_margin:.3f} < {min_margin}; "
-            f"scores={scores}"
+            f"ambiguous blank: chosen {chosen} margin {chosen_margin:.3f} < {min_margin}"
         )
 
     return BlankCalibration(
         blank_id=int(chosen),
-        scores=scores,
+        scores=top_scores,
         margin=float(chosen_margin),
-        method="silence_posterior",
-        notes=f"candidates={candidates}; mask_frames={int(mask.sum())}/{T}",
+        method="silence_posterior_full_vocab",
+        notes=(
+            f"best={best_id} best_score={best_score:.3f} second={second_score:.3f} "
+            f"mask_frames={int(mask.sum())}/{T}"
+        ),
     )

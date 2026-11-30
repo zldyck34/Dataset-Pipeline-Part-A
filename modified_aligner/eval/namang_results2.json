@@ -1,0 +1,301 @@
+{
+  "n_clips": 510,
+  "baseline": {
+    "label": "baseline",
+    "clips": 510,
+    "clips_failed": 0,
+    "clips_fallback": 0,
+    "failed_rate": 0.0,
+    "fallback_rate": 0.0,
+    "word_count_match_rate": 1.0,
+    "transcript_words": 22099,
+    "output_words": 22099,
+    "word_coverage": 1.0,
+    "words_evaluated": 22099,
+    "zero_duration_words": 0,
+    "out_of_range_words": 0,
+    "overlapping_pairs": 0,
+    "voiced_f1_mean": 0.7763937399577066,
+    "voiced_f1_median": 0.8125000000000001,
+    "voiced_f1_p10": 0.5833333333333334,
+    "voiced_precision_mean": 0.9017369818872871,
+    "voiced_recall_mean": 0.7066788437045449,
+    "speech_miss_ms_mean": 77.86279922168424,
+    "start_miss_ms_mean": 34.09837549210371,
+    "start_miss_ms_median": 30.0,
+    "end_miss_ms_mean": 43.76442372958052,
+    "end_miss_ms_median": 30.0,
+    "silence_leak_ms_mean": 29.38323001040771,
+    "silence_leak_ms_median": 0.0,
+    "start_transition_correct_pct": 71.28376849631205,
+    "end_transition_correct_pct": 75.0576949183221,
+    "start_db_mean": 7.751018418327972,
+    "end_db_mean": 7.540478872978133,
+    "d_start_ms_mean": 293.8485661046221,
+    "d_start_ms_median": 330.00000000000006,
+    "d_end_ms_mean": 300.79898195700594,
+    "d_end_ms_median": 330.00000000000006
+  },
+  "final": {
+    "label": "final",
+    "clips": 510,
+    "clips_failed": 0,
+    "clips_fallback": 0,
+    "failed_rate": 0.0,
+    "fallback_rate": 0.0,
+    "word_count_match_rate": 1.0,
+    "transcript_words": 22099,
+    "output_words": 22099,
+    "word_coverage": 1.0,
+    "words_evaluated": 22099,
+    "zero_duration_words": 0,
+    "out_of_range_words": 0,
+    "overlapping_pairs": 0,
+    "voiced_f1_mean": 0.9364516359739476,
+    "voiced_f1_median": 0.9642857142857143,
+    "voiced_f1_p10": 0.8433734939759037,
+    "voiced_precision_mean": 0.9265821300459967,
+    "voiced_recall_mean": 0.9560662733791826,
+    "speech_miss_ms_mean": 12.438119371917281,
+    "start_miss_ms_mean": 3.7160052491062943,
+    "start_miss_ms_median": 0.0,
+    "end_miss_ms_mean": 8.722114122810988,
+    "end_miss_ms_median": 10.0,
+    "silence_leak_ms_mean": 23.528213946332414,
+    "silence_leak_ms_median": 0.0,
+    "start_transition_correct_pct": 55.20611792388796,
+    "end_transition_correct_pct": 81.2389700891443,
+    "start_db_mean": 8.147138551741369,
+    "end_db_mean": 11.623437956484281,
+    "d_start_ms_mean": 277.1368945224083,
+    "d_start_ms_median": 293.00000000000017,
+    "d_end_ms_mean": 276.127931190584,
+    "d_end_ms_median": 288.0000000000002
+  },
+  "paired": {
+    "voiced_f1": {
+      "mean": 0.16016467927920428,
+      "ci95": [
+        0.15669438678944653,
+        0.16361231105060714
+      ],
+      "n_clips": 510,
+      "p_final_better": 1.0
+    },
+    "start_boundary_distance_reduction_ms": {
+      "mean": 16.526090739643838,
+      "ci95": [
+        15.670236444785475,
+        17.394943401834702
+      ],
+      "n_clips": 510,
+      "p_final_better": 1.0
+    },
+    "end_boundary_distance_reduction_ms": {
+      "mean": 24.031033767869186,
+      "ci95": [
+        23.037609790307183,
+        25.13440957145529
+      ],
+      "n_clips": 510,
+      "p_final_better": 1.0
+    },
+    "start_transition_correct_delta": {
+      "mean": -0.1605755410208775,
+      "ci95": [
+        -0.17155738548754493,
+        -0.14888204595265678
+      ],
+      "n_clips": 510,
+      "p_final_better": 0.0
+    },
+    "end_transition_correct_delta": {
+      "mean": 0.06173256692858526,
+      "ci95": [
+        0.05300933609955114,
+        0.07122133571988434
+      ],
+      "n_clips": 510,
+      "p_final_better": 1.0
+    },
+    "start_speech_miss_reduction_ms": {
+      "mean": 30.372373054788966,
+      "ci95": [
+        29.40640865666416,
+        31.29287196510129
+      ],
+      "n_clips": 510,
+      "p_final_better": 1.0
+    },
+    "end_speech_miss_reduction_ms": {
+      "mean": 35.04724162912915,
+      "ci95": [
+        33.791282057038565,
+        36.300543847300645
+      ],
+      "n_clips": 510,
+      "p_final_better": 1.0
+    }
+  },
+  "by_corpus": {
+    "fallback:curated-rules": {
+      "clips": 28,
+      "baseline_f1": 0.7877645221719349,
+      "final_f1": 0.940440342283066,
+      "baseline_fallback": 0.0,
+      "final_fallback": 0.0
+    },
+    "fleurs_hindi": {
+      "clips": 13,
+      "baseline_f1": 0.7693723104648634,
+      "final_f1": 0.9349256203864078,
+      "baseline_fallback": 0.0,
+      "final_fallback": 0.0
+    },
+    "friend:youtube-transcripts": {
+      "clips": 34,
+      "baseline_f1": 0.7659928188972915,
+      "final_f1": 0.9351730850932706,
+      "baseline_fallback": 0.0,
+      "final_fallback": 0.0
+    },
+    "indicvoices_hindi": {
+      "clips": 33,
+      "baseline_f1": 0.7347279059115794,
+      "final_f1": 0.9232515383924893,
+      "baseline_fallback": 0.0,
+      "final_fallback": 0.0
+    },
+    "indicvoices_r_hindi": {
+      "clips": 120,
+      "baseline_f1": 0.7453327181228554,
+      "final_f1": 0.931526087895452,
+      "baseline_fallback": 0.0,
+      "final_fallback": 0.0
+    },
+    "kathbath_hindi": {
+      "clips": 4,
+      "baseline_f1": 0.740719014893572,
+      "final_f1": 0.9287321330360678,
+      "baseline_fallback": 0.0,
+      "final_fallback": 0.0
+    },
+    "lahaja_hindi": {
+      "clips": 5,
+      "baseline_f1": 0.6112379958680358,
+      "final_f1": 0.7628032055036745,
+      "baseline_fallback": 0.0,
+      "final_fallback": 0.0
+    },
+    "llm-written": {
+      "clips": 86,
+      "baseline_f1": 0.7810751061844512,
+      "final_f1": 0.9501576151181397,
+      "baseline_fallback": 0.0,
+      "final_fallback": 0.0
+    },
+    "manual_volunteer_collection_v1": {
+      "clips": 10,
+      "baseline_f1": 0.7851278627357446,
+      "final_f1": 0.9249788522308899,
+      "baseline_fallback": 0.0,
+      "final_fallback": 0.0
+    },
+    "mucs_hinglish": {
+      "clips": 87,
+      "baseline_f1": 0.8007885850207405,
+      "final_f1": 0.9391029062613268,
+      "baseline_fallback": 0.0,
+      "final_fallback": 0.0
+    },
+    "rasa_hindi": {
+      "clips": 58,
+      "baseline_f1": 0.8317991409069723,
+      "final_f1": 0.9487698933723673,
+      "baseline_fallback": 0.0,
+      "final_fallback": 0.0
+    },
+    "shrutilipi_hindi": {
+      "clips": 32,
+      "baseline_f1": 0.8057892987954723,
+      "final_f1": 0.9145508293823988,
+      "baseline_fallback": 0.0,
+      "final_fallback": 0.0
+    }
+  },
+  "subset_baseline_no_fallback": {
+    "clips": 510,
+    "baseline": {
+      "label": "baseline",
+      "clips": 510,
+      "clips_failed": 0,
+      "clips_fallback": 0,
+      "failed_rate": 0.0,
+      "fallback_rate": 0.0,
+      "word_count_match_rate": 1.0,
+      "transcript_words": 22099,
+      "output_words": 22099,
+      "word_coverage": 1.0,
+      "words_evaluated": 22099,
+      "zero_duration_words": 0,
+      "out_of_range_words": 0,
+      "overlapping_pairs": 0,
+      "voiced_f1_mean": 0.7763937399577066,
+      "voiced_f1_median": 0.8125000000000001,
+      "voiced_f1_p10": 0.5833333333333334,
+      "voiced_precision_mean": 0.9017369818872871,
+      "voiced_recall_mean": 0.7066788437045449,
+      "speech_miss_ms_mean": 77.86279922168424,
+      "start_miss_ms_mean": 34.09837549210371,
+      "start_miss_ms_median": 30.0,
+      "end_miss_ms_mean": 43.76442372958052,
+      "end_miss_ms_median": 30.0,
+      "silence_leak_ms_mean": 29.38323001040771,
+      "silence_leak_ms_median": 0.0,
+      "start_transition_correct_pct": 71.28376849631205,
+      "end_transition_correct_pct": 75.0576949183221,
+      "start_db_mean": 7.751018418327972,
+      "end_db_mean": 7.540478872978133,
+      "d_start_ms_mean": 293.8485661046221,
+      "d_start_ms_median": 330.00000000000006,
+      "d_end_ms_mean": 300.79898195700594,
+      "d_end_ms_median": 330.00000000000006
+    },
+    "final": {
+      "label": "final",
+      "clips": 510,
+      "clips_failed": 0,
+      "clips_fallback": 0,
+      "failed_rate": 0.0,
+      "fallback_rate": 0.0,
+      "word_count_match_rate": 1.0,
+      "transcript_words": 22099,
+      "output_words": 22099,
+      "word_coverage": 1.0,
+      "words_evaluated": 22099,
+      "zero_duration_words": 0,
+      "out_of_range_words": 0,
+      "overlapping_pairs": 0,
+      "voiced_f1_mean": 0.9364516359739476,
+      "voiced_f1_median": 0.9642857142857143,
+      "voiced_f1_p10": 0.8433734939759037,
+      "voiced_precision_mean": 0.9265821300459967,
+      "voiced_recall_mean": 0.9560662733791826,
+      "speech_miss_ms_mean": 12.438119371917281,
+      "start_miss_ms_mean": 3.7160052491062943,
+      "start_miss_ms_median": 0.0,
+      "end_miss_ms_mean": 8.722114122810988,
+      "end_miss_ms_median": 10.0,
+      "silence_leak_ms_mean": 23.528213946332414,
+      "silence_leak_ms_median": 0.0,
+      "start_transition_correct_pct": 55.20611792388796,
+      "end_transition_correct_pct": 81.2389700891443,
+      "start_db_mean": 8.147138551741369,
+      "end_db_mean": 11.623437956484281,
+      "d_start_ms_mean": 277.1368945224083,
+      "d_start_ms_median": 293.00000000000017,
+      "d_end_ms_mean": 276.127931190584,
+      "d_end_ms_median": 288.0000000000002
+    }
+  }
+}

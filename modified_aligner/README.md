@@ -1,11 +1,5 @@
 # Fixed Hindi aligner — usage and reproduction
 
-This folder is a standalone copy of the corrected Vakyansh Hindi aligner
-(VAD onset/offset refinement, token-index word mapping, per-word OOV fallback).
-The organisation's original aligner is still available in the repository root.
-
-
-
 ## Files
 
 ```
@@ -40,6 +34,24 @@ print(res.status, res.diagnostics["vad_start_applied"],
 `refinement` choices: `none`, `separator` (legacy CTC-only), `acoustic`
 (default). The public methods and the `Alignment` / `WordSpan` schema are
 unchanged.
+
+Long audio: the encoder runs in 60 s chunks with a 2 s context overlap and is
+stitched on the 20 ms CTC frame grid. Peak memory is bounded, so multi-minute
+files no longer OOM. Set `chunk_seconds=0` to force a single pass.
+
+## Add silence between words
+
+```bash
+python tools/insert_silence.py \
+    --audio clip.wav --text "नमस्ते मेरा नाम राहुल है" \
+    --mode fixed --pause 0.25 \
+    --out-audio clip_slow.wav --out-words clip_slow.json
+```
+
+`--mode min_gap --min-gap 0.40` only inserts enough to reach a target gap.
+The tool snaps to the local RMS minimum and a nearby zero crossing, applies a
+5 ms fade, never removes audio, skips OOV/fallback neighbours by default, and
+writes remapped word times.
 
 ## Reproduce the 2.5 h comparison
 
