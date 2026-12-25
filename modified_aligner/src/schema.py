@@ -62,5 +62,3 @@ class Alignment:
             if word.end > self.end + 1e-6 or word.start < self.start - 1e-6:
                 raise ValueError(f"word {word.word!r} outside alignment range")
             prev_end = max(prev_end, word.end)
-        if len(self.words) != len({w.index for w in self.words if w.index is not None} | set(range(len(self.words)))):
-            pass

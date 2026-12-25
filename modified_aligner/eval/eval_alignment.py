@@ -242,7 +242,7 @@ def evaluate_label_free(preds: dict[str, dict]) -> dict:
     for clip, pred in preds.items():
         words = pred.get("words") or []
         duration = pred.get("duration")
-        if fallback := _is_fallback(pred):
+        if _is_fallback(pred):
             fallback_clips += 1
         if str(pred.get("status", "")).lower() == "failed":
             failed_clips += 1

@@ -1,14 +1,12 @@
 import sys
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 import json
-import numpy as np
 
 
 def test_monotonic_and_range(aligner):
-    import json
     meta = json.load(open("tests/data/A_clean.json", encoding="utf-8"))
     words = meta["words"]
     from src.preprocessing import load_audio
@@ -29,7 +27,6 @@ def test_monotonic_and_range(aligner):
 
 
 def test_word_count_preserved(aligner):
-    import json
     meta = json.load(open("tests/data/A_clean.json", encoding="utf-8"))
     words = meta["words"]
     from src.preprocessing import load_audio
@@ -42,7 +39,6 @@ def test_word_count_preserved(aligner):
 
 
 def test_leading_trailing_silence(aligner):
-    import json
     meta = json.load(open("tests/data/A_2s_sil.json", encoding="utf-8"))
     words = meta["words"]
     from src.preprocessing import load_audio

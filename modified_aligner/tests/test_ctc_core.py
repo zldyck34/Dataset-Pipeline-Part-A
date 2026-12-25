@@ -1,6 +1,6 @@
 import sys
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 import torch
@@ -8,7 +8,7 @@ import numpy as np
 
 
 def test_viterbi_matches_torchaudio():
-    from src.aligner.ctc import _viterbi_path, ctc_forced_align
+    from src.aligner.ctc import _viterbi_path
     import torchaudio.functional as F
     torch.manual_seed(0)
     T, C = 40, 5
@@ -27,7 +27,6 @@ def test_viterbi_matches_torchaudio():
 
 
 def test_target_index_mapping():
-    from src.aligner.ctc import ctc_forced_align
     # synthetic: 3 words each 2 tokens separated by sep
     # just check slices logic via aligner build_target
     pass
@@ -35,10 +34,8 @@ def test_target_index_mapping():
 
 def test_empty_transcript_fails(aligner):
     from src.schema import Transcript
-    import tempfile, os
     # create a tiny wav
     import soundfile as sf
-    import numpy as np
     path = Path("tests/data/_empty.wav")
     sf.write(str(path), np.zeros(16000, dtype="float32"), 16000)
     try:
@@ -71,7 +68,6 @@ def test_no_uniform_fallback(aligner, monkeypatch):
     monkeypatch.setattr(ctc, "ctc_forced_align", boom)
     import src.aligner.vakyansh as v
     monkeypatch.setattr(v, "ctc_forced_align", boom, raising=False)
-    import soundfile as sf, numpy as np
     path = Path("tests/data/A_clean.wav")
     from src.preprocessing import load_audio
     from src.schema import Transcript

@@ -76,9 +76,7 @@ def push(repo: str, outputs: Path, dest: Path, with_audio: bool = True, with_met
         commit_message=f"Part A dataset: {len(ids)} records",
     )
     revision = commit.oid
-    (dest / "hf_revision.txt").write_text(f"https://huggingface.co/datasets/{repo}
-{revision}
-", encoding="utf-8")
+    (dest / "hf_revision.txt").write_text(f"https://huggingface.co/datasets/{repo}\n{revision}\n", encoding="utf-8")
     log.info("Uploaded to https://huggingface.co/datasets/%s (private) at revision %s", repo, revision)
     return revision
 

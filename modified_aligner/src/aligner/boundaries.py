@@ -304,17 +304,25 @@ def snap_end_to_speech(end: float, start: float, rms: np.ndarray,
     return cand if end - cand >= cfg.snap_min_silence else end
 
 
-# Backwards-compatible thin wrapper (single word, energy recomputed).
-def acoustic_end(char_end: float, upper: float, word_start: float, wav,
-                 max_ext: float = 0.40, max_initial_gap: float = 0.20,
-                 max_gap: float = 0.08, hop: float = 0.01,
-                 win: float = 0.025) -> float:
-    rms, h = energy_envelope(wav, hop=hop, win=win)
-    if rms.size == 0:
-        return min(char_end, upper)
-    cfg = VadConfig(end_max_ext=max_ext, end_max_initial_gap=max_initial_gap,
-                    end_max_gap=max_gap, hop=hop, win=win)
-    return vad_end(char_end, upper, word_start, rms, h, win, cfg)
+@dataclass
+class SpeechEnvelope:
+    """Loudness of the clip over time, used to find where speech really starts and stops."""
+
+    rms: np.ndarray
+    hop: float
+    win: float
+    noise_floor: float
+
+
+@dataclass
+class CtcTiming:
+    """Where the model placed a word, in seconds, and its neighbours' edges."""
+
+    start: float
+    end: float
+    separator_start: float | None
+    previous_end: float | None
+    next_start: float | None
 
 
 def build_words_from_spans(
@@ -338,161 +346,171 @@ def build_words_from_spans(
     ``time_offset`` corrects the receptive-field centre of the CTC frame grid
     and is applied to every mode.
     """
-    if diagnostics is None:
-        diagnostics = {}
-    if vad is None:
-        vad = DEFAULT_VAD
+    vad = vad or DEFAULT_VAD
     if stats is None:
         stats = {}
-    for k in ("vad_start_applied", "vad_end_applied", "vad_start_valley",
-              "vad_end_valley"):
-        stats.setdefault(k, 0)
+    for key in ("vad_start_applied", "vad_end_applied", "vad_start_valley", "vad_end_valley"):
+        stats.setdefault(key, 0)
 
-    n = len(spans)
-    dur = None
+    duration = None
     if wav is not None:
-        dur = (wav.numel() if torch.is_tensor(wav) else len(wav)) / float(SR)
-    rms = hop = win = None
-    noise_floor = 0.0
-    if refinement == "acoustic" and wav is not None:
-        rms, hop = energy_envelope(wav, hop=vad.hop, win=vad.win)
-        win = vad.win
-        if rms.size:
-            noise_floor = float(np.percentile(rms, 10))
+        duration = (wav.numel() if torch.is_tensor(wav) else len(wav)) / float(SR)
+    speech = _measure_speech(wav, vad) if refinement == "acoustic" and wav is not None else None
 
-    # Raw frame-derived boundaries, already offset into real time.
-    raw = []
-    sep_id = diagnostics.get("separator_id", None)
-    off = float(time_offset)
-    for i, (word, (s, e)) in enumerate(zip(words, slices)):
-        if e <= s or s >= len(spans) or e > len(spans):
-            raw.append({"bad": True, "word": word})
-            continue
-        char_start = spans[s].start * frame_seconds + off
-        char_end = spans[e - 1].end * frame_seconds + off
-        has_sep = (e < n) and (sep_id is not None) and (spans[e].token == sep_id)
-        sep_start = spans[e].start * frame_seconds + off if has_sep else None
-        next_char_start = (spans[slices[i + 1][0]].start * frame_seconds + off
-                           if i + 1 < len(words) else None)
-        prev_char_end = (spans[slices[i - 1][1] - 1].end * frame_seconds + off
-                         if i > 0 and slices[i - 1][1] > slices[i - 1][0] else None)
-        raw.append({
-            "bad": False, "word": word, "char_start": char_start,
-            "char_end": char_end, "has_sep": has_sep,
-            "sep_start": sep_start, "next_char_start": next_char_start,
-            "prev_char_end": prev_char_end,
-        })
+    separator_id = (diagnostics or {}).get("separator_id")
+    timings = _ctc_timings(spans, slices[:len(words)], frame_seconds, float(time_offset), separator_id)
 
     out: list[WordSpan] = []
-    meta: list[dict[str, Any]] = []
-    for i, item in enumerate(raw):
-        if item.get("bad"):
-            out.append(WordSpan(word=item["word"], start=0.0, end=0.0,
-                                status="failed", diagnostics={"reason": "bad_slice"}))
-            meta.append({})
+    for i, (word, timing) in enumerate(zip(words, timings)):
+        if timing is None:
+            out.append(WordSpan(word=word, start=0.0, end=0.0, status="failed",
+                                diagnostics={"reason": "bad_slice"}))
             continue
-        char_start = item["char_start"]
-        char_end = item["char_end"]
-        has_sep = item["has_sep"]
-        start = char_start
-        end = char_end
         info: dict[str, Any] = {}
-
-        if refinement == "none":
-            pass
-        elif refinement == "separator":
-            if has_sep:
-                end = max(item["sep_start"], char_end)
-        elif refinement == "acoustic":
-            # Default (measured-best) VAD uses the gap midpoints. The optional
-            # strict mode (require_valley=True) searches to the character edges
-            # and only accepts a confirmed quiet frame.
-            if item["prev_char_end"] is None:
-                lo = 0.0
-            elif vad.require_valley:
-                lo = item["prev_char_end"]
-            else:
-                lo = (item["prev_char_end"] + char_start) / 2.0
-            if item["next_char_start"] is None:
-                hi = dur
-            elif vad.require_valley:
-                hi = item["next_char_start"]
-            else:
-                hi = (char_end + item["next_char_start"]) / 2.0
-            if rms is not None and rms.size and dur is not None:
-                start = vad_start(char_start, lo, char_end, rms, hop, win, vad, info,
-                                  noise_floor)
-                snapped = snap_start_to_speech(start, char_end, rms, hop, win, vad,
-                                               noise_floor)
-                if snapped > start + 1e-9:
-                    info["start_snapped"] = True
-                    start = snapped
-                end = vad_end(char_end, hi, start, rms, hop, win, vad, info,
-                              noise_floor)
-                pulled = snap_end_to_speech(end, start, rms, hop, win, vad,
-                                            noise_floor)
-                if pulled < end - 1e-9:
-                    info["end_snapped"] = True
-                    end = pulled
-                ts, te = trim_to_largest_speech(start, end, rms, hop, win, vad,
-                                                noise_floor)
-                if (ts, te) != (start, end):
-                    info["trimmed_internal_silence"] = True
-                    start, end = ts, te
-                if info.get("start_extended"):
-                    stats["vad_start_applied"] += 1
-                if info.get("end_extended"):
-                    stats["vad_end_applied"] += 1
-                if info.get("start_valley"):
-                    stats["vad_start_valley"] += 1
-                if info.get("end_valley"):
-                    stats["vad_end_valley"] += 1
-        else:
-            raise ValueError(f"unknown refinement mode {refinement!r}")
-
-        if dur is not None:
-            start = min(max(start, 0.0), dur)
-            end = min(end, dur)
+        start, end = _refine(timing, refinement, speech, duration, vad, info, stats)
+        if duration is not None:
+            start = min(max(start, 0.0), duration)
+            end = min(end, duration)
         if end <= start:
-            end = min(start + frame_seconds, dur if dur is not None else start + frame_seconds)
-        score = None
-        try:
-            toks = spans[slices[i][0]:slices[i][1]]
-            score = float(sum(getattr(sp, "score", 0.0) for sp in toks) / max(1, len(toks)))
-        except Exception:
-            score = None
+            end = start + frame_seconds if duration is None else min(start + frame_seconds, duration)
         info.update({
-            "char_start": round(char_start, 4),
-            "char_end": round(char_end, 4),
-            "start_extended_ms": round((char_start - start) * 1000.0, 2),
-            "end_extended_ms": round((end - char_end) * 1000.0, 2),
+            "char_start": round(timing.start, 4),
+            "char_end": round(timing.end, 4),
+            "start_extended_ms": round((timing.start - start) * 1000.0, 2),
+            "end_extended_ms": round((end - timing.end) * 1000.0, 2),
         })
-        out.append(WordSpan(word=item["word"], start=round(start, 3), end=round(end, 3),
-                            score=score, index=i, status="ok", diagnostics=info))
-        meta.append({"char_start": char_start, "char_end": char_end,
-                     "next_char_start": item["next_char_start"]})
+        out.append(WordSpan(word=word, start=round(start, 3), end=round(end, 3),
+                            score=_mean_score(spans[slices[i][0]:slices[i][1]]),
+                            index=i, status="ok", diagnostics=info))
 
-    # If the next word was trimmed/snapped well to the right, the previous
-    # end was capped by the old (too early) next start. Re-extend it.
-    if refinement == "acoustic" and rms is not None and rms.size and dur is not None:
-        for i in range(len(out) - 1):
-            if not meta[i] or not meta[i + 1]:
-                continue
-            cs_next = meta[i + 1].get("char_start")
-            moved = out[i + 1].start - cs_next if cs_next is not None else 0.0
-            if moved > 0.05:
-                probe: dict[str, Any] = {}
-                new_end = vad_end(meta[i]["char_end"], out[i + 1].start, out[i].start,
-                                  rms, hop, win, vad, probe, noise_floor)
-                if new_end > out[i].end + 1e-9:
-                    out[i].end = round(min(new_end, out[i + 1].start), 3)
-                    out[i].diagnostics["end_refined_after_next_trim"] = True
-                    stats["vad_end_applied"] += 1
-
-    # Monotonic clamp: share any residual overlap at the midpoint.
-    for i in range(len(out) - 1):
-        if out[i].end > out[i + 1].start:
-            mid = round((out[i].end + out[i + 1].start) / 2.0, 3)
-            out[i].end = mid
-            out[i + 1].start = mid
+    if speech is not None:
+        _extend_ends_into_freed_gaps(out, timings, speech, vad, stats)
+    _split_overlaps(out)
     return out
+
+
+def _measure_speech(wav, vad: VadConfig) -> SpeechEnvelope | None:
+    """None if the clip is shorter than one analysis window."""
+    rms, hop = energy_envelope(wav, hop=vad.hop, win=vad.win)
+    if not rms.size:
+        return None
+    return SpeechEnvelope(rms, hop, vad.win, noise_floor=float(np.percentile(rms, 10)))
+
+
+def _ctc_timings(spans, slices, frame_seconds: float, offset: float, separator_id: int | None) -> list[CtcTiming | None]:
+    """Convert each word's token range to seconds. None marks a range that does not fit the spans."""
+    n = len(spans)
+
+    def seconds(frame: int) -> float:
+        return frame * frame_seconds + offset
+
+    timings: list[CtcTiming | None] = []
+    for i, (first, stop) in enumerate(slices):
+        if stop <= first or first >= n or stop > n:
+            timings.append(None)
+            continue
+        followed_by_separator = stop < n and separator_id is not None and spans[stop].token == separator_id
+        has_previous = i > 0 and slices[i - 1][1] > slices[i - 1][0]
+        timings.append(CtcTiming(
+            start=seconds(spans[first].start),
+            end=seconds(spans[stop - 1].end),
+            separator_start=seconds(spans[stop].start) if followed_by_separator else None,
+            previous_end=seconds(spans[slices[i - 1][1] - 1].end) if has_previous else None,
+            next_start=seconds(spans[slices[i + 1][0]].start) if i + 1 < len(slices) else None,
+        ))
+    return timings
+
+
+def _refine(timing: CtcTiming, refinement: str, speech: SpeechEnvelope | None, duration: float | None,
+            vad: VadConfig, info: dict[str, Any], stats: dict[str, Any]) -> tuple[float, float]:
+    if refinement == "none":
+        return timing.start, timing.end
+    if refinement == "separator":
+        if timing.separator_start is None:
+            return timing.start, timing.end
+        return timing.start, max(timing.separator_start, timing.end)
+    if refinement == "acoustic":
+        if speech is None:
+            return timing.start, timing.end
+        return _refine_with_audio(timing, speech, duration, vad, info, stats)
+    raise ValueError(f"unknown refinement mode {refinement!r}")
+
+
+def _refine_with_audio(timing: CtcTiming, speech: SpeechEnvelope, duration: float,
+                       vad: VadConfig, info: dict[str, Any], stats: dict[str, Any]) -> tuple[float, float]:
+    """Move a word's edges to where the sound starts and stops, without entering its neighbours."""
+    lowest, highest = _search_limits(timing, duration, vad)
+    envelope = (speech.rms, speech.hop, speech.win, vad)
+
+    start = vad_start(timing.start, lowest, timing.end, *envelope, info, speech.noise_floor)
+    snapped = snap_start_to_speech(start, timing.end, *envelope, speech.noise_floor)
+    if snapped > start + 1e-9:
+        info["start_snapped"] = True
+        start = snapped
+
+    end = vad_end(timing.end, highest, start, *envelope, info, speech.noise_floor)
+    pulled = snap_end_to_speech(end, start, *envelope, speech.noise_floor)
+    if pulled < end - 1e-9:
+        info["end_snapped"] = True
+        end = pulled
+
+    trimmed = trim_to_largest_speech(start, end, *envelope, speech.noise_floor)
+    if trimmed != (start, end):
+        info["trimmed_internal_silence"] = True
+        start, end = trimmed
+
+    for flag, counter in (("start_extended", "vad_start_applied"), ("end_extended", "vad_end_applied"),
+                          ("start_valley", "vad_start_valley"), ("end_valley", "vad_end_valley")):
+        if info.get(flag):
+            stats[counter] += 1
+    return start, end
+
+
+def _search_limits(timing: CtcTiming, duration: float, vad: VadConfig) -> tuple[float, float]:
+    """How far the edges may move.
+
+    The default (measured best) is the middle of the gap to each neighbour. The strict mode
+    (require_valley) may search up to the neighbour, because it only accepts a confirmed quiet frame.
+    """
+    lowest = 0.0
+    if timing.previous_end is not None:
+        lowest = timing.previous_end if vad.require_valley else (timing.previous_end + timing.start) / 2.0
+    highest = duration
+    if timing.next_start is not None:
+        highest = timing.next_start if vad.require_valley else (timing.end + timing.next_start) / 2.0
+    return lowest, highest
+
+
+def _mean_score(tokens) -> float | None:
+    try:
+        return float(sum(getattr(sp, "score", 0.0) for sp in tokens) / max(1, len(tokens)))
+    except Exception:
+        return None
+
+
+def _extend_ends_into_freed_gaps(words: list[WordSpan], timings: list[CtcTiming | None],
+                                 speech: SpeechEnvelope, vad: VadConfig, stats: dict[str, Any]) -> None:
+    """Re-check a word's end if the next word's start moved well to the right.
+
+    The end was limited by that start before it moved, so it may have been cut short.
+    """
+    for i in range(len(words) - 1):
+        if timings[i] is None or timings[i + 1] is None:
+            continue
+        if words[i + 1].start - timings[i + 1].start <= 0.05:
+            continue
+        end = vad_end(timings[i].end, words[i + 1].start, words[i].start,
+                      speech.rms, speech.hop, speech.win, vad, noise_floor=speech.noise_floor)
+        if end > words[i].end + 1e-9:
+            words[i].end = round(min(end, words[i + 1].start), 3)
+            words[i].diagnostics["end_refined_after_next_trim"] = True
+            stats["vad_end_applied"] += 1
+
+
+def _split_overlaps(words: list[WordSpan]) -> None:
+    """If two words still overlap, make them meet in the middle."""
+    for current, following in zip(words, words[1:]):
+        if current.end > following.start:
+            middle = round((current.end + following.start) / 2.0, 3)
+            current.end = middle
+            following.start = middle

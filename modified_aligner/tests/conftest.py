@@ -16,7 +16,6 @@ def pytest_configure(config):
 
 @pytest.fixture(scope="session")
 def model_dir():
-    import os
     env = os.environ.get("VAKYANSH_MODEL_DIR", "")
     if env:
         cand = Path(env)

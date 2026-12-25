@@ -5,6 +5,7 @@ import io
 import json
 import logging
 import random
+from collections.abc import Iterable
 from pathlib import Path
 
 import soundfile as sf
@@ -105,6 +106,24 @@ def slice_audio_bytes(
     return sliced, sr, round(start_sec, 2), round(end_sec, 2), round(clip_len, 2)
 
 
+def open_dataset(dataset_id: str, config: str | None, split: str, revision: str) -> tuple[Iterable[dict], str | None]:
+    """Stream a dataset in random order; also return the name of its audio column, if it has one."""
+    names = (dataset_id, config) if config else (dataset_id,)
+    ds = load_dataset(*names, split=split, streaming=True, revision=revision)
+
+    audio_column = None
+    for column, feature in ds.features.items():
+        if isinstance(feature, Audio):
+            ds = ds.cast_column(column, Audio(decode=False))
+            audio_column = column
+
+    try:
+        ds = ds.shuffle(seed=42, buffer_size=100)
+    except Exception as e:
+        log.warning("Buffer shuffle not supported for %s: %s", dataset_id, e)
+    return ds, audio_column
+
+
 def fetch_dataset_clips(
     target: dict,
     output_dir: Path,
@@ -124,73 +143,38 @@ def fetch_dataset_clips(
     # Pin the dataset commit so a rerun streams exactly the same rows.
     revision = target.get("revision") or HfApi().dataset_info(dataset_id).sha
     log.info("Pinned %s at revision %s", dataset_id, revision)
-    kwargs = {"split": split, "streaming": True, "revision": revision}
-    if config:
-        ds = load_dataset(dataset_id, config, **kwargs)
-    else:
-        ds = load_dataset(dataset_id, **kwargs)
+    ds, audio_column = open_dataset(dataset_id, config, split, revision)
 
-    audio_col_name = None
-    for col, feat in ds.features.items():
-        if isinstance(feat, Audio):
-            ds = ds.cast_column(col, Audio(decode=False))
-            audio_col_name = col
-
-    # Random shuffle buffer for randomized selection
-    try:
-        ds = ds.shuffle(seed=42, buffer_size=100)
-    except Exception as e:
-        log.warning("Buffer shuffle not supported for %s: %s", name, e)
-
-    results = []
+    results: list[dict] = []
     provenance: dict[str, dict] = {}
-    clip_num = 1
-    scanned = 0
-
-    for sample in iter(ds):
+    for scanned, sample in enumerate(ds, 1):
         if len(results) >= needed:
             break
 
-        scanned += 1
-        audio_obj = None
-        if audio_col_name and audio_col_name in sample:
-            audio_obj = sample[audio_col_name]
-        elif "audio" in sample:
-            audio_obj = sample["audio"]
-        elif "audio_filepath" in sample:
-            audio_obj = sample["audio_filepath"]
-
-        if not audio_obj:
+        audio_obj = next((sample[c] for c in (audio_column, "audio", "audio_filepath") if c in sample), None)
+        raw_bytes = audio_obj.get("bytes") if audio_obj else None
+        clip = slice_audio_bytes(raw_bytes, min_dur, max_dur) if raw_bytes else None
+        if clip is None:
             continue
 
-        raw_bytes = audio_obj.get("bytes")
-        if not raw_bytes:
-            continue
-
-        sliced_result = slice_audio_bytes(raw_bytes, min_dur, max_dur)
-        if sliced_result is None:
-            continue
-
-        data, sr, start_s, end_s, dur_s = sliced_result
+        data, sr, start_s, end_s, dur_s = clip
         row_id, speaker, ref_text = row_identity(sample, audio_obj)
         if row_id is None:
             # Without a row id, source.source_file would be empty, which fails the gate.
             log.warning("Skipping a %s row with no id or audio path", name)
             continue
-        dst_filename = f"{name}_{clip_num:03d}.wav"
-        dst_path = output_dir / dst_filename
 
-        sf.write(str(dst_path), data, sr)
-
+        stem = f"{name}_{len(results) + 1:03d}"
+        sf.write(str(output_dir / f"{stem}.wav"), data, sr)
         results.append({
-            "clip": dst_filename,
+            "clip": f"{stem}.wav",
             "dataset": name,
             "style": style,
             "duration": dur_s,
             "slice_start": start_s,
             "slice_end": end_s,
         })
-        provenance[Path(dst_filename).stem] = {
+        provenance[stem] = {
             "corpus": name,
             "source_file": f"hf://datasets/{dataset_id}@{revision}/{config or 'default'}/{split}/{row_id}",
             "start": start_s,
@@ -199,8 +183,7 @@ def fetch_dataset_clips(
             "speaker_id": f"{name}:{speaker}" if speaker else None,
             "reference_text": ref_text,
         }
-        log.info("[%d/%d] Saved %s (%.2fs, scanned %d)", len(results), needed, dst_filename, dur_s, scanned)
-        clip_num += 1
+        log.info("[%d/%d] Saved %s.wav (%.2fs, scanned %d)", len(results), needed, stem, dur_s, scanned)
 
     return results, provenance
 
