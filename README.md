@@ -124,8 +124,8 @@ We recommend using [uv](https://github.com/astral-sh/uv) for deterministic Pytho
 
 ```bash
 # Clone the repository
-git clone https://github.com/zldyck34/dataset-pipeline-part-a.git
-cd dataset-pipeline-part-a
+git clone https://github.com/zldyck34/Dataset-Pipeline-Part-A.git
+cd Dataset-Pipeline-Part-A
 
 # Install environment and dependencies
 uv sync
