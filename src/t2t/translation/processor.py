@@ -1,3 +1,5 @@
+# From IndicTransToolkit (https://github.com/VarunGumma/IndicTransToolkit), kept close to the original.
+# MIT License, Copyright (c) Varun Gumma. Full text: LICENSE-IndicTransToolkit in this folder.
 import re
 from tqdm import tqdm
 from queue import Queue

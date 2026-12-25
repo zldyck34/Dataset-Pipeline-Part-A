@@ -3,6 +3,8 @@ from __future__ import annotations
 import logging
 import os
 import re
+import sys
+import types
 from typing import Any
 
 import torch
@@ -18,6 +20,43 @@ TGT_LANG = "eng_Latn"
 # Sentences per generate() call when batching across clips. Checked identical to
 # one-clip-at-a-time output on the 100-clip set; peak VRAM stays well under 5.1 GB.
 DEFAULT_BATCH_SIZE = 16
+
+
+def _allow_loading_on_transformers_5() -> None:
+    """Supply two things IndicTrans2's own model code expects that transformers 5 no longer has."""
+    if "transformers.onnx" not in sys.modules:
+        onnx = types.ModuleType("transformers.onnx")
+        onnx.__path__ = []
+        onnx.OnnxConfig = object
+        onnx.OnnxSeq2SeqConfigWithPast = object
+        onnx.utils = types.ModuleType("transformers.onnx.utils")
+        onnx.utils.compute_effective_axis_dimension = lambda *a, **k: None
+        sys.modules["transformers.onnx"] = onnx
+        sys.modules["transformers.onnx.utils"] = onnx.utils
+
+    try:
+        from transformers.tokenization_utils_base import PreTrainedTokenizerBase
+
+        original_setattr = PreTrainedTokenizerBase.__setattr__
+
+        def safe_setattr(tokenizer: Any, key: str, value: Any) -> Any:
+            # IndicTrans2's tokenizer sets attributes before the base class has created this map
+            if not hasattr(tokenizer, "_special_tokens_map"):
+                object.__setattr__(tokenizer, "_special_tokens_map", {})
+            return original_setattr(tokenizer, key, value)
+
+        PreTrainedTokenizerBase.__setattr__ = safe_setattr
+    except Exception:
+        pass
+
+
+def _restore_position_embeddings(model: Any, dtype: torch.dtype, device: str) -> None:
+    """transformers 5 loads these computed (not saved) weights as zeros, so compute them again."""
+    for part in (model.model.encoder, model.model.decoder):
+        positions = getattr(part, "embed_positions", None)
+        if hasattr(positions, "make_weights"):
+            positions.make_weights(positions.weights.shape[0], positions.embedding_dim, positions.padding_idx)
+            positions.weights = positions.weights.to(dtype=dtype, device=device)
 
 
 def _enable_legacy_kv_cache(model: Any) -> None:
@@ -88,35 +127,7 @@ class IndicTranslator:
         if self._model is not None:
             return
 
-        # Ensure compatibility with transformers on custom IndicTrans dynamic modules
-        import sys
-        import types
-
-        if "transformers.onnx" not in sys.modules:
-            dummy_onnx = types.ModuleType("transformers.onnx")
-            dummy_onnx.__path__ = []
-            dummy_onnx.OnnxConfig = object
-            dummy_onnx.OnnxSeq2SeqConfigWithPast = object
-            sys.modules["transformers.onnx"] = dummy_onnx
-            dummy_utils = types.ModuleType("transformers.onnx.utils")
-            dummy_utils.compute_effective_axis_dimension = lambda *a, **k: None
-            sys.modules["transformers.onnx.utils"] = dummy_utils
-            dummy_onnx.utils = dummy_utils
-
-        try:
-            import transformers.tokenization_utils_base as tub
-
-            old_setattr = tub.PreTrainedTokenizerBase.__setattr__
-
-            def safe_setattr(self_tok: Any, key: str, value: Any) -> Any:
-                if not hasattr(self_tok, "_special_tokens_map"):
-                    object.__setattr__(self_tok, "_special_tokens_map", {})
-                return old_setattr(self_tok, key, value)
-
-            tub.PreTrainedTokenizerBase.__setattr__ = safe_setattr
-        except Exception:
-            pass
-
+        _allow_loading_on_transformers_5()
         log.info("Loading IndicTrans2 (%s) on %s...", self.model_name, self.device)
         hf_token = os.getenv("HF_TOKEN")
 
@@ -132,13 +143,7 @@ class IndicTranslator:
         ).to(self.device)
         self._model.eval()
 
-        # Fix transformers 5+ zeroed sinusoidal buffers
-        for submod in [self._model.model.encoder, self._model.model.decoder]:
-            if hasattr(submod, "embed_positions") and hasattr(submod.embed_positions, "make_weights"):
-                ep = submod.embed_positions
-                ep.make_weights(ep.weights.shape[0], ep.embedding_dim, ep.padding_idx)
-                ep.weights = ep.weights.to(dtype=dtype, device=self.device)
-
+        _restore_position_embeddings(self._model, dtype, self.device)
         _enable_legacy_kv_cache(self._model)
         self._processor = IndicProcessor(inference=True)
         log.info("IndicTrans2 loaded successfully.")

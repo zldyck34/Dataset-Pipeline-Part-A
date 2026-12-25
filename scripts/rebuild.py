@@ -24,6 +24,32 @@ def compute_sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def find_source_audio(source_dir: Path, stem: str) -> Path | None:
+    """The clip's original audio, in source_dir or else in any folder below it."""
+    matches = list(source_dir.glob(f"{stem}.*")) or list(source_dir.glob(f"**/{stem}.*"))
+    return matches[0] if matches else None
+
+
+def audio_problem(rebuilt: Path, shipped: Path) -> str | None:
+    if not shipped.exists():
+        return f"shipped audio missing in {shipped.parent}"
+    if compute_sha256(shipped.read_bytes()) != compute_sha256(rebuilt.read_bytes()):
+        return "rebuilt audio differs from shipped audio"
+    return None
+
+
+def compare_records(archived: bytes, rebuilt: bytes, duration: float) -> str:
+    """Return "identical", "equivalent" (same content, different formatting) or what is wrong."""
+    if archived.strip() == rebuilt.strip():
+        return "identical"
+    archived_data = json.loads(archived)
+    if json.loads(rebuilt) == ClipResult.model_validate(archived_data).model_dump(mode="json"):
+        return "equivalent"
+    if abs(float(archived_data.get("duration", 0.0)) - duration) > 0.011:
+        return f"duration {archived_data.get('duration')} vs rebuilt {duration}"
+    return "rebuilt record differs from archive"
+
+
 def rebuild_dataset(
     source_dir: Path,
     archive_dir: Path,
@@ -36,7 +62,6 @@ def rebuild_dataset(
     (reference_audio_dir) and that the rebuilt record equals the archived one.
     Any mismatch or missing source makes the run FAIL.
     """
-    output_dir.mkdir(parents=True, exist_ok=True)
     preproc_dir = output_dir / "preprocessed"
     preproc_dir.mkdir(parents=True, exist_ok=True)
 
@@ -48,80 +73,49 @@ def rebuild_dataset(
     total = len(archive_files)
     log.info("Rebuilding %d records from source audio in '%s' and archive in '%s'...", total, source_dir, archive_dir)
 
-    identical_count = 0
-    equivalent_count = 0
+    identical = equivalent = 0
     failed: list[str] = []
+    for n, archive_path in enumerate(archive_files, 1):
+        stem = archive_path.stem
+        archived = archive_path.read_bytes()
+        record = json.loads(archived)
 
-    for idx, arch_path in enumerate(archive_files, 1):
-        stem = arch_path.stem
-        arch_bytes = arch_path.read_bytes()
-        arch_data = json.loads(arch_bytes.decode("utf-8"))
-
-        # Find matching source audio file (.wav, .mp3, etc.)
-        audio_candidates = list(source_dir.glob(f"{stem}.*"))
-        if not audio_candidates:
-            # Fallback to checking preprocessed or subdirectories
-            audio_candidates = list(source_dir.glob(f"**/{stem}.*"))
-
-        if not audio_candidates:
-            log.error("[%d/%d] Source audio missing for %s in %s", idx, total, stem, source_dir)
+        source = find_source_audio(source_dir, stem)
+        if source is None:
+            log.error("[%d/%d] Source audio missing for %s in %s", n, total, stem, source_dir)
             failed.append(f"{stem}: source audio missing")
             continue
-        else:
-            source_wav = audio_candidates[0]
 
-        # Deterministic preprocessing: 24kHz mono PCM WAV
-        preproc_path = preproc_dir / f"{stem}.wav"
-        preprocess(source_wav, preproc_path)
-        measured_duration = round(get_duration(preproc_path), 2)
-
+        wav_path = preproc_dir / f"{stem}.wav"
+        preprocess(source, wav_path)
         if verify and reference_audio_dir is not None:
-            ref_wav = reference_audio_dir / f"{stem}.wav"
-            if not ref_wav.exists():
-                failed.append(f"{stem}: shipped audio missing in {reference_audio_dir}")
-                continue
-            if compute_sha256(ref_wav.read_bytes()) != compute_sha256(preproc_path.read_bytes()):
-                failed.append(f"{stem}: rebuilt audio differs from shipped audio")
+            problem = audio_problem(wav_path, reference_audio_dir / f"{stem}.wav")
+            if problem:
+                failed.append(f"{stem}: {problem}")
                 continue
 
-        # Rebuild the record from the archive plus the re-measured duration. The
-        # archive dict itself is left untouched so the comparison below is real.
-        rebuilt_data_in = dict(arch_data)
-        rebuilt_data_in["duration"] = measured_duration
-        result_obj = ClipResult.model_validate(rebuilt_data_in)
-
-        # Serialize deterministically with identical indent and UTF-8 encoding
-        rebuilt_json_str = result_obj.model_dump_json(indent=2) + "\n"
-        rebuilt_bytes = rebuilt_json_str.encode("utf-8")
-
-        out_path = output_dir / f"{stem}.json"
-        out_path.write_bytes(rebuilt_bytes)
-
-        if verify:
-            orig_hash = compute_sha256(arch_bytes.strip())
-            rebuilt_hash = compute_sha256(rebuilt_bytes.strip())
-
-            if orig_hash == rebuilt_hash:
-                identical_count += 1
-                continue
-            rebuilt_data = json.loads(rebuilt_bytes.decode("utf-8"))
-            original = ClipResult.model_validate(arch_data).model_dump(mode="json")
-            if rebuilt_data == original:
-                equivalent_count += 1          # same content, different formatting
-            elif abs(float(arch_data.get("duration", 0.0)) - measured_duration) > 0.011:
-                failed.append(f"{stem}: duration {arch_data.get('duration')} vs rebuilt {measured_duration}")
-            else:
-                failed.append(f"{stem}: rebuilt record differs from archive")
+        duration = round(get_duration(wav_path), 2)
+        rebuilt = ClipResult.model_validate({**record, "duration": duration}).model_dump_json(indent=2) + "\n"
+        (output_dir / f"{stem}.json").write_bytes(rebuilt.encode("utf-8"))
+        if not verify:
+            continue
+        result = compare_records(archived, rebuilt.encode("utf-8"), duration)
+        if result == "identical":
+            identical += 1
+        elif result == "equivalent":
+            equivalent += 1
+        else:
+            failed.append(f"{stem}: {result}")
 
     log.info("=" * 65)
     log.info("REBUILD & REPRODUCIBILITY SUMMARY:")
     log.info("  Total Records Rebuilt:      %d / %d", total, total)
-    log.info("  Byte-Identical Matches:     %d / %d (%.1f%%)", identical_count, total, (identical_count / total) * 100)
-    if equivalent_count > 0:
-        log.info("  Equivalent Matches:         %d / %d", equivalent_count, total)
-    for f in failed[:20]:
-        log.error("  MISMATCH %s", f)
-    ok = not failed and (identical_count + equivalent_count) == total
+    log.info("  Byte-Identical Matches:     %d / %d (%.1f%%)", identical, total, (identical / total) * 100)
+    if equivalent > 0:
+        log.info("  Equivalent Matches:         %d / %d", equivalent, total)
+    for failure in failed[:20]:
+        log.error("  MISMATCH %s", failure)
+    ok = not failed and (identical + equivalent) == total
     log.info("  Failed:                     %d / %d", len(failed), total)
     log.info("  Status:                     %s", "PASS" if ok else "FAIL")
     log.info("=" * 65)

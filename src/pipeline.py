@@ -1,16 +1,18 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
 import gc
+import json
 import logging
 import os
-from pathlib import Path, PurePosixPath
 import time
+from collections.abc import Callable
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path, PurePosixPath
+from typing import Any
 
 import torch
 
-from src.aligner.base import AlignerModel
-from src.asr.base import ASRModel
 from src.normalizer import ensure_sentence_final_punctuation, normalize_indic_verbatim
 from src.preprocessing import get_duration, preprocess
 from src.punctuation.base import PunctuationModel
@@ -23,6 +25,14 @@ log = logging.getLogger(__name__)
 
 SENTENCE_FINAL_PUNCT = ("।", "?", "!", ".", "॥")
 
+AUDIO_EXTENSIONS = {
+    ".wav", ".mp3", ".flac", ".m4a", ".mp4", ".mpeg", ".mpg",
+    ".ogg", ".opus", ".aac", ".webm", ".mov", ".mkv", ".avi",
+}
+
+# Clips translated together in staged Phase 3. Bigger chunks keep the GPU and
+# LLM workers busier; smaller ones write results to disk more often.
+PHASE3_CHUNK_CLIPS = 64
 
 _DATASET_MANIFEST_CACHE: dict[str, dict] | None = None
 
@@ -31,7 +41,6 @@ def _load_manifest_cache() -> dict[str, dict]:
     global _DATASET_MANIFEST_CACHE
     if _DATASET_MANIFEST_CACHE is not None:
         return _DATASET_MANIFEST_CACHE
-    import json
 
     cache: dict[str, dict] = {}
     # data/dataset_manifest.json: written by the fetch scripts, one entry per clip.
@@ -156,15 +165,6 @@ def combined_method(methods: list[str]) -> str:
         return methods[0]
     return TRANSLATION_METHOD_NMT_ONLY
 
-AUDIO_EXTENSIONS = {
-    ".wav", ".mp3", ".flac", ".m4a", ".mp4", ".mpeg", ".mpg",
-    ".ogg", ".opus", ".aac", ".webm", ".mov", ".mkv", ".avi",
-}
-
-# Clips translated together in staged Phase 3. Bigger chunks keep the GPU and
-# LLM workers busier; smaller ones write results to disk more often.
-PHASE3_CHUNK_CLIPS = 64
-
 
 def _format_duration(seconds: float) -> str:
     s = int(seconds)
@@ -204,6 +204,116 @@ def atomic_write_json(target_path: Path, model_obj: ClipResult) -> None:
                 pass
 
 
+def _free_gpu_memory() -> None:
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+
+
+@dataclass
+class _Job:
+    """The clips this worker handles, and where their results go."""
+
+    clips: list[Path]
+    output_dir: Path
+    device: str
+    shard: str  # "2/4" style label for log lines
+    failed_log: Path
+
+    @classmethod
+    def create(cls, input_dir: Path, output_dir: Path, device: str, shard_id: int, num_shards: int) -> "_Job":
+        output_dir.mkdir(parents=True, exist_ok=True)
+        all_clips = find_clips(input_dir)
+        if not all_clips:
+            raise FileNotFoundError(f"No audio files found in {input_dir}")
+        log_name = f"failed_clips_shard_{shard_id}.log" if num_shards > 1 else "failed_clips.log"
+        return cls(
+            clips=all_clips[shard_id::num_shards],
+            output_dir=output_dir,
+            device=device,
+            shard=f"{shard_id}/{num_shards}",
+            failed_log=output_dir / log_name,
+        )
+
+    def record_path(self, clip: Path) -> Path:
+        return self.output_dir / f"{clip.stem}.json"
+
+    def log_phase_failure(self, phase: int, path: Path, error: Exception) -> None:
+        log.error("[Phase %d] Failed on %s: %s", phase, path.name, error)
+        with open(self.failed_log, "a", encoding="utf-8") as f:
+            f.write(f"[{_utc_now()}] Phase{phase} failed on {path}: {type(error).__name__}: {error}\n")
+
+    def log_phase_progress(self, phase: int, done: int, total: int) -> None:
+        log.info("[Phase %d] Progress: %d/%d (%.1f%%)", phase, done, total, (done / total) * 100)
+
+
+def _utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _check_shard(shard_id: int, num_shards: int) -> None:
+    if num_shards < 1:
+        raise ValueError(f"num_shards must be >= 1, got {num_shards}")
+    if not (0 <= shard_id < num_shards):
+        raise ValueError(f"shard_id {shard_id} is out of bounds for num_shards={num_shards}")
+
+
+def _read_record(path: Path) -> ClipResult:
+    return ClipResult.model_validate_json(path.read_text(encoding="utf-8"))
+
+
+def _needs_punctuation(record: ClipResult) -> bool:
+    return any(not s.hi_text.strip().endswith(SENTENCE_FINAL_PUNCT) for s in record.sentences)
+
+
+def _final_text(text: str) -> str:
+    return ensure_sentence_final_punctuation(normalize_indic_verbatim(text))
+
+
+# Steps on one clip, shared by both ways of running the pipeline
+
+
+def _new_record(clip: Path, wav_path: Path, output_dir: Path, duration: float,
+                sentences: list[SentenceOut], hi_words: list[WordOut], **extra: Any) -> ClipResult:
+    try:
+        audio = PurePosixPath(wav_path.relative_to(output_dir.parent)).as_posix()
+    except ValueError:
+        audio = PurePosixPath(wav_path.name).as_posix()
+    clip_id, source, speaker_id = _get_source_metadata(clip.stem, clip.name, duration)
+    return ClipResult(id=clip_id, audio=audio, duration=duration, speaker_id=speaker_id, source=source,
+                      sentences=sentences, hi_words=hi_words, **extra)
+
+
+def _timed_words(alignment: Alignment, duration: float) -> list[WordOut]:
+    return clamp_words([WordOut(w=w.word, start=w.start, end=w.end) for w in alignment.words], duration)
+
+
+def _punctuate_record(record: ClipResult, model: PunctuationModel) -> None:
+    """Replace the record's text with a punctuated version of its raw transcript."""
+    alignment = Alignment(
+        start=record.sentences[0].hi_start,
+        end=record.sentences[0].hi_end,
+        words=[WordSpan(word=w.w, start=w.start, end=w.end) for w in record.hi_words],
+    )
+    text = model.punctuate(None, Transcript(text=_raw_text(record)), alignment)
+    record.sentences = one_sentence(_final_text(text), record.hi_words, record.duration)
+
+
+def _apply_translations(sentences: list[SentenceOut], translations: list) -> str:
+    """Fill in the English; return the method to record for the whole clip."""
+    for sentence, translation in zip(sentences, translations):
+        sentence.en_text = translation.en_text
+        sentence.en_alt = translation.en_alt
+    return combined_method([t.translation_method for t in translations])
+
+
+def _translate_sentences(sentences: list[SentenceOut], model: T2TModel) -> str:
+    return _apply_translations(sentences, [model.translate(s.hi_text) for s in sentences])
+
+
+# Staged run: one model on the GPU at a time
+
+
 def run_staged(
     input_dir: Path,
     output_dir: Path,
@@ -219,273 +329,240 @@ def run_staged(
     shard_id: int = 0,
     num_shards: int = 1,
 ) -> dict[str, float]:
-    """Memory-efficient staged execution: Phase 1 (ASR) -> Phase 2 (Cadence) -> Phase 3 (T2T).
+    """Run each phase over all clips before loading the next phase's model.
 
-    Strictly bounds VRAM to <= 5.1 GB at all times, making 200h scaling possible even on 8GB VRAM GPUs.
+    This keeps GPU memory at or below 5.1 GB, so it fits on an 8 GB card. Results are saved to
+    disk after every phase, so an interrupted run continues where it stopped.
     """
-    if num_shards < 1:
-        raise ValueError(f"num_shards must be >= 1, got {num_shards}")
-    if not (0 <= shard_id < num_shards):
-        raise ValueError(f"shard_id {shard_id} is out of bounds for num_shards={num_shards}")
+    _check_shard(shard_id, num_shards)
+    job = _Job.create(input_dir, output_dir, select_device(), shard_id, num_shards)
+    log.info("[Shard %s] Starting staged pipeline across %d assigned clips", job.shard, len(job.clips))
 
-    device = select_device()
-    output_dir.mkdir(parents=True, exist_ok=True)
-    preproc_dir = output_dir / "preprocessed"
-
-    t1_sec: float = 0.0
-    t2_sec: float = 0.0
-    t3_sec: float = 0.0
-
-    all_clips = find_clips(input_dir)
-    if not all_clips:
-        raise FileNotFoundError(f"No audio files found in {input_dir}")
-
-    clips = all_clips[shard_id::num_shards] if num_shards > 1 else all_clips
-    total_clips = len(clips)
-    log.info(
-        "[Shard %d/%d] Starting staged pipeline across %d assigned clips",
-        shard_id, num_shards, total_clips,
+    phase1 = _transcribe_clips(
+        job, lambda: get_asr(asr_name, **asr_params), lambda: get_aligner(aligner_name, **aligner_params), overwrite,
     )
-
-    failed_log_path = output_dir / (
-        f"failed_clips_shard_{shard_id}.log" if num_shards > 1 else "failed_clips.log"
-    )
-
-    # -------------------------------------------------------------------------
-    # STAGE 1: Audio Preprocessing + ASR + Forced Alignment
-    # -------------------------------------------------------------------------
-    log.info("[Shard %d/%d] === PHASE 1/3: Audio Preprocessing + ASR + Alignment ===", shard_id, num_shards)
-    phase1_queue: list[Path] = []
-    for clip in clips:
-        json_out = output_dir / f"{clip.stem}.json"
-        if not json_out.exists() or overwrite:
-            phase1_queue.append(clip)
-        else:
-            try:
-                res = ClipResult.model_validate_json(json_out.read_text(encoding="utf-8"))
-                if not res.sentences or not res.sentences[0].hi_text:
-                    phase1_queue.append(clip)
-            except Exception:
-                phase1_queue.append(clip)
-
-    if phase1_queue:
-        t1_start = time.perf_counter()
-        log.info(
-            "[Shard %d/%d] Phase 1: Transcribing %d of %d clips",
-            shard_id, num_shards, len(phase1_queue), total_clips,
-        )
-        asr = get_asr(asr_name, **asr_params)
-        asr.load(device)
-        aligner = get_aligner(aligner_name, **aligner_params)
-        aligner.load(device)
-
-        for idx, clip in enumerate(phase1_queue, 1):
-            if idx % 15 == 0:
-                gc.collect()
-                if torch.cuda.is_available():
-                    torch.cuda.empty_cache()
-
-            json_out = output_dir / f"{clip.stem}.json"
-            try:
-                wav_path = preprocess(clip, preproc_dir / f"{clip.stem}.wav")
-                duration = get_duration(wav_path)
-                transcript = asr.transcribe(wav_path)
-                alignment = aligner.align(wav_path, transcript)
-
-                try:
-                    relative_audio = PurePosixPath(wav_path.relative_to(output_dir.parent)).as_posix()
-                except ValueError:
-                    relative_audio = PurePosixPath(wav_path.name).as_posix()
-
-                hi_words = clamp_words(
-                    [WordOut(w=w.word, start=w.start, end=w.end) for w in alignment.words], duration,
-                )
-                sentence = SentenceOut(
-                    hi_start=hi_words[0].start if hi_words else alignment.start,
-                    hi_end=hi_words[-1].end if hi_words else min(alignment.end, duration),
-                    hi_text=transcript.text,
-                )
-
-                clip_id, source_meta, speaker_id = _get_source_metadata(clip.stem, clip.name, duration)
-                clip_res = ClipResult(
-                    id=clip_id,
-                    audio=relative_audio,
-                    duration=duration,
-                    speaker_id=speaker_id,
-                    source=source_meta,
-                    sentences=[sentence],
-                    hi_words=hi_words,
-                )
-                atomic_write_json(json_out, clip_res)
-                if idx % 25 == 0 or idx == len(phase1_queue):
-                    log.info("[Phase 1] Progress: %d/%d (%.1f%%)", idx, len(phase1_queue), (idx / len(phase1_queue)) * 100)
-            except Exception as e:
-                log.error("[Phase 1] Failed on %s: %s", clip.name, e)
-                with open(failed_log_path, "a", encoding="utf-8") as f:
-                    f.write(f"[{datetime.now(timezone.utc).isoformat()}] Phase1 failed on {clip}: {type(e).__name__}: {e}\n")
-
-        del asr, aligner
-        gc.collect()
-        if torch.cuda.is_available():
-            torch.cuda.empty_cache()
-        t1_sec = time.perf_counter() - t1_start
-        log.info("[Shard %d/%d] Phase 1 finished in %.2fs. ASR/Aligner memory freed.", shard_id, num_shards, t1_sec)
-    else:
-        log.info("[Shard %d/%d] Phase 1 already up to date.", shard_id, num_shards)
-
-    # -------------------------------------------------------------------------
-    # STAGE 2: Neural Punctuation Restoration (Cadence)
-    # -------------------------------------------------------------------------
-    log.info("[Shard %d/%d] === PHASE 2/3: Cadence Neural Punctuation ===", shard_id, num_shards)
-    phase2_queue: list[tuple[Path, ClipResult]] = []
-    for clip in clips:
-        json_out = output_dir / f"{clip.stem}.json"
-        if json_out.exists():
-            try:
-                res = ClipResult.model_validate_json(json_out.read_text(encoding="utf-8"))
-                if any(not s.hi_text.strip().endswith(SENTENCE_FINAL_PUNCT) for s in res.sentences) or overwrite:
-                    phase2_queue.append((json_out, res))
-            except Exception as e:
-                log.warning("Could not read %s for Phase 2: %s", json_out.name, e)
-
-    if phase2_queue:
-        t2_start = time.perf_counter()
-        log.info(
-            "[Shard %d/%d] Phase 2: Punctuating %d clips with Cadence",
-            shard_id, num_shards, len(phase2_queue),
-        )
-        punct_params = punct_params or {}
-        punct_model = get_punctuation(punct_name, **punct_params)
-        punct_model.load(device)
-
-        for idx, (json_out, res) in enumerate(phase2_queue, 1):
-            if idx % 20 == 0:
-                gc.collect()
-                if torch.cuda.is_available():
-                    torch.cuda.empty_cache()
-
-            try:
-                if res.sentences:
-                    words = [WordSpan(word=w.w, start=w.start, end=w.end) for w in res.hi_words] if res.hi_words else []
-                    alignment = Alignment(
-                        start=res.sentences[0].hi_start,
-                        end=res.sentences[0].hi_end,
-                        words=words,
-                    )
-                    transcript = Transcript(text=_raw_text(res))
-                    punctuated_text = punct_model.punctuate(None, transcript, alignment)
-                    punctuated_text = ensure_sentence_final_punctuation(normalize_indic_verbatim(punctuated_text))
-
-                    res.sentences = one_sentence(punctuated_text, res.hi_words, res.duration)
-                    atomic_write_json(json_out, res)
-
-                if idx % 50 == 0 or idx == len(phase2_queue):
-                    log.info("[Phase 2] Progress: %d/%d (%.1f%%)", idx, len(phase2_queue), (idx / len(phase2_queue)) * 100)
-            except Exception as e:
-                log.error("[Phase 2] Failed on %s: %s", json_out.name, e)
-                with open(failed_log_path, "a", encoding="utf-8") as f:
-                    f.write(f"[{datetime.now(timezone.utc).isoformat()}] Phase2 failed on {json_out}: {type(e).__name__}: {e}\n")
-
-        del punct_model
-        gc.collect()
-        if torch.cuda.is_available():
-            torch.cuda.empty_cache()
-        t2_sec = time.perf_counter() - t2_start
-        log.info("[Shard %d/%d] Phase 2 finished in %.2fs. Cadence memory freed.", shard_id, num_shards, t2_sec)
-    else:
-        log.info("[Shard %d/%d] Phase 2 already up to date.", shard_id, num_shards)
-
-    # -------------------------------------------------------------------------
-    # STAGE 3: Machine Translation (IndicTrans2)
-    # -------------------------------------------------------------------------
+    phase2 = _punctuate_clips(job, lambda: get_punctuation(punct_name, **(punct_params or {})), overwrite)
+    phase3 = 0.0
     if t2t_name:
-        log.info("[Shard %d/%d] === PHASE 3/3: T2T Machine Translation ===", shard_id, num_shards)
-        phase3_queue: list[tuple[Path, ClipResult]] = []
-        for clip in clips:
-            json_out = output_dir / f"{clip.stem}.json"
-            if json_out.exists():
-                try:
-                    res = ClipResult.model_validate_json(json_out.read_text(encoding="utf-8"))
-                    if needs_translation(res) or (overwrite and any(s.hi_text.strip() for s in res.sentences)):
-                        phase3_queue.append((json_out, res))
-                except Exception as e:
-                    log.warning("Could not read %s for Phase 3: %s", json_out.name, e)
+        phase3 = _translate_clips(job, lambda: get_t2t(t2t_name, **(t2t_params or {})), overwrite)
 
-        if phase3_queue:
-            t3_start = time.perf_counter()
-            log.info(
-                "[Shard %d/%d] Phase 3: Translating %d clips with IndicTrans2",
-                shard_id, num_shards, len(phase3_queue),
-            )
-            t2t_model = get_t2t(t2t_name, **(t2t_params or {}))
-            t2t_model.load(device)
-
-            def apply_translations(res: ClipResult, t2t_results: list) -> None:
-                for s, t2t_res in zip(res.sentences, t2t_results):
-                    s.en_text = t2t_res.en_text
-                    s.en_alt = t2t_res.en_alt
-                res.translation_method = combined_method([r.translation_method for r in t2t_results])
-
-            def log_phase3_failure(json_out: Path, e: Exception) -> None:
-                log.error("[Phase 3] Failed on %s: %s", json_out.name, e)
-                with open(failed_log_path, "a", encoding="utf-8") as f:
-                    f.write(f"[{datetime.now(timezone.utc).isoformat()}] Phase3 failed on {json_out}: {type(e).__name__}: {e}\n")
-
-            # Translate clips in chunks so the GPU batches sentences across clips and
-            # LLM calls overlap, while results still land on disk chunk by chunk.
-            done = 0
-            for c0 in range(0, len(phase3_queue), PHASE3_CHUNK_CLIPS):
-                chunk = phase3_queue[c0 : c0 + PHASE3_CHUNK_CLIPS]
-                src_texts = [s.hi_text for _, res in chunk for s in res.sentences]
-                try:
-                    if isinstance(t2t_model, T2TModel):
-                        flat = t2t_model.translate_many(src_texts)
-                    else:
-                        flat = [t2t_model.translate(t) for t in src_texts]
-                except Exception as e:
-                    log.warning("[Phase 3] Batch of %d clips failed (%s); retrying one clip at a time", len(chunk), e)
-                    flat = None
-
-                pos = 0
-                for json_out, res in chunk:
-                    n = len(res.sentences)
-                    try:
-                        if flat is not None:
-                            clip_results = flat[pos : pos + n]
-                        else:
-                            clip_results = [t2t_model.translate(s.hi_text) for s in res.sentences]
-                        apply_translations(res, clip_results)
-                        atomic_write_json(json_out, res)
-                    except Exception as e:
-                        log_phase3_failure(json_out, e)
-                    pos += n
-
-                done += len(chunk)
-                log.info("[Phase 3] Progress: %d/%d (%.1f%%)", done, len(phase3_queue), (done / len(phase3_queue)) * 100)
-                gc.collect()
-                if torch.cuda.is_available():
-                    torch.cuda.empty_cache()
-
-            del t2t_model
-            gc.collect()
-            if torch.cuda.is_available():
-                torch.cuda.empty_cache()
-            t3_sec = time.perf_counter() - t3_start
-            log.info("[Shard %d/%d] Phase 3 finished in %.2fs. T2T memory freed.", shard_id, num_shards, t3_sec)
-        else:
-            log.info("[Shard %d/%d] Phase 3 already up to date.", shard_id, num_shards)
-
-    total_wall_sec = t1_sec + t2_sec + t3_sec
+    total = phase1 + phase2 + phase3
     log.info(
-        "[Shard %d/%d] All stages completed successfully (P1: %.2fs, P2: %.2fs, P3: %.2fs, Total: %.2fs).",
-        shard_id, num_shards, t1_sec, t2_sec, t3_sec, total_wall_sec,
+        "[Shard %s] All stages completed successfully (P1: %.2fs, P2: %.2fs, P3: %.2fs, Total: %.2fs).",
+        job.shard, phase1, phase2, phase3, total,
     )
     return {
-        "phase1_sec": round(t1_sec, 3),
-        "phase2_sec": round(t2_sec, 3),
-        "phase3_sec": round(t3_sec, 3),
-        "total_sec": round(total_wall_sec, 3),
+        "phase1_sec": round(phase1, 3),
+        "phase2_sec": round(phase2, 3),
+        "phase3_sec": round(phase3, 3),
+        "total_sec": round(total, 3),
     }
+
+
+def _transcribe_clips(job: _Job, make_asr: Callable, make_aligner: Callable, overwrite: bool) -> float:
+    """Phase 1: speech to text, with a time for every word. Returns the seconds taken."""
+    log.info("[Shard %s] === PHASE 1/3: Audio Preprocessing + ASR + Alignment ===", job.shard)
+    todo = [clip for clip in job.clips if overwrite or not _has_transcript(job.record_path(clip))]
+    if not todo:
+        log.info("[Shard %s] Phase 1 already up to date.", job.shard)
+        return 0.0
+
+    started = time.perf_counter()
+    log.info("[Shard %s] Phase 1: Transcribing %d of %d clips", job.shard, len(todo), len(job.clips))
+    asr = make_asr()
+    asr.load(job.device)
+    aligner = make_aligner()
+    aligner.load(job.device)
+
+    for n, clip in enumerate(todo, 1):
+        if n % 15 == 0:
+            _free_gpu_memory()
+        try:
+            wav_path = preprocess(clip, job.output_dir / "preprocessed" / f"{clip.stem}.wav")
+            duration = get_duration(wav_path)
+            transcript = asr.transcribe(wav_path)
+            alignment = aligner.align(wav_path, transcript)
+            hi_words = _timed_words(alignment, duration)
+            sentence = SentenceOut(
+                hi_start=hi_words[0].start if hi_words else alignment.start,
+                hi_end=hi_words[-1].end if hi_words else min(alignment.end, duration),
+                hi_text=transcript.text,
+            )
+            record = _new_record(clip, wav_path, job.output_dir, duration, [sentence], hi_words)
+            atomic_write_json(job.record_path(clip), record)
+            if n % 25 == 0 or n == len(todo):
+                job.log_phase_progress(1, n, len(todo))
+        except Exception as e:
+            job.log_phase_failure(1, clip, e)
+
+    del asr, aligner
+    _free_gpu_memory()
+    seconds = time.perf_counter() - started
+    log.info("[Shard %s] Phase 1 finished in %.2fs. ASR/Aligner memory freed.", job.shard, seconds)
+    return seconds
+
+
+def _has_transcript(record_path: Path) -> bool:
+    try:
+        record = _read_record(record_path)
+    except Exception:  # missing, or half-written by a crash
+        return False
+    return bool(record.sentences and record.sentences[0].hi_text)
+
+
+def _records_to_update(job: _Job, phase: int, needs_update: Callable[[ClipResult], bool]) -> list[tuple[Path, ClipResult]]:
+    todo = []
+    for path in map(job.record_path, job.clips):
+        if not path.exists():
+            continue
+        try:
+            record = _read_record(path)
+            if needs_update(record):
+                todo.append((path, record))
+        except Exception as e:
+            log.warning("Could not read %s for Phase %d: %s", path.name, phase, e)
+    return todo
+
+
+def _punctuate_clips(job: _Job, make_model: Callable, overwrite: bool) -> float:
+    """Phase 2: add punctuation to the transcripts. Returns the seconds taken."""
+    log.info("[Shard %s] === PHASE 2/3: Cadence Neural Punctuation ===", job.shard)
+    todo = _records_to_update(job, 2, lambda record: _needs_punctuation(record) or overwrite)
+    if not todo:
+        log.info("[Shard %s] Phase 2 already up to date.", job.shard)
+        return 0.0
+
+    started = time.perf_counter()
+    log.info("[Shard %s] Phase 2: Punctuating %d clips with Cadence", job.shard, len(todo))
+    model = make_model()
+    model.load(job.device)
+
+    for n, (path, record) in enumerate(todo, 1):
+        if n % 20 == 0:
+            _free_gpu_memory()
+        try:
+            if record.sentences:
+                _punctuate_record(record, model)
+                atomic_write_json(path, record)
+            if n % 50 == 0 or n == len(todo):
+                job.log_phase_progress(2, n, len(todo))
+        except Exception as e:
+            job.log_phase_failure(2, path, e)
+
+    del model
+    _free_gpu_memory()
+    seconds = time.perf_counter() - started
+    log.info("[Shard %s] Phase 2 finished in %.2fs. Cadence memory freed.", job.shard, seconds)
+    return seconds
+
+
+def _translate_clips(job: _Job, make_model: Callable, overwrite: bool) -> float:
+    """Phase 3: translate to English. Returns the seconds taken."""
+    log.info("[Shard %s] === PHASE 3/3: T2T Machine Translation ===", job.shard)
+    todo = _records_to_update(job, 3, lambda record: needs_translation(record) or (
+        overwrite and any(s.hi_text.strip() for s in record.sentences)
+    ))
+    if not todo:
+        log.info("[Shard %s] Phase 3 already up to date.", job.shard)
+        return 0.0
+
+    started = time.perf_counter()
+    log.info("[Shard %s] Phase 3: Translating %d clips with IndicTrans2", job.shard, len(todo))
+    model = make_model()
+    model.load(job.device)
+
+    for first in range(0, len(todo), PHASE3_CHUNK_CLIPS):
+        chunk = todo[first:first + PHASE3_CHUNK_CLIPS]
+        _translate_chunk(job, chunk, model)
+        job.log_phase_progress(3, first + len(chunk), len(todo))
+        _free_gpu_memory()
+
+    del model
+    _free_gpu_memory()
+    seconds = time.perf_counter() - started
+    log.info("[Shard %s] Phase 3 finished in %.2fs. T2T memory freed.", job.shard, seconds)
+    return seconds
+
+
+def _translate_chunk(job: _Job, chunk: list[tuple[Path, ClipResult]], model: T2TModel) -> None:
+    """Translate several clips in one batch; if the batch fails, retry them one at a time."""
+    texts = [s.hi_text for _, record in chunk for s in record.sentences]
+    try:
+        if isinstance(model, T2TModel):
+            translations = iter(model.translate_many(texts))
+        else:
+            translations = iter([model.translate(t) for t in texts])
+    except Exception as e:
+        log.warning("[Phase 3] Batch of %d clips failed (%s); retrying one clip at a time", len(chunk), e)
+        translations = None
+
+    for path, record in chunk:
+        try:
+            if translations is None:
+                method = _translate_sentences(record.sentences, model)
+            else:
+                method = _apply_translations(record.sentences, [next(translations) for _ in record.sentences])
+            record.translation_method = method
+            atomic_write_json(path, record)
+        except Exception as e:
+            job.log_phase_failure(3, path, e)
+
+
+# Normal run: every model stays loaded, and each clip is finished before the next
+
+
+class _LazyModel:
+    """Loads a model the first time it is needed, so a run with nothing to do loads nothing."""
+
+    def __init__(self, make: Callable, device: str) -> None:
+        self._make = make
+        self._device = device
+        self._model: Any = None
+
+    def get(self) -> Any:
+        if self._model is None:
+            self._model = self._make()
+            self._model.load(self._device)
+        return self._model
+
+
+@dataclass
+class _Models:
+    asr: _LazyModel
+    aligner: _LazyModel
+    punctuation: PunctuationModel  # loads itself on first use
+    translator: _LazyModel | None
+
+
+class _Progress:
+    """Counts finished clips and logs the speed now and then."""
+
+    def __init__(self, shard: str, total: int) -> None:
+        self.shard = shard
+        self.total = total
+        self.processed = self.skipped = self.failed = 0
+        self.started = self.last_logged = time.monotonic()
+
+    def maybe_log(self, n: int) -> None:
+        now = time.monotonic()
+        if now - self.last_logged < 30.0 and n % 25 != 0:
+            return
+        elapsed = now - self.started
+        rate = (self.processed + self.skipped) / elapsed if elapsed > 0 else 0.0
+        eta = (self.total - n) / rate if rate > 0 else 0.0
+        log.info(
+            "[Shard %s] Progress: %d/%d (%.1f%%) | Rate: %.2f clips/s | Elapsed: %s | ETA: %s | Skipped: %d | Failed: %d",
+            self.shard, n, self.total, n / self.total * 100, rate,
+            _format_duration(elapsed), _format_duration(eta), self.skipped, self.failed,
+        )
+        self.last_logged = now
+
+    def log_summary(self) -> None:
+        log.info(
+            "Shard [%s] completed in %s. Total: %d | Processed: %d | Skipped: %d | Failed: %d",
+            self.shard, _format_duration(time.monotonic() - self.started),
+            self.total, self.processed, self.skipped, self.failed,
+        )
 
 
 def run(
@@ -504,242 +581,96 @@ def run(
     num_shards: int = 1,
     staged: bool = False,
 ) -> dict[str, float] | None:
+    """Turn every audio file in input_dir into a JSON record in output_dir.
+
+    Clips that already have a complete record are skipped, and incomplete ones only get the
+    missing steps. staged=True needs less GPU memory; see run_staged.
+    """
     if staged:
         return run_staged(
-            input_dir=input_dir,
-            output_dir=output_dir,
-            asr_name=asr_name,
-            asr_params=asr_params,
-            aligner_name=aligner_name,
-            aligner_params=aligner_params,
-            punct_name=punct_name,
-            punct_params=punct_params,
-            t2t_name=t2t_name,
-            t2t_params=t2t_params,
-            overwrite=overwrite,
-            shard_id=shard_id,
-            num_shards=num_shards,
+            input_dir, output_dir, asr_name, asr_params, aligner_name, aligner_params,
+            punct_name=punct_name, punct_params=punct_params, t2t_name=t2t_name, t2t_params=t2t_params,
+            overwrite=overwrite, shard_id=shard_id, num_shards=num_shards,
         )
 
-    if num_shards < 1:
-        raise ValueError(f"num_shards must be >= 1, got {num_shards}")
-    if not (0 <= shard_id < num_shards):
-        raise ValueError(f"shard_id {shard_id} is out of bounds for num_shards={num_shards}")
-
+    _check_shard(shard_id, num_shards)
     device = select_device()
-
-    asr_model: ASRModel | None = None
-    aligner_model: AlignerModel | None = None
-
-    def get_loaded_asr() -> ASRModel:
-        nonlocal asr_model
-        if asr_model is None:
-            asr_model = get_asr(asr_name, **asr_params)
-            asr_model.load(device)
-        return asr_model
-
-    def get_loaded_aligner() -> AlignerModel:
-        nonlocal aligner_model
-        if aligner_model is None:
-            aligner_model = get_aligner(aligner_name, **aligner_params)
-            aligner_model.load(device)
-        return aligner_model
-
-    t2t_model: T2TModel | None = None
-
-    def get_loaded_t2t() -> T2TModel | None:
-        nonlocal t2t_model
-        if t2t_model is None and t2t_name:
-            log.info("Enabling T2T translation stage with model '%s'", t2t_name)
-            t2t_model = get_t2t(t2t_name, **(t2t_params or {}))
-            t2t_model.load(device)
-        return t2t_model
-
-    punct_params = punct_params or {}
-    punct_model: PunctuationModel = get_punctuation(punct_name, **punct_params)
-
-    output_dir.mkdir(parents=True, exist_ok=True)
-    preproc_dir = output_dir / "preprocessed"
-
-    all_clips = find_clips(input_dir)
-    if not all_clips:
-        raise FileNotFoundError(f"No audio files found in {input_dir}")
-
-    if num_shards > 1:
-        clips = all_clips[shard_id::num_shards]
-        log.info(
-            "Shard [%d/%d]: assigned %d of %d total audio clips",
-            shard_id, num_shards, len(clips), len(all_clips),
-        )
-    else:
-        clips = all_clips
-        log.info("Processing all %d audio clips (single shard)", len(clips))
-
-    total_clips = len(clips)
-    start_time = time.monotonic()
-    last_log_time = start_time
-    processed_count = 0
-    skipped_count = 0
-    failed_count = 0
-
-    failed_log_path = output_dir / (
-        f"failed_clips_shard_{shard_id}.log" if num_shards > 1 else "failed_clips.log"
+    models = _Models(
+        asr=_LazyModel(lambda: get_asr(asr_name, **asr_params), device),
+        aligner=_LazyModel(lambda: get_aligner(aligner_name, **aligner_params), device),
+        punctuation=get_punctuation(punct_name, **(punct_params or {})),
+        translator=_LazyModel(lambda: get_t2t(t2t_name, **(t2t_params or {})), device) if t2t_name else None,
     )
+    job = _Job.create(input_dir, output_dir, device, shard_id, num_shards)
+    progress = _Progress(job.shard, len(job.clips))
+    log.info("Shard [%s]: processing %d audio clips", job.shard, len(job.clips))
 
-    for idx, clip in enumerate(clips, 1):
-        if idx % 15 == 0:
-            gc.collect()
-            if torch.cuda.is_available():
-                torch.cuda.empty_cache()
-
-        now = time.monotonic()
-        if now - last_log_time >= 30.0 or (idx % 25 == 0 and idx > 1):
-            elapsed = now - start_time
-            rate = (processed_count + skipped_count) / elapsed if elapsed > 0 else 0.0
-            eta = (total_clips - idx) / rate if rate > 0 else 0.0
-            log.info(
-                "[Shard %d/%d] Progress: %d/%d (%.1f%%) | Rate: %.2f clips/s | Elapsed: %s | ETA: %s | Skipped: %d | Failed: %d",
-                shard_id, num_shards, idx, total_clips, (idx / total_clips * 100) if total_clips > 0 else 100.0,
-                rate, _format_duration(elapsed), _format_duration(eta),
-                skipped_count, failed_count,
-            )
-            last_log_time = now
-
+    for n, clip in enumerate(job.clips, 1):
+        if n % 15 == 0:
+            _free_gpu_memory()
+        progress.maybe_log(n)
+        label = f"[{n}/{len(job.clips)}]"
         try:
-            json_out = output_dir / f"{clip.stem}.json"
-            existing_result: ClipResult | None = None
-            if json_out.exists():
-                try:
-                    existing_result = ClipResult.model_validate_json(
-                        json_out.read_text(encoding="utf-8")
-                    )
-                except Exception as e:
-                    log.warning("Could not parse existing %s: %s", json_out.name, e)
-                    existing_result = None
-
-            if existing_result is not None and not overwrite:
-                needs_punct = any(not s.hi_text.strip().endswith(SENTENCE_FINAL_PUNCT) for s in existing_result.sentences)
-                needs_t2t = bool(t2t_name) and (needs_punct or needs_translation(existing_result))
-
-                if not needs_punct and not needs_t2t:
-                    skipped_count += 1
-                    if idx == 1 or idx % 500 == 0 or idx == total_clips:
-                        log.info("[%d/%d] Skipping %s (output exists and up-to-date)", idx, total_clips, clip.name)
-                    continue
-
-                updated = False
-
-                if needs_punct:
-                    log.info("[%d/%d] Adding Cadence punctuation to existing %s", idx, total_clips, clip.name)
-                    if existing_result.sentences:
-                        if existing_result.hi_words:
-                            words = [WordSpan(word=w.w, start=w.start, end=w.end) for w in existing_result.hi_words]
-                            alignment = Alignment(
-                                start=existing_result.sentences[0].hi_start,
-                                end=existing_result.sentences[0].hi_end,
-                                words=words,
-                            )
-                        else:
-                            alignment = Alignment(start=0.0, end=existing_result.duration, words=[])
-                        transcript = Transcript(text=_raw_text(existing_result))
-                        punctuated_text = punct_model.punctuate(None, transcript, alignment)
-                        punctuated_text = ensure_sentence_final_punctuation(normalize_indic_verbatim(punctuated_text))
-
-                        existing_result.sentences = one_sentence(
-                            punctuated_text, existing_result.hi_words, existing_result.duration,
-                        )
-                        updated = True
-
-                if existing_result is not None and needs_t2t:
-                    log.info("[%d/%d] Enriching existing transcript with T2T for %s", idx, total_clips, clip.name)
-                    t2t = get_loaded_t2t()
-                    if t2t is not None:
-                        methods = []
-                        for s in existing_result.sentences:
-                            t2t_res = t2t.translate(s.hi_text)
-                            s.en_text = t2t_res.en_text
-                            s.en_alt = t2t_res.en_alt
-                            methods.append(t2t_res.translation_method)
-                        existing_result.translation_method = combined_method(methods)
-                        updated = True
-
-                if existing_result is not None and updated:
-                    atomic_write_json(json_out, existing_result)
-                    processed_count += 1
-                    log.info("[%d/%d] Updated %s with punctuation/translation metadata", idx, total_clips, json_out.name)
-                    continue
-
-            # Fresh clip processing
-            log.info("[%d/%d] Processing %s", idx, total_clips, clip.name)
-            wav_path = preprocess(clip, preproc_dir / f"{clip.stem}.wav")
-            duration = get_duration(wav_path)
-
-            asr = get_loaded_asr()
-            aligner = get_loaded_aligner()
-
-            transcript = asr.transcribe(wav_path)
-            alignment = aligner.align(wav_path, transcript)
-            punctuated_text = punct_model.punctuate(wav_path, transcript, alignment)
-            final_hi_text = ensure_sentence_final_punctuation(normalize_indic_verbatim(punctuated_text or transcript.text))
-            hi_words = clamp_words(
-                [WordOut(w=w.word, start=w.start, end=w.end) for w in alignment.words], duration,
-            )
-            sentences = one_sentence(final_hi_text, hi_words, duration)
-            trans_method: str | None = None
-
-            if t2t_name is not None:
-                t2t = get_loaded_t2t()
-                if t2t is not None:
-                    log.info("Translating transcript with T2T pipeline...")
-                    methods = []
-                    for s in sentences:
-                        t2t_res = t2t.translate(s.hi_text)
-                        s.en_text = t2t_res.en_text
-                        s.en_alt = t2t_res.en_alt
-                        methods.append(t2t_res.translation_method)
-                    trans_method = combined_method(methods)
-
+            record = _load_existing(job.record_path(clip))
+            if record is None or overwrite:
+                log.info("%s Processing %s", label, clip.name)
+                atomic_write_json(job.record_path(clip), _process_clip(clip, job, models))
+                progress.processed += 1
+            elif _complete_record(record, models, f"{label} {clip.name}"):
+                atomic_write_json(job.record_path(clip), record)
+                progress.processed += 1
+            else:
+                progress.skipped += 1
+                if n == 1 or n % 500 == 0 or n == len(job.clips):
+                    log.info("%s Skipping %s (output exists and up-to-date)", label, clip.name)
+        except Exception as e:
+            progress.failed += 1
+            log.error("%s FAILED processing clip '%s': %s", label, clip.name, e, exc_info=True)
             try:
-                relative_audio = PurePosixPath(wav_path.relative_to(output_dir.parent)).as_posix()
-            except ValueError:
-                relative_audio = PurePosixPath(wav_path.name).as_posix()
-
-            clip_id, source_meta, speaker_id = _get_source_metadata(clip.stem, clip.name, duration)
-            result = ClipResult(
-                id=clip_id,
-                audio=relative_audio,
-                duration=duration,
-                speaker_id=speaker_id,
-                source=source_meta,
-                sentences=sentences,
-                hi_words=hi_words,
-                translation_method=trans_method,
-            )
-
-            atomic_write_json(json_out, result)
-            processed_count += 1
-            log.debug("Wrote %s with punctuated transcript: %s", json_out.name, punctuated_text)
-
-        except Exception as err:
-            failed_count += 1
-            log.error(
-                "[%d/%d] FAILED processing clip '%s': %s",
-                idx, total_clips, clip.name, err, exc_info=True,
-            )
-            try:
-                with open(failed_log_path, "a", encoding="utf-8") as f:
-                    f.write(
-                        f"{datetime.now(timezone.utc).isoformat()} | {clip.name} | {type(err).__name__}: {err}\n"
-                    )
+                with open(job.failed_log, "a", encoding="utf-8") as f:
+                    f.write(f"{_utc_now()} | {clip.name} | {type(e).__name__}: {e}\n")
             except Exception:
                 pass
             if torch.cuda.is_available():
                 torch.cuda.empty_cache()
-            continue
 
-    total_time = time.monotonic() - start_time
-    log.info(
-        "Shard [%d/%d] completed in %s. Total: %d | Processed: %d | Skipped: %d | Failed: %d",
-        shard_id, num_shards, _format_duration(total_time),
-        total_clips, processed_count, skipped_count, failed_count,
-    )
+    progress.log_summary()
+    return None
+
+
+def _load_existing(path: Path) -> ClipResult | None:
+    if not path.exists():
+        return None
+    try:
+        return _read_record(path)
+    except Exception as e:
+        log.warning("Could not parse existing %s: %s", path.name, e)
+        return None
+
+
+def _process_clip(clip: Path, job: _Job, models: _Models) -> ClipResult:
+    """Every step for a clip that has no record yet."""
+    wav_path = preprocess(clip, job.output_dir / "preprocessed" / f"{clip.stem}.wav")
+    duration = get_duration(wav_path)
+    asr, aligner = models.asr.get(), models.aligner.get()
+    transcript = asr.transcribe(wav_path)
+    alignment = aligner.align(wav_path, transcript)
+    text = models.punctuation.punctuate(wav_path, transcript, alignment) or transcript.text
+
+    hi_words = _timed_words(alignment, duration)
+    sentences = one_sentence(_final_text(text), hi_words, duration)
+    method = _translate_sentences(sentences, models.translator.get()) if models.translator else None
+    return _new_record(clip, wav_path, job.output_dir, duration, sentences, hi_words, translation_method=method)
+
+
+def _complete_record(record: ClipResult, models: _Models, label: str) -> bool:
+    """Add missing punctuation or translation. False if the record was already complete."""
+    needs_punctuation = _needs_punctuation(record)
+    needs_english = models.translator is not None and (needs_punctuation or needs_translation(record))
+    if needs_punctuation:
+        log.info("%s: adding punctuation to the existing record", label)
+        _punctuate_record(record, models.punctuation)
+    if needs_english:
+        log.info("%s: translating the existing record", label)
+        record.translation_method = _translate_sentences(record.sentences, models.translator.get())
+    return needs_punctuation or needs_english
