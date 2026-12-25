@@ -10,7 +10,7 @@ import yaml
 
 from src.pipeline import run
 
-log = logging.getLogger("bill_cipher")
+log = logging.getLogger("dataset_pipeline")
 
 
 def _load_config(path: Path) -> dict:
@@ -20,7 +20,7 @@ def _load_config(path: Path) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        prog="bill-cipher",
+        prog="dataset-pipeline",
         description="Hindi audio pipeline: preprocess -> ASR -> align -> punctuate (Cadence) -> T2T translation -> JSON",
     )
     parser.add_argument("input_dir", type=Path, help="Directory of audio clips")

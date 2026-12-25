@@ -1,5 +1,5 @@
 [project]
-name = "bill-cipher"
+name = "dataset-pipeline-part-a"
 version = "0.1.0"
 description = "Audio pipeline: preprocessing → ASR (Hindi) → forced alignment → JSON"
 readme = "README.md"
@@ -33,7 +33,7 @@ dev = [
 ]
 
 [project.scripts]
-bill-cipher = "src.cli:main"
+dataset-pipeline = "src.cli:main"
 
 [build-system]
 requires = ["hatchling"]

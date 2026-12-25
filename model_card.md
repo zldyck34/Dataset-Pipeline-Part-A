@@ -1,4 +1,4 @@
-# Model card: Bill-Cipher Part A data engine
+# Model card: Part A dataset pipeline
 
 Every model and API used to build the Part A dataset (PS §10 rules 1 and 2). None of
 them is part of the submitted Part B system.

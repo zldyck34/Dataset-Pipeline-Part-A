@@ -1,4 +1,4 @@
-# Data card: Bill-Cipher Part A dataset
+# Data card: Part A dataset
 
 Hindi audio (mono, 16-bit PCM, 24 kHz) with a verbatim Hindi transcript, Hindi word
 times, sentence-level English translations and alternatives, in the §5.2 format.

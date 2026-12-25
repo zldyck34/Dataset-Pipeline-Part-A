@@ -196,70 +196,6 @@ wheels = [
 ]
 
 [[package]]
-name = "bill-cipher"
-version = "0.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "accelerate" },
-    { name = "cadence-punctuation" },
-    { name = "hf-transfer" },
-    { name = "hf-xet" },
-    { name = "huggingface-hub" },
-    { name = "indic-nlp-library" },
-    { name = "openai" },
-    { name = "pydantic" },
-    { name = "python-dotenv" },
-    { name = "pyyaml" },
-    { name = "pyzipper" },
-    { name = "sacremoses" },
-    { name = "scipy", version = "1.15.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
-    { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-    { name = "sentencepiece" },
-    { name = "simalign" },
-    { name = "soundfile" },
-    { name = "torch" },
-    { name = "torchaudio" },
-    { name = "transformers", version = "5.20.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "transformers", version = "5.22.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "datasets" },
-    { name = "pytest" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "accelerate", specifier = ">=1.15.0" },
-    { name = "cadence-punctuation" },
-    { name = "hf-transfer", specifier = ">=0.1.9" },
-    { name = "hf-xet", specifier = ">=1.8.0" },
-    { name = "huggingface-hub" },
-    { name = "indic-nlp-library", specifier = ">=0.92" },
-    { name = "openai", specifier = ">=3.42.1" },
-    { name = "pydantic", specifier = ">=2" },
-    { name = "python-dotenv", specifier = ">=1.2.4" },
-    { name = "pyyaml" },
-    { name = "pyzipper", specifier = ">=0.4.0" },
-    { name = "sacremoses", specifier = ">=0.2.0" },
-    { name = "scipy", specifier = ">=1.15.3" },
-    { name = "sentencepiece" },
-    { name = "simalign", specifier = ">=0.4" },
-    { name = "soundfile" },
-    { name = "torch", index = "https://download.pytorch.org/whl/cu130" },
-    { name = "torchaudio", index = "https://download.pytorch.org/whl/cu130" },
-    { name = "transformers", specifier = ">=4.51.3" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "datasets" },
-    { name = "pytest" },
-]
-
-[[package]]
 name = "cadence-punctuation"
 version = "1.1.0"
 source = { registry = "https://pypi.org/simple" }
@@ -522,6 +458,70 @@ nvrtc = [
 ]
 nvtx = [
     { name = "nvidia-nvtx", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
+]
+
+[[package]]
+name = "dataset-pipeline-part-a"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "accelerate" },
+    { name = "cadence-punctuation" },
+    { name = "hf-transfer" },
+    { name = "hf-xet" },
+    { name = "huggingface-hub" },
+    { name = "indic-nlp-library" },
+    { name = "openai" },
+    { name = "pydantic" },
+    { name = "python-dotenv" },
+    { name = "pyyaml" },
+    { name = "pyzipper" },
+    { name = "sacremoses" },
+    { name = "scipy", version = "1.15.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
+    { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "sentencepiece" },
+    { name = "simalign" },
+    { name = "soundfile" },
+    { name = "torch" },
+    { name = "torchaudio" },
+    { name = "transformers", version = "5.20.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "transformers", version = "5.22.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "datasets" },
+    { name = "pytest" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "accelerate", specifier = ">=1.15.0" },
+    { name = "cadence-punctuation" },
+    { name = "hf-transfer", specifier = ">=0.1.9" },
+    { name = "hf-xet", specifier = ">=1.8.0" },
+    { name = "huggingface-hub" },
+    { name = "indic-nlp-library", specifier = ">=0.92" },
+    { name = "openai", specifier = ">=3.42.1" },
+    { name = "pydantic", specifier = ">=2" },
+    { name = "python-dotenv", specifier = ">=1.2.4" },
+    { name = "pyyaml" },
+    { name = "pyzipper", specifier = ">=0.4.0" },
+    { name = "sacremoses", specifier = ">=0.2.0" },
+    { name = "scipy", specifier = ">=1.15.3" },
+    { name = "sentencepiece" },
+    { name = "simalign", specifier = ">=0.4" },
+    { name = "soundfile" },
+    { name = "torch", index = "https://download.pytorch.org/whl/cu130" },
+    { name = "torchaudio", index = "https://download.pytorch.org/whl/cu130" },
+    { name = "transformers", specifier = ">=4.51.3" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "datasets" },
+    { name = "pytest" },
 ]
 
 [[package]]

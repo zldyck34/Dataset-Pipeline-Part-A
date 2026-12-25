@@ -1,7 +1,6 @@
-# Bill Cipher 👁️
+# Dataset Pipeline Part A
 
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Tests Passing](https://img.shields.io/badge/tests-79%20passed-brightgreen.svg)]()
 [![Sarvam Part A Compliant](https://img.shields.io/badge/Sarvam%20Part%20A-100%25%20Verified-success.svg)]()
 
@@ -67,7 +66,7 @@ Raw Audio / Video (WAV, MP3, MP4, MPEG, FLAC, M4A, etc.)
 
 Every record and audio file produced by this repository is verified against §3 Part A and §5.2 using [`scripts/validate_part_a.py`](scripts/validate_part_a.py):
 
-| Item | Requirement (§3 & §5.2) | Implementation in Bill Cipher | Status |
+| Item | Requirement (§3 & §5.2) | Implementation | Status |
 | :--- | :--- | :--- | :---: |
 | **Audio Format** | Mono, 16-bit, 24 kHz WAV format; $\le 60\text{s}$; 1 speaker | `sr=24000, ch=1, subtype="PCM_16"`, anti-phase correlation check, $-45\text{ dBFS}$ silence gating | **PASS** |
 | **Verbatim Transcript** | IndicVoices Level 1 ("as spoken"); numbers in words; English in Devanagari; ends in `।` / `?` / `!` | `bodhan-ai/indic-transcribe-core` + `src/normalizer.py` + `ai4bharat/Cadence` punctuation | **PASS** |
@@ -125,12 +124,29 @@ We recommend using [uv](https://github.com/astral-sh/uv) for deterministic Pytho
 
 ```bash
 # Clone the repository
-git clone https://github.com/namang34/Bill-Cipher.git
-cd Bill-Cipher
+git clone https://github.com/zldyck34/dataset-pipeline-part-a.git
+cd dataset-pipeline-part-a
 
 # Install environment and dependencies
 uv sync
 ```
+
+### Download the models (about 12 GB)
+Two of the models ask you to accept their terms first. With a free Hugging Face account, open each page and accept:
+- [`bodhan-ai/indic-transcribe-core`](https://huggingface.co/bodhan-ai/indic-transcribe-core): speech recognition, always needed.
+- [`ai4bharat/indictrans2-indic-en-1B`](https://huggingface.co/ai4bharat/indictrans2-indic-en-1B): translation, only needed with `--with-t2t`.
+
+Then log in and download:
+
+```bash
+uv run hf auth login
+uv run python scripts/download_models.py
+```
+
+The punctuation and translation models download by themselves on the first run.
+
+### Optional: better translations
+With `--with-t2t`, an LLM corrects each translation and adds alternatives if `NVIDIA_API_KEY` is set in the environment. Without a key you get the plain IndicTrans2 translation.
 
 ### System Requirements
 - **OS:** Windows 10/11, Ubuntu 22.04+, or macOS.
@@ -143,26 +159,26 @@ uv sync
 ## 5. Usage & CLI
 
 ### Batch Audio Processing
-Run the complete pipeline across any directory of raw audio or video files:
+Put your Hindi audio or video files in a folder, then run the pipeline on it. Each file becomes one JSON file in the output folder:
 
 ```bash
 # Standard Execution: Preprocess -> ASR -> Alignment -> Cadence -> IndicTrans2
-uv run bill-cipher <input_dir> <output_dir> --with-t2t
+uv run dataset-pipeline <input_dir> <output_dir> --with-t2t
 ```
 
 ### Staged Mode (Fit in $\le 5.1\text{ GB}$ VRAM)
 For GPUs with 8 GB VRAM, execute with `--staged`. This executes Phase 1 (ASR + Aligner), frees memory, executes Phase 2 (Cadence), frees memory, and executes Phase 3 (IndicTrans2):
 
 ```bash
-uv run bill-cipher data outputs --with-t2t --staged
+uv run dataset-pipeline data outputs --with-t2t --staged
 ```
 
 ### Multi-GPU Sharding (Scaling to 200 Hours)
 Distribute processing across multiple GPUs or workers with deterministic modulo indexing:
 
 ```bash
-CUDA_VISIBLE_DEVICES=0 uv run bill-cipher data outputs --staged --with-t2t --num-shards 2 --shard-id 0 &
-CUDA_VISIBLE_DEVICES=1 uv run bill-cipher data outputs --staged --with-t2t --num-shards 2 --shard-id 1 &
+CUDA_VISIBLE_DEVICES=0 uv run dataset-pipeline data outputs --staged --with-t2t --num-shards 2 --shard-id 0 &
+CUDA_VISIBLE_DEVICES=1 uv run dataset-pipeline data outputs --staged --with-t2t --num-shards 2 --shard-id 1 &
 ```
 
 ---
